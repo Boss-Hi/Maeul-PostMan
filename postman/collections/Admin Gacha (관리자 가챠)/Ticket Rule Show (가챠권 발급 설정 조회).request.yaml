@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/ticket-rules/:eventType"
+method: GET
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+pathVariables:
+  - key: eventType
+    value: "PHOTO_MISSION"
+    description: "ITINERARY_COMPLETION, PHOTO_MISSION"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5310

@@ -1,5 +1,5 @@
 $kind: http-request
-url: "{{server-url}}/api/fats/ranking?regionCode=26&code=710"
+url: "{{server-url}}/api/fats/ranking?regionCode=26&code=710&page=0&size=10"
 method: GET
 queryParams:
   - key: regionCode
@@ -10,6 +10,14 @@ queryParams:
     value: "710"
     disabled: false
     description: region_subdivisions.code
+  - key: page
+    value: "0"
+    disabled: false
+    description: 0부터. 그 지역 상위 100마리만 나눠 조회
+  - key: size
+    value: "10"
+    disabled: false
+    description: 기본 10
 auth:
   type: bearer
   credentials:

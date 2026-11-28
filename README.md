@@ -1,6 +1,6 @@
 # Maeul-PostMan
 
-Postman으로 한국관광공사 **국문 관광정보 서비스_GW**를 관리하는 저장소입니다.
+Postman으로 Maeul API와 한국관광공사 **국문 관광정보 서비스_GW**를 관리하는 저장소입니다.
 
 ## 구성
 
@@ -21,10 +21,17 @@ Postman으로 한국관광공사 **국문 관광정보 서비스_GW**를 관리�
 - `open-api-url`
 - `open-api-korService2-path`
 - `open-api-service-key`
+- `bearer-token`: 일반 사용자 토큰
+- `admin-token`: ADMIN 역할 사용자 토큰 (Admin Gacha)
+- `store-token`: STORE_OWNER 역할 사용자 토큰 (Store Gacha)
 
 실행 전에 실제 값으로 채워야 합니다.
 
-## 포함된 요청
+## Maeul API 컬렉션
+
+`postman/collections/` 아래 폴더별로 정리되어 있습니다. 2026-11-28 기준 Auth(앱 로그인, 토큰 갱신, 웹 OAuth), Gacha, Store Gacha, Admin Gacha, PhotoMission, App Install, Point, Post가 추가되었습니다.
+
+## 포함된 한국관광공사 요청
 
 - 공통정보조회
 - 소개정보조회

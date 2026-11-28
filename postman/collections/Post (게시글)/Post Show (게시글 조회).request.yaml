@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{server-url}}/api/posts/:postId"
+method: GET
+pathVariables:
+  - key: postId
+    value: "1"
+    description: ""
+order: 5390

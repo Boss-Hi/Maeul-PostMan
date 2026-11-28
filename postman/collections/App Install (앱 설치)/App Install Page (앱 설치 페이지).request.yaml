@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{server-url}}/app?src=shop_1"
+method: GET
+description: |-
+  QR 이 가리키는 고정 주소. User-Agent 로 스토어를 정해 안내 HTML 을 준다. 시험은 User-Agent 헤더를 바꿔서.
+queryParams:
+  - key: src
+    value: "shop_1"
+    disabled: false
+    description: "유입 출처(영문, 숫자, -, _ 최대 32자). 로그로만 남김"
+order: 5360

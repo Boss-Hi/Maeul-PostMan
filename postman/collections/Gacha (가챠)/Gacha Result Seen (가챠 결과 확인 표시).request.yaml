@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{server-url}}/api/gacha/results/:resultId/seen"
+method: POST
+pathVariables:
+  - key: resultId
+    value: "1"
+    description: "가챠 결과 ID"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+order: 5110

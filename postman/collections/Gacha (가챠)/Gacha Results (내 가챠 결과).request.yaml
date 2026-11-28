@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{server-url}}/api/gacha/results?page=0&size=20"
+method: GET
+queryParams:
+  - key: page
+    value: "0"
+    disabled: false
+    description: "0부터"
+  - key: size
+    value: "20"
+    disabled: false
+    description: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+order: 5090

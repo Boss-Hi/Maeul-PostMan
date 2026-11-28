@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{server-url}}/api/gacha/:gachaType/odds"
+method: GET
+pathVariables:
+  - key: gachaType
+    value: "GRADUATION"
+    description: "GRADUATION, ITINERARY_COMPLETION, MISSION"
+order: 5120

@@ -1,17 +1,13 @@
 $kind: http-request
 url: "{{server-url}}/api/fats/:fat/graduate"
 method: POST
+description: |-
+  졸업 가챠(상품, 아이템, 포인트)를 1회 뽑고 시군구 자리를 비운다. 요청 본문은 없다.
+  응답: { fat: 졸업한 펫, gacha: { resultId, rewardType, label, amount, prizeId, itemId, voucherId } }
 pathVariables:
   - key: fat
     value: ""
     description: fat id
-body:
-  type: json
-  content: |-
-    {
-        "regionCode": "28",
-        "code": "200"
-    }
 auth:
   type: bearer
   credentials:

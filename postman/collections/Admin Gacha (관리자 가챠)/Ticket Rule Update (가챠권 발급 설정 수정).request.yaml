@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/ticket-rules/:eventType"
+method: PUT
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  바꾼 값은 그 뒤 발급분부터 적용된다.
+pathVariables:
+  - key: eventType
+    value: "PHOTO_MISSION"
+    description: "ITINERARY_COMPLETION, PHOTO_MISSION"
+body:
+  type: json
+  content: |-
+    {
+      "enabled": true,
+      "validityDays": 30
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5320

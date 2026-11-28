@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{server-url}}/api/gacha/tickets"
+method: GET
+description: |-
+  status: USABLE, USED(상품 대기), PRIZE_RECEIVED(상품 받음), EXPIRED. code 가 QR 에 담길 값이다.
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+order: 5150

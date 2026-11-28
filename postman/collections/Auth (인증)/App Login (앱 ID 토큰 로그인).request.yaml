@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{server-url}}/api/auth/:provider/token"
+method: POST
+description: |-
+  네이티브 SDK 로 받은 OIDC ID 토큰과 로그인 요청에 쓴 nonce 원문을 보낸다. nickname 은 처음 가입할 때만(없어도 됨).
+  응답: accessToken, tokenType, accessTokenExpiresIn(초), refreshToken, refreshTokenExpiresAt
+pathVariables:
+  - key: provider
+    value: "kakao"
+    description: "kakao 또는 apple"
+body:
+  type: json
+  content: |-
+    {
+      "idToken": "",
+      "nonce": "",
+      "nickname": ""
+    }
+order: 5020

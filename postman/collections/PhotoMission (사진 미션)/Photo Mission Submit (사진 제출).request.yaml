@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{server-url}}/api/photo-missions/:id/submit"
+method: POST
+description: |-
+  장소 반경 150m 안에서만 받는다. 같은 장소로 판정되지 않으면 200 + success:false. 400: 반경 밖, 기간 밖, 한도 초과, 중복 사진 등. 503: AI 일시 장애(시도로 세지 않음).
+pathVariables:
+  - key: id
+    value: "1"
+    description: "사진 미션 ID"
+body:
+  type: form-data
+  content:
+    - key: photo
+      value: ""
+      type: file
+      description: "JPEG/PNG/WebP, 5MB 이하"
+    - key: lat
+      value: "37.2081"
+      type: text
+      description: "현재 위치 위도"
+    - key: lng
+      value: "126.9892"
+      type: text
+      description: "현재 위치 경도"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+order: 5340

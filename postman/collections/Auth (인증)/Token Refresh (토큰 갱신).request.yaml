@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{server-url}}/api/auth/token/refresh"
+method: POST
+description: |-
+  리프레시 토큰을 새 토큰 한 쌍으로 바꾼다. 보낸 리프레시 토큰은 다시 쓸 수 없다.
+body:
+  type: json
+  content: |-
+    {
+      "refreshToken": ""
+    }
+order: 5030

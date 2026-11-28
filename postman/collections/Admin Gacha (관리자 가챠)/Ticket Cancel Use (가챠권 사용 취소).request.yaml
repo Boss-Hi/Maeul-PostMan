@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/tickets/:ticketId/cancel-use"
+method: POST
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  상품이 연결된 가챠권은 상품 지급을 먼저 취소해야 한다. 사유는 필수.
+pathVariables:
+  - key: ticketId
+    value: "1"
+    description: ""
+body:
+  type: json
+  content: |-
+    {
+      "reason": ""
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5290

@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{server-url}}/api/store/gacha/prizes/scan"
+method: POST
+description: |-
+  사용된 가챠권의 ticketId 와 상품 QR 코드를 함께 보내 연결하고 지급 완료로 바꾼다.
+body:
+  type: json
+  content: |-
+    {
+      "ticketId": 1,
+      "code": "GP-..."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{store-token}}"
+order: 5180

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{server-url}}/api/gacha/tickets/:ticketId/qr.png"
+method: GET
+description: |-
+  PNG. Authorization 헤더가 필요해서 <img src> 로는 못 쓴다.
+pathVariables:
+  - key: ticketId
+    value: "1"
+    description: "가챠권 ID"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+order: 5160

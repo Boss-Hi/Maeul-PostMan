@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{server-url}}/api/auth/logout"
+method: POST
+description: |-
+  이 기기의 리프레시 토큰을 폐기한다.
+body:
+  type: json
+  content: |-
+    {
+      "refreshToken": ""
+    }
+order: 5040

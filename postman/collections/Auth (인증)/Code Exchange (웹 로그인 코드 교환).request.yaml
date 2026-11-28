@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{server-url}}/api/auth/code/exchange"
+method: POST
+description: |-
+  네이티브 앱의 웹 OAuth 로그인 뒤 URL 의 1회용 code 를 토큰 한 쌍으로 바꾼다. code 는 1분 안에 한 번만 쓸 수 있다.
+body:
+  type: json
+  content: |-
+    {
+      "code": ""
+    }
+order: 5050

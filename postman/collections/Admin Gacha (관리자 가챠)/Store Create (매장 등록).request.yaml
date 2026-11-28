@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/stores"
+method: POST
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  regionCode, code 는 region_subdivisions 의 시도 코드와 시군구 코드를 각각 보낸다.
+body:
+  type: json
+  content: |-
+    {
+      "name": "",
+      "regionCode": "41",
+      "code": "590"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5200

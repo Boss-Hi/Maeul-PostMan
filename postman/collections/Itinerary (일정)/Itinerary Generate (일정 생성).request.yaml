@@ -1,13 +1,19 @@
 $kind: http-request
 url: "{{server-url}}/api/itinerary/generate"
 method: POST
+description: |-
+  날짜는 yyyyMMdd, 시간은 HH:mm. pace(RELAXED, MODERATE, PACKED)와 dayStartTime, dayEndTime 은 생략할 수 있다.
+  주축제가 화성시(또는 그 아래 구)이면 앵커 장소 중심 일정이 만들어지고, 정조효공원·융건릉이 있으면 사진 미션이 자동으로 붙는다.
 body:
   type: json
   content: |-
     {
-      "tour_id": 0,
-      "startDate": "",
-      "endDate": ""
+      "tour_id": "2756476",
+      "startDate": "20261017",
+      "endDate": "20261018",
+      "pace": "MODERATE",
+      "dayStartTime": "09:30",
+      "dayEndTime": "22:30"
     }
 auth:
   type: bearer

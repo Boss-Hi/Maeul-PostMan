@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{server-url}}/api/gacha/vouchers"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+order: 5140

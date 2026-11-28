@@ -1,9 +1,25 @@
 $kind: http-request
-url: "{{server-url}}/api/master/ranking"
+url: "{{server-url}}/api/master/ranking?page=0&size=10"
 method: GET
-body:
-  type: json
-  content: ""
+description: |-
+  regionCode + code 는 시군구, regionCode 만 있으면 시도, 둘 다 없으면 전국. 상위 100명만 나눠 조회한다.
+queryParams:
+  - key: regionCode
+    value: ""
+    disabled: true
+    description: region_subdivisions.region_code
+  - key: code
+    value: ""
+    disabled: true
+    description: region_subdivisions.code
+  - key: page
+    value: "0"
+    disabled: false
+    description: 0부터
+  - key: size
+    value: "10"
+    disabled: false
+    description: 기본 10
 auth:
   type: bearer
   credentials:

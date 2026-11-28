@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{server-url}}/api/posts?userId=1"
+method: POST
+queryParams:
+  - key: userId
+    value: "1"
+    disabled: false
+    description: "작성자 ID"
+body:
+  type: json
+  content: |-
+    {
+      "category": "",
+      "title": "",
+      "content": ""
+    }
+order: 5370

@@ -10,3 +10,7 @@ values:
     value: ''
   - key: bearer-token
     value: ''
+  - key: admin-token
+    value: ''
+  - key: store-token
+    value: ''
