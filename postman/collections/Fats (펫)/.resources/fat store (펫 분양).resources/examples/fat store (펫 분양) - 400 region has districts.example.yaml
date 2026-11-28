@@ -1,0 +1,31 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/fats"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "regionCode": "41",
+        "code": "110"
+      }
+response:
+  statusCode: 400
+  statusText: "Bad Request"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "수원시에서는 펫을 키울 수 없습니다. 아래 구에서 분양받아 주세요."
+      }
+order: 13922

@@ -1,0 +1,38 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/auth/:provider/token"
+  method: POST
+  pathVariables:
+    - key: "provider"
+      value: "kakao"
+  body:
+    type: json
+    content: |-
+      {
+        "idToken": "eyJraWQiOiI5ZjI1...signature",
+        "nonce": "n-0S6_WzA2Mj",
+        "nickname": "마을여행자"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MDEyMzQ1Njc4IiwiaWF0IjoxNzk1ODMwNDAwLCJleHAiOjE3OTU4MzQwMDAsInVzZXJJZCI6NDIsImVtYWlsIjoia2FrYW9fNDAxMjM0NTY3OEBrYWthby5sb2NhbCIsImF1dGhJZCI6IjQwMTIzNDU2NzgiLCJhdXRoVHlwZSI6IktBS0FPIn0.Xq3n8Wk2mHc7Rr0bJp4sT9vLz1yA6dE5fG8hK2uQwNo",
+          "tokenType": "Bearer",
+          "accessTokenExpiresIn": 3600,
+          "refreshToken": "q3Jx8m2VtN5kLw7zRb0cYd4FhUe9GsPa1iKoXjMnQrE",
+          "refreshTokenExpiresAt": "2027-01-27T10:00:00.123456"
+        }
+      }
+order: 9100

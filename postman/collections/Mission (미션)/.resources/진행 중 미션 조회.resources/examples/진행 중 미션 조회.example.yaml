@@ -1,0 +1,42 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/missions/current"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "id": 12,
+          "startDate": "2026-10-17",
+          "endDate": "2026-10-18",
+          "name": "축제 한복판 뛰어들기",
+          "description": "축제장 POI 반경 150m 진입 즉시. 축제장은 부지가 넓은 편이라 반경 150m 이내 진입 시점에 자동 인증.",
+          "totalCount": 1,
+          "completedCount": 0,
+          "percentage": 0,
+          "remainingDay": 1,
+          "neighborhoodCount": 2,
+          "missionTasks": [
+            {
+              "id": 45,
+              "name": "축제장 방문",
+              "description": "세계유산 조선왕릉축전 축제장 반경 150m 안에 들어가면 자동으로 완료됩니다.",
+              "isComplete": false
+            }
+          ]
+        }
+      }
+order: 1000

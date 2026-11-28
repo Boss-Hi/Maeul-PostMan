@@ -1,0 +1,36 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/posts"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "userId": 1,
+          "category": "INFO",
+          "title": "영등포 문래동 주말 플리마켓 정보",
+          "content": "이번 주 토요일 문래창작촌에서 플리마켓이 열려요. 오전 11시부터입니다.",
+          "viewCount": 12,
+          "createdAt": "2026-11-27T14:30:00"
+        },
+        {
+          "id": 2,
+          "userId": 3,
+          "category": "QUESTION",
+          "title": "서울빛초롱축제 주차 가능한가요?",
+          "content": "차로 가려는데 근처 주차장 있는지 궁금합니다.",
+          "viewCount": 4,
+          "createdAt": "2026-11-28T09:10:00"
+        }
+      ]
+order: 5381

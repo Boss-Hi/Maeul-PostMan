@@ -1,0 +1,77 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/surveys"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "surveyId": 1,
+        "answers": [
+          {
+            "questionId": 1,
+            "selectedOptionIds": [
+              2,
+              3
+            ]
+          },
+          {
+            "questionId": 2,
+            "selectedOptionIds": [
+              7
+            ]
+          },
+          {
+            "questionId": 3,
+            "selectedOptionIds": [
+              11
+            ]
+          },
+          {
+            "questionId": 4,
+            "selectedOptionIds": [
+              15,
+              21
+            ]
+          },
+          {
+            "questionId": 5,
+            "selectedOptionIds": [
+              25
+            ]
+          },
+          {
+            "questionId": 6,
+            "selectedOptionIds": [
+              27,
+              29
+            ]
+          },
+          {
+            "questionId": 7,
+            "selectedOptionIds": [
+              34
+            ]
+          }
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "단일 선택 질문은 옵션을 1개만 선택할 수 있습니다. 질문 ID: 1"
+      }
+order: 9128

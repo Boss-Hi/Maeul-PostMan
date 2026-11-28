@@ -1,0 +1,27 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/festivals/:contentId"
+  method: GET
+  pathVariables:
+    - key: contentId
+      value: "9999999"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Tour을 찾을 수 없습니다: 9999999"
+      }
+order: 1789927276446

@@ -1,0 +1,54 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/tour-categories"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": [
+          {
+            "id": "ac",
+            "name": "숙박",
+            "children": [
+              {
+                "id": "ac01",
+                "name": "호텔"
+              },
+              {
+                "id": "ac02",
+                "name": "콘도미니엄"
+              }
+            ]
+          },
+          {
+            "id": "ev",
+            "name": "축제/공연/행사",
+            "children": [
+              {
+                "id": "ev01",
+                "name": "축제"
+              },
+              {
+                "id": "ev02",
+                "name": "공연"
+              },
+              {
+                "id": "ev03",
+                "name": "행사"
+              }
+            ]
+          }
+        ]
+      }
+order: 4990594429099

@@ -1,0 +1,48 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/surveys/responses/current/summary"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "ageGroup": {
+            "label": "20대",
+            "value": "age_20"
+          },
+          "occupation": {
+            "label": "직장인",
+            "value": "worker"
+          },
+          "lodgings": [
+            {
+              "label": "호텔",
+              "value": "hotel"
+            }
+          ],
+          "themes": [
+            {
+              "label": "커피",
+              "value": "coffee"
+            },
+            {
+              "label": "역사 산책",
+              "value": "history_walk"
+            }
+          ]
+        }
+      }
+order: 9134

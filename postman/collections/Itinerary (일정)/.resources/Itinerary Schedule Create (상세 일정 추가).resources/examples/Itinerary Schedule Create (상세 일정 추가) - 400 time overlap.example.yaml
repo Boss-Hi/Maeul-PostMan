@@ -1,0 +1,42 @@
+$kind: http-example
+name: "Itinerary Schedule Create - 400 시간 겹침"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:itinerary/days/:itineraryDay/schedules"
+  method: POST
+  pathVariables:
+    - key: itinerary
+      value: "12"
+      description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
+    - key: itineraryDay
+      value: "31"
+      description: "일차 ID (일정 응답 days[].id. dayNumber 가 아님)"
+  body:
+    type: json
+    content: |-
+      {
+        "type": "NORMAL",
+        "title": "카페에서 휴식",
+        "description": "융건릉 관람 후 근처 카페에서 쉬어 갑니다.",
+        "startTime": "13:30",
+        "endTime": "14:30"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "같은 일차 내 겹치는 시간대가 존재합니다."
+      }
+order: 3000

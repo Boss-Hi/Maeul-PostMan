@@ -1,0 +1,40 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/gacha/vouchers"
+  method: GET
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": [
+          {
+            "voucherId": 12,
+            "prizeId": 1,
+            "prizeName": "해운대 기념 머그컵",
+            "status": "ISSUED",
+            "issuedAt": "2026-11-28T10:12:45.230",
+            "fulfilledAt": null
+          },
+          {
+            "voucherId": 9,
+            "prizeId": 2,
+            "prizeName": "마을 캐릭터 에코백",
+            "status": "FULFILLED",
+            "issuedAt": "2026-10-30T18:02:11.004",
+            "fulfilledAt": "2026-11-03T11:20:00.000"
+          }
+        ]
+      }
+order: 51400

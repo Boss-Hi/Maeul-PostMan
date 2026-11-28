@@ -1,0 +1,23 @@
+$kind: http-request
+name: "Itinerary Settings (일정 생성 전 추가 설정)"
+url: "{{server-url}}/api/itinerary/settings"
+method: GET
+description: |-
+  일정 설정 화면(하루 일정 페이스 & 시간대)의 선택지와 기본값. 일정 생성 요청 직전 화면에서 호출한다.
+
+  - **인증**: 필수 (Bearer)
+  - **요청**: 없음
+  - **응답 data** (ItinerarySettingsResponse)
+    - paces[]: 고를 수 있는 페이스 (`RELAXED`, `MODERATE`, `PACKED` 순)
+      - value: 생성 요청 `pace` 에 그대로 보낼 값
+      - title, description: 화면 문구
+    - defaultPace: 미리 선택해 둘 페이스 (설문의 일정 템포, 없으면 `MODERATE`)
+    - dayStartTime / dayEndTime: { label(설명 문구), defaultValue(`HH:mm`, 09:30 / 22:30) }
+  - **오류**: 401 토큰 없음/만료, 503 `일정 생성 서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해주세요.` (설문 답변을 가져오지 못함)
+  - **프론트 참고**: 사용자가 바꾸지 않은 값은 생성 요청에서 빼도 같은 기본값이 적용된다
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+examples: .resources/Itinerary Settings (일정 생성 전 추가 설정).resources/examples
+order: 4446579204590835

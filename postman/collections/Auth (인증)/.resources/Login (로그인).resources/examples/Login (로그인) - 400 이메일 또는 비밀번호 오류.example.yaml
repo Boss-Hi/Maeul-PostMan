@@ -1,0 +1,29 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/auth/login"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "email": "traveler@example.com",
+        "password": "wrong"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "이메일 또는 비밀번호가 올바르지 않습니다."
+      }
+order: 9118

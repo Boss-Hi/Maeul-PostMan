@@ -1,0 +1,20 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/auth/kakao/unlink?user_id=4012345678"
+  method: POST
+  queryParams:
+    - key: "user_id"
+      value: "4012345678"
+  headers:
+    - key: "Authorization"
+      value: "KakaoAK wrong-key"
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  body:
+    type: text
+    content: |-
+      (본문 없음)
+order: 9114

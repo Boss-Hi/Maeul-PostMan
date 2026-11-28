@@ -2,9 +2,16 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/stores"
 method: GET
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  삭제되지 않은 매장 전체를 id 오름차순으로 조회한다 (페이지 없음). 운영자 매장 목록 화면에서 호출한다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**: 없음
+  - **응답 data**: `StoreResponse[]` - `id`, `name`, `regionCode` (시도 코드), `code` (시군구 코드). 매장이 없으면 `[]`.
+  - **오류**: 401 `Access Denied`
+  - **프론트 참고**: 지역 이름은 응답에 없다. 지역 목록 API 의 (시도 코드, 시군구 코드) 로 이름을 찾아 표시한다.
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Store Index (매장 목록).resources/examples
 order: 5210

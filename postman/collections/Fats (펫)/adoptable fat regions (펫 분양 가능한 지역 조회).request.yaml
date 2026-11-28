@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{server-url}}/api/fats/regions"
+method: GET
+description: |-
+  펫을 분양받을 수 있는 시군구 전체를 조회한다. 분양 화면의 지역 선택 목록에 쓴다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: 파라미터 없음
+  - **응답 data**: 배열. regionCode, code 순(문자열 정렬)
+    - regionSubdivisionId: 시군구 ID (region_subdivisions.id)
+    - regionCode: 시도 코드, code: 시군구 코드. 분양 요청에 이 두 값을 각각 그대로 보낸다 (이어 붙이거나 자릿수를 가정하지 말 것. 예: 세종은 둘 다 "36110")
+    - sidoName / sigunguName: 시도 이름 / 시군구 이름
+  - **규칙**: region_subdivisions 중 아래에 구가 있는 시(예: 수원시)는 빠진다. 그 아래 구(예: 수원시 장안구)를 고른다
+  - **오류**: 401 토큰 없음/만료
+  - **프론트 참고**: 가 본 적 없는 시군구도 분양할 수 있다. 이미 키우는 펫이 있는 시군구도 목록에는 나오므로, 내 펫 목록(GET /api/fats)과 비교해 표시한다.
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+examples: .resources/adoptable fat regions (펫 분양 가능한 지역 조회).resources/examples
+order: 1085

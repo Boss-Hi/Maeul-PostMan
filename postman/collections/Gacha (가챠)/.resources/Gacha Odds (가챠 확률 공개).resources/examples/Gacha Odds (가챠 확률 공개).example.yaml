@@ -1,0 +1,47 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/gacha/:gachaType/odds"
+  method: GET
+  pathVariables:
+    - key: gachaType
+      value: "GRADUATION"
+      description: "가챠 종류: GRADUATION(펫 졸업) | ITINERARY_COMPLETION(일정 완료) | MISSION(미션 완료). 대문자 그대로"
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "gachaType": "GRADUATION",
+          "entries": [
+            {
+              "label": "해운대 기념 머그컵",
+              "rewardType": "PRIZE",
+              "amount": null,
+              "probability": 0.3333333333333333
+            },
+            {
+              "label": "벚꽃 모자",
+              "rewardType": "ITEM",
+              "amount": null,
+              "probability": 0.3333333333333333
+            },
+            {
+              "label": "500 포인트",
+              "rewardType": "POINT",
+              "amount": 500,
+              "probability": 0.3333333333333333
+            }
+          ]
+        }
+      }
+order: 51200

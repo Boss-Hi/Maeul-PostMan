@@ -1,0 +1,43 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:itinerary/days/:itineraryDay/schedules/:id"
+  method: GET
+  pathVariables:
+    - key: itinerary
+      value: "12"
+      description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
+    - key: itineraryDay
+      value: "31"
+      description: "일차 ID (일정 응답 days[].id. dayNumber 가 아님)"
+    - key: id
+      value: "103"
+      description: "상세 일정 ID (days[].schedules[].id)"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "id": 103,
+          "type": "NORMAL",
+          "sequence": 3,
+          "startTime": "13:10",
+          "endTime": "14:00",
+          "tour": null,
+          "title": "정조효공원·융건릉",
+          "description": "역사 자원. 30분 역사 미션과 사진 미션을 진행합니다.",
+          "location": null
+        }
+      }
+order: 1000

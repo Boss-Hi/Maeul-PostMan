@@ -1,17 +1,38 @@
 $kind: http-request
 url: "{{server-url}}/api/posts?userId=1"
 method: POST
+description: |-
+  게시글을 작성한다. 게시판 글쓰기 화면의 등록 버튼에서 호출.
+
+  - **인증**: 불필요 (서버가 인증을 확인하지 않음)
+  - **요청**
+    - 쿼리 `userId` (필수): 작성자 사용자 ID
+    - 본문 JSON
+      - `category` (필수): NEWS / QUESTION / INFO / TRADE / EVENT 중 하나. 대소문자 무관 (서버가 대문자로 바꿈)
+      - `title` (필수): 최대 128자
+      - `content` (필수): 본문 텍스트
+  - **응답**: `ApiResponse` 래퍼 **없이** 작성된 게시글 객체 (HTTP 200)
+  - `id` 게시글 ID, `userId` 작성자 ID, `category` 분류(NEWS / QUESTION / INFO / TRADE / EVENT), `title`, `content`, `viewCount` 조회수, `createdAt` 작성 시각(ISO `yyyy-MM-ddTHH:mm:ss`)
+  - **오류**
+    - 400 `사용자를 찾을 수 없습니다.` (없는 userId)
+    - 400 `No enum constant com.bosshi.maeul.post.type.PostCategory.{값}` (허용되지 않는 category)
+    - 400 `Required request parameter 'userId' for method parameter type Long is not present`
+    - 500 `category` 누락(null) 또는 `title`/`content` 누락, `title` 128자 초과 (서버 검증 없이 DB 제약에서 실패)
+  - **프론트 참고**: 필수 값과 길이는 화면에서 먼저 검사한다. 작성자를 토큰에서 정하지 않으므로 로그인 사용자 ID를 직접 넣어야 함
 queryParams:
   - key: userId
     value: "1"
     disabled: false
-    description: "작성자 ID"
+    description: "작성자 사용자 ID (필수). 토큰이 아니라 이 값으로 작성자를 정함"
 body:
   type: json
   content: |-
     {
-      "category": "",
-      "title": "",
-      "content": ""
+      "category": "INFO",
+      "title": "영등포 문래동 주말 플리마켓 정보",
+      "content": "이번 주 토요일 문래창작촌에서 플리마켓이 열려요. 오전 11시부터입니다."
     }
+auth:
+  type: noauth
+examples: ".resources/Post Create (게시글 작성).resources/examples"
 order: 5370

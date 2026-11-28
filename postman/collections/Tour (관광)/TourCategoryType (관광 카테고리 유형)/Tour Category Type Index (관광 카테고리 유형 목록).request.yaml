@@ -1,8 +1,21 @@
 $kind: http-request
 url: "{{server-url}}/api/tour-category-types"
 method: GET
+description: |-
+  한국관광공사 관광 타입(contentTypeId) 목록을 돌려준다. 관광 타입 코드를 이름으로 보여줄 때 호출.
+
+  - **인증**: 불필요 (토큰을 보내도 무시됨. 컬렉션은 bearer로 둠)
+  - **요청**: 파라미터 없음
+  - **응답**: `ApiResponse` 래퍼 **없이** 배열이 그대로 옴
+    - `id`: DB ID
+    - `contentTypeId`: 국문 관광 타입 코드 (12 관광지, 14 문화시설, 15 축제/공연/행사, 25 여행코스, 28 레포츠, 32 숙박, 38 쇼핑, 39 음식점)
+    - `contentTypeIdMultiLang`: 다국어 관광 타입 코드 (여행코스는 `null`)
+    - `name`: 타입 이름
+  - **오류**: 일반 500 외 없음
+  - **프론트 참고**: 축제(Tour)의 `contentTypeId`를 이름으로 바꿀 때 쓴다. 다른 API와 달리 `success`/`data`가 없으니 파싱에 주의
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: ".resources/Tour Category Type Index (관광 카테고리 유형 목록).resources/examples"
 order: 5080

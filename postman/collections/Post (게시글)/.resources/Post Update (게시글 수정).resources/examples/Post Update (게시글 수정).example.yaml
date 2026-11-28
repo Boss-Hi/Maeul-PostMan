@@ -1,0 +1,35 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/posts/:postId"
+  method: PUT
+  pathVariables:
+    - key: postId
+      value: "1"
+  body:
+    type: json
+    content: |-
+      {
+        "title": "영등포 문래동 주말 플리마켓 정보 (시간 변경)",
+        "content": "이번 주 토요일 플리마켓은 오후 1시부터로 바뀌었어요."
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "id": 1,
+        "userId": 1,
+        "category": "INFO",
+        "title": "영등포 문래동 주말 플리마켓 정보 (시간 변경)",
+        "content": "이번 주 토요일 플리마켓은 오후 1시부터로 바뀌었어요.",
+        "viewCount": 12,
+        "createdAt": "2026-11-27T14:30:00"
+      }
+order: 5401

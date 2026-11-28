@@ -1,0 +1,33 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+request:
+  url: "{{server-url}}/api/admin/gacha/prize-qrs/:prizeQrId/cancel-delivery"
+  method: POST
+  pathVariables:
+    - key: prizeQrId
+      value: "101"
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "캡슐과 다른 상품 QR 을 스캔함"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "지급되지 않은 상품 QR 입니다."
+      }
+order: 53001

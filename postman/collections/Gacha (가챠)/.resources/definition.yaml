@@ -1,1 +1,9 @@
 $kind: collection
+description: |-
+  가챠: 펫 졸업, 일정 완료, 미션 완료 순간 서버가 바로 뽑은 결과(상품 교환권, 아이템, 포인트, 펫 경험치, 꽝)와, 오프라인 매장에서 쓰는 가챠권을 조회한다. 가챠를 뽑는 API 는 따로 없다 (졸업은 POST /api/fats/{fatId}/graduate 응답에 결과가 함께 온다).
+
+  일반적인 호출 순서
+  1. GET /api/gacha/results/unseen: 미확인 결과로 뽑기 연출 → POST /api/gacha/results/{resultId}/seen
+  2. GET /api/gacha/results: 가챠 기록, GET /api/gacha/{gachaType}/odds: 확률 공개 (인증 없음)
+  3. GET /api/gacha/items, GET /api/gacha/vouchers: 받은 아이템과 교환권
+  4. 오프라인 가챠권: STOMP /private/queue/gacha-ticket-issued 구독 + GET /api/gacha/tickets → GET /api/gacha/tickets/{id}/qr.png 로 매장에서 QR 제시

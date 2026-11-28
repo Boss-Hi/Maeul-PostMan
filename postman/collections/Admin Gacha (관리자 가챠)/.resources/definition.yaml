@@ -1,1 +1,13 @@
 $kind: collection
+description: |-
+  운영자(ADMIN) 화면용 오프라인 가챠 관리 API. 매장과 사장님, 상품 종류와 상품 QR(재고), 사용·지급 취소, 가챠권 발급 설정을 다룬다.
+
+  - 인증: `{{admin-token}}` (역할 ADMIN). 일반 사용자·사장님 토큰은 401 `Access Denied`.
+  - 처음 준비하는 순서
+    1. `Store Create` → `Store Index`
+    2. 사장님 계정의 역할을 STORE_OWNER 로 지정 (이 폴더 밖) 후 `Store Owner Add` → `Store Owner Index`
+    3. `Prize Kind Create` → `Prize QR Issue` (1~1000개) → `Prize QR Index` / `Prize QR Image` 로 인쇄
+    4. `Ticket Rule Show` / `Ticket Rule Update` 로 이벤트별 발급 여부와 유효기간 조정
+  - 잘못 스캔된 건 되돌리기: 상품까지 지급됐으면 `Prize QR Cancel Delivery` 먼저, 그다음 `Ticket Cancel Use`. 사유는 필수이고 누가·언제·왜가 이력에 남는다.
+  - 상품 QR 재고(발급한 상품 QR 개수)는 서버 가챠의 상품(Prize)과 별개다.
+  - QR 코드 접두사: 가챠권 `GT-`, 상품 QR `GP-`.

@@ -1,0 +1,32 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+request:
+  url: "{{server-url}}/api/admin/gacha/stores"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "name": "더온전히 정조효공원점",
+        "regionCode": "41",
+        "code": "999"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "시군구를 찾을 수 없습니다: 41, 999"
+      }
+order: 52001

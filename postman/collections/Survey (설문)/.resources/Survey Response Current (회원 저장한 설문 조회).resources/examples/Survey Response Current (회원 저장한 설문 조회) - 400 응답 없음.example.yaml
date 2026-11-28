@@ -1,0 +1,24 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/surveys/responses/current"
+  method: GET
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "존재하지 않는 설문 응답입니다. UserID: 42, SurveyID: 1"
+      }
+order: 9130

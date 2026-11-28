@@ -1,0 +1,50 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/settings"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "paces": [
+            {
+              "value": "RELAXED",
+              "title": "슬로우/힐링",
+              "description": "하루 2~3개 장소"
+            },
+            {
+              "value": "MODERATE",
+              "title": "적당히 알차게",
+              "description": "하루 4~5개 장소"
+            },
+            {
+              "value": "PACKED",
+              "title": "빡빡한 정복형",
+              "description": "알뜰한 풀코스"
+            }
+          ],
+          "defaultPace": "MODERATE",
+          "dayStartTime": {
+            "label": "일반적인 시작",
+            "defaultValue": "09:30"
+          },
+          "dayEndTime": {
+            "label": "축제/야경 감상 후",
+            "defaultValue": "22:30"
+          }
+        }
+      }
+order: 1000

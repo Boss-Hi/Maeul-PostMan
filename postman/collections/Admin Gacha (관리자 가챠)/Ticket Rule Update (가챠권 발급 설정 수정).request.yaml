@@ -2,21 +2,32 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/ticket-rules/:eventType"
 method: PUT
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
-  바꾼 값은 그 뒤 발급분부터 적용된다.
+  이벤트 종류별 가챠권 발급 여부와 유효기간을 바꾼다. 설정 행이 없으면 새로 만든다. **바꾼 값은 그 뒤 발급분부터 적용**되고 이미 발급된 가챠권의 만료 시각은 바뀌지 않는다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**
+    - path `eventType`: `ITINERARY_COMPLETION` | `PHOTO_MISSION`
+    - body `enabled` (boolean, 필수): false 면 그 이벤트에서 가챠권을 발급하지 않는다 (발급 알림도 가지 않음)
+    - body `validityDays` (number, 필수, 1 이상): 발급 시각부터 유효기간 일수
+  - **응답 data** (`TicketRuleResponse`): `eventType`, `enabled`, `validityDays` (저장된 값)
+  - **오류** (400)
+    - `유효기간은 1일 이상이어야 합니다.`
+    - enabled/validityDays 누락/빈 값이면 400, message 는 Bean Validation 기본 메시지 (서버 locale 에 따라 예: `must not be blank`). 본문 JSON 이 깨지거나 타입이 틀리면 400 `요청 본문을 읽을 수 없습니다.` (null 이면 예: `must not be null`)
+    - 정의되지 않은 eventType: Spring 변환 오류 메시지
 pathVariables:
   - key: eventType
     value: "PHOTO_MISSION"
-    description: "ITINERARY_COMPLETION, PHOTO_MISSION"
+    description: "가챠권을 주는 이벤트: ITINERARY_COMPLETION (일정 완료), PHOTO_MISSION (사진 미션 성공)"
 body:
   type: json
   content: |-
     {
       "enabled": true,
-      "validityDays": 30
+      "validityDays": 14
     }
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Ticket Rule Update (가챠권 발급 설정 수정).resources/examples
 order: 5320

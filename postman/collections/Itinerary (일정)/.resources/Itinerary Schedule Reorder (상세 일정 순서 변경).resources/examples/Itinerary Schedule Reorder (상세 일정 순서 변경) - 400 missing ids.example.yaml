@@ -1,0 +1,47 @@
+$kind: http-example
+name: "Itinerary Schedule Reorder - 400 일부 id 누락"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:itinerary/days/:itineraryDay/schedules/reorder"
+  method: PUT
+  pathVariables:
+    - key: itinerary
+      value: "12"
+      description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
+    - key: itineraryDay
+      value: "31"
+      description: "일차 ID (일정 응답 days[].id. dayNumber 가 아님)"
+  body:
+    type: json
+    content: |-
+      {
+        "schedules": [
+          {
+            "id": 101,
+            "sequence": 1
+          },
+          {
+            "id": 103,
+            "sequence": 2
+          }
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "day의 모든 schedule id를 빠짐없이 포함해야 합니다."
+      }
+order: 2000

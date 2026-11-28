@@ -1,22 +1,59 @@
 $kind: http-request
 url: "{{server-url}}/api/timeline/points"
 method: POST
+description: |-
+  기기가 모아 둔 위치 기록(좌표)을 올린다. 앱의 위치 수집 백그라운드 작업이 주기적으로 호출 (오프라인 동안 쌓인 기록을 한 번에 보내도 됨).
+
+  - **인증**: 필요 (로그인 사용자 본인 기록으로 저장)
+  - **요청 본문** `points[]` (1~1440개)
+    - `latitude` (필수): 위도, -90 ~ 90
+    - `longitude` (필수): 경도, -180 ~ 180
+    - `accuracy` (선택): 정확도(m), 0 이상
+    - `recordedAt` (필수): 수집 시각, ISO-8601 **시간대 포함** (예: `2026-11-28T09:00:00+09:00`). 서버는 Asia/Seoul 시각으로 바꿔 저장
+  - **저장 규칙** (버린 기록도 오류가 아님)
+    - 수집 주기(기본 1분, 허용 오차 5초 -> 55초) 보다 촘촘한 기록은 버림. 이미 저장된 기록과 이번 요청 기록을 합쳐 시간순 앞에서부터 채택
+    - 이미 같은 시각으로 저장된 기록, 서버 시각보다 1분 넘게 미래인 기록도 버림
+    - 저장된 기록은 점령 시간·펫 경험치 계산에 반영됨
+  - **응답 data**
+    - `accepted`: 저장한 기록 수
+    - `skipped`: 버린 기록 수 (`accepted + skipped = points 개수`)
+  - **오류**
+    - 400 `위치 기록은 1개 이상이어야 합니다.` / `위치 기록은 한 번에 1440개까지 보낼 수 있습니다.`
+    - 400 `위도는 필수입니다.`, `위도는 -90 이상이어야 합니다.`, `경도는 180 이하이어야 합니다.`, `정확도는 0 이상이어야 합니다.`, `수집 시각은 필수입니다.` 등 (첫 번째 위반 메시지 하나만 옴)
+    - 400 `요청 본문을 읽을 수 없습니다.` (JSON 오류, 시간대 없는 `recordedAt` 등)
+    - 401 `Access Denied` (토큰 없음/만료)
+  - **프론트 참고**
+    - 같은 기록을 다시 보내도 중복 저장되지 않으므로, 실패 시 그대로 재전송하면 된다
+    - 401이면 리프레시 토큰으로 액세스 토큰을 다시 받은 뒤 재전송
+    - 수집 주기 설정을 내려주는 API는 현재 없음 (서버 기본 1분). 앱은 1분 간격으로 수집하면 된다
 body:
   type: json
   content: |-
     {
-        "points": [
-            {
-                "latitude": 37.5264,
-                "longitude": 126.8962,
-                "accuracy": 12.5,
-                "recordedAt": "2026-11-07T09:00:00+09:00"
-            }
-        ]
+      "points": [
+        {
+          "latitude": 37.5264,
+          "longitude": 126.8962,
+          "accuracy": 12.5,
+          "recordedAt": "2026-11-28T09:00:00+09:00"
+        },
+        {
+          "latitude": 37.5265,
+          "longitude": 126.8963,
+          "accuracy": 10,
+          "recordedAt": "2026-11-28T09:01:00+09:00"
+        },
+        {
+          "latitude": 37.5265,
+          "longitude": 126.8963,
+          "accuracy": 10,
+          "recordedAt": "2026-11-28T09:01:20+09:00"
+        }
+      ]
     }
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
-examples: .resources/위치 기록 전송.resources/examples
+examples: ".resources/위치 기록 전송.resources/examples"
 order: 1000

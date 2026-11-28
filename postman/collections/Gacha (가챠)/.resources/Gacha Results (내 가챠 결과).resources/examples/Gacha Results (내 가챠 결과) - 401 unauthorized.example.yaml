@@ -1,0 +1,33 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/gacha/results?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+      disabled: false
+      description: "페이지 번호 (0부터). 선택, 기본 0"
+    - key: size
+      value: "20"
+      disabled: false
+      description: "페이지 크기. 선택, 기본 20"
+response:
+  statusCode: 401
+  statusText: "Unauthorized"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 50901

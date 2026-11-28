@@ -1,0 +1,28 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/gacha/tickets/:ticketId/qr.png"
+  method: GET
+  pathVariables:
+    - key: ticketId
+      value: "99"
+      description: "없는 가챠권 ID"
+response:
+  statusCode: 400
+  statusText: "Bad Request"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "가챠권을 찾을 수 없습니다: 99"
+      }
+order: 51601

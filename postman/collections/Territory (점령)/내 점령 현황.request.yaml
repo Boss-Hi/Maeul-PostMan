@@ -1,14 +1,43 @@
 $kind: http-request
 url: "{{server-url}}/api/territory/me"
 method: GET
+description: |-
+  내 점령 현황(현재 방문, 시군구별 점령 시간과 월간 순위, 포인트 적립 진행)을 돌려준다. 점령 메인 화면 진입 시 호출.
+
+  - **인증**: 필요
+  - **요청**: 쿼리 `month` (선택, `yyyy-MM`, 기본 이번 달)
+  - **응답 data**
+    - `rankingMonth`: 월간 순위 기준 월 (`"2026-11"`)
+    - `currentVisit`: 현재 방문. 최근 하루 안에 위치 기록이 없으면 `null`
+      - `regionId` 시군구 ID(5자리), `regionName`
+      - `startedAt`: 이 시군구에 연속으로 머물기 시작한 시각, `confirmedUntil`: 마지막 위치 기록 시각
+      - `confirmedStaySeconds`: startedAt ~ confirmedUntil (이미 `regions`의 누적 시간에 포함)
+      - `live`: 마지막 기록이 최대 간격(기본 3분) 이내면 true. false면 미확인 상태
+    - `regions[]`: 점령 시간이 있는 시군구, 누적 점령 시간 내림차순
+      - `regionId`, `name`, `parentRegionId`(시도 ID 2자리), `parentName`
+      - `totalStaySeconds`: 누적 점령 시간(초)
+      - `personalOrder`: 개인 순서 (내 시군구들 사이 순서, 다른 사용자와의 순위 아님)
+      - `monthlyStaySeconds`: rankingMonth의 점령 시간
+      - `monthlyRank`: 그달 이 시군구 사용자 중 내 월간 순위 (그달 기록이 없으면 `null`, 같은 시간은 같은 순위)
+      - `participantCount`: 그달 이 시군구에 점령 시간이 있는 사용자 수
+    - `rewardProgress`: 점령 포인트 적립 진행
+      - `unitSeconds`(기본 3600), `unitPoints`(기본 100), `earnedUnits` 지금까지 적립 횟수, `progressSeconds` 다음 적립까지 쌓인 시간, `remainingSeconds` 남은 시간
+    - `points.balance`: 포인트 잔액
+  - **오류**
+    - 400 `month` 형식 오류 (Spring 변환 오류 메시지)
+    - 401 `Access Denied`
+  - **프론트 참고**
+    - 점령 시간은 같은 시군구에 연속으로 있던 위치 기록 사이 시간의 합 (이동 포함, 3분 넘게 끊긴 시간은 제외)
+    - `live=true`면 `confirmedUntil` 이후는 앱 타이머로 늘려 보여주고, 다음 호출로 보정한다
+    - 시간 값은 모두 초 단위, 시각은 Asia/Seoul 기준 `yyyy-MM-ddTHH:mm:ss`
 queryParams:
   - key: month
     value: "2026-11"
     disabled: true
-    description: yyyy-MM. 생략하면 이번 달
+    description: "월간 순위 기준 월 (선택, yyyy-MM). 생략하면 이번 달 (Asia/Seoul)"
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
-examples: .resources/내 점령 현황.resources/examples
+examples: ".resources/내 점령 현황.resources/examples"
 order: 1000

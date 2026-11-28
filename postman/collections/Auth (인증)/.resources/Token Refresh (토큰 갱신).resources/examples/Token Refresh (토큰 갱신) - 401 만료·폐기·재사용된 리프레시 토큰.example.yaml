@@ -1,0 +1,28 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/auth/token/refresh"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "refreshToken": "q3Jx8m2VtN5kLw7zRb0cYd4FhUe9GsPa1iKoXjMnQrE"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Authentication failed. Please check your credentials."
+      }
+order: 9104

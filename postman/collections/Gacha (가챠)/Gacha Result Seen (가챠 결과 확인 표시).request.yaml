@@ -1,12 +1,22 @@
 $kind: http-request
 url: "{{server-url}}/api/gacha/results/:resultId/seen"
 method: POST
+description: |-
+  가챠 결과를 확인함으로 표시한다. 뽑기 연출을 다 보여준 뒤 호출한다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: 본문 없음. path 의 resultId 만
+  - **응답 data**: 표시한 가챠 결과 (GET /api/gacha/results 의 content[] 항목과 같은 형태). seenAt 이 채워진다
+  - **규칙**: 이미 확인한 결과면 seenAt 을 바꾸지 않고 그대로 돌려준다 (여러 번 호출해도 안전)
+  - **오류**
+    - 400 "가챠 결과를 찾을 수 없습니다. ID: 99" (없는 ID 이거나 남의 결과)
+    - 401 토큰 없음/만료
 pathVariables:
   - key: resultId
-    value: "1"
-    description: "가챠 결과 ID"
+    value: "41"
+    description: "확인 표시할 가챠 결과 ID (GET /api/gacha/results/unseen 의 resultId). 본인 결과만 가능"
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Gacha Result Seen (가챠 결과 확인 표시).resources/examples
 order: 5110

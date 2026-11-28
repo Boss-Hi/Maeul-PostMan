@@ -1,0 +1,32 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/admin/gacha/stores"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "name": "더온전히 정조효공원점",
+        "regionCode": "41",
+        "code": "590"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 52002

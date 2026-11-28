@@ -1,1 +1,12 @@
 $kind: collection
+description: |-
+  매장 사장님(STORE_OWNER) 앱에서 쓰는 오프라인 가챠 API. 손님의 가챠권 QR(`GT-`)과 캡슐 속 상품 QR(`GP-`)을 스캔한다.
+
+  - 인증: `{{store-token}}` (역할 STORE_OWNER + 운영자가 매장에 연결한 계정). 일반 사용자·관리자 토큰은 401 `Access Denied`.
+  - 호출 순서
+    1. `Ticket Scan`: 손님 앱의 가챠권 QR 스캔 → 사용됨, `ticketId` 받음
+    2. 손님이 매장의 가챠 장비를 돌린다 (결과는 장비가 정하고 서버는 모른다)
+    3. `Prize Scan`: `ticketId` + 캡슐 속 상품 QR `code` → 지급 완료
+    4. `Store History`: 내 매장 이력 확인
+  - 사장님은 사용·지급을 되돌릴 수 없다. 취소는 운영자(Admin Gacha 폴더)만 한다.
+  - 시각은 LocalDateTime 문자열 (`2026-11-28T14:05:12`, 초 이하 자리가 붙을 수 있음).

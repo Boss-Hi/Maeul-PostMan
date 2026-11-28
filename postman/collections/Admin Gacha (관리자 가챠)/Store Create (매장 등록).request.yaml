@@ -2,13 +2,23 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/stores"
 method: POST
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
-  regionCode, code 는 region_subdivisions 의 시도 코드와 시군구 코드를 각각 보낸다.
+  가챠 장비를 둔 오프라인 매장을 등록한다. 운영자 화면의 매장 등록 폼에서 호출한다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청 (JSON)** - 모두 필수, 공백 불가
+    - `name` (string): 매장 이름 (DB 컬럼 최대 100자)
+    - `regionCode` (string): 시도 코드 = `region_subdivisions.region_code` (예: 경기도 `41`)
+    - `code` (string): 시군구 코드 = `region_subdivisions.code` (예: 화성시 `590`). 시도 코드와 이어 붙이지 않고 각각 보낸다. 자릿수를 가정하지 않는다.
+  - **응답 data** (`StoreResponse`): `id` (number), `name`, `regionCode`, `code` (시군구 코드, DB 에서는 subdivision_code)
+  - **오류** (400)
+    - `시군구를 찾을 수 없습니다: {regionCode}, {code}` - 두 코드 조합이 region_subdivisions 에 없음
+    - name/regionCode/code 누락/빈 값이면 400, message 는 Bean Validation 기본 메시지 (서버 locale 에 따라 예: `must not be blank`). 본문 JSON 이 깨지거나 타입이 틀리면 400 `요청 본문을 읽을 수 없습니다.`
+  - **프론트 참고**: 시군구 선택 목록은 일정과 같은 지역 목록(시도 코드 + 시군구 코드)을 쓴다. 등록 뒤 `Store Owner Add` 로 사장님을 연결한다.
 body:
   type: json
   content: |-
     {
-      "name": "",
+      "name": "더온전히 정조효공원점",
       "regionCode": "41",
       "code": "590"
     }
@@ -16,4 +26,5 @@ auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Store Create (매장 등록).resources/examples
 order: 5200

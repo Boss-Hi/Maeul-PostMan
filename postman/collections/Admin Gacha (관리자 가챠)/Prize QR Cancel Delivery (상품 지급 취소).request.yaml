@@ -2,19 +2,31 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/prize-qrs/:prizeQrId/cancel-delivery"
 method: POST
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  지급 완료된 상품 QR 을 되돌린다. 그 상품 QR 은 다시 쓸 수 있게 되고 가챠권과의 연결이 끊어진다 (가챠권은 사용됨 상태로 남는다).
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**
+    - path `prizeQrId` (number): 상품 QR id (code 가 아님)
+    - body `reason` (string, 필수, 공백 불가, 최대 500자 DB 컬럼): 취소 사유. 누가(로그인한 운영자), 언제, 왜가 이력에 남는다.
+  - **응답 data**: `null`
+  - **오류** (400)
+    - `상품 QR 을 찾을 수 없습니다: {prizeQrId}`
+    - `지급되지 않은 상품 QR 입니다.`
+    - reason 누락/빈 값이면 400, message 는 Bean Validation 기본 메시지 (서버 locale 에 따라 예: `must not be blank`). 본문 JSON 이 깨지거나 타입이 틀리면 400 `요청 본문을 읽을 수 없습니다.`
+  - **프론트 참고**: 가챠권 사용까지 되돌리려면 이 API 다음에 `Ticket Cancel Use` 를 호출한다. 지급했던 매장 이력에 `PRIZE_DELIVERY_CANCELLED` 로 남는다.
 pathVariables:
   - key: prizeQrId
-    value: "1"
-    description: ""
+    value: "101"
+    description: "상품 QR id (Prize QR Issue / Prize QR Index 의 id. code 가 아님)"
 body:
   type: json
   content: |-
     {
-      "reason": ""
+      "reason": "캡슐과 다른 상품 QR 을 스캔함"
     }
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Prize QR Cancel Delivery (상품 지급 취소).resources/examples
 order: 5300

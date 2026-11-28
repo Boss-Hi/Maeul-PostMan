@@ -1,8 +1,24 @@
 $kind: http-request
 url: "{{server-url}}/api/users/me/profile"
 method: GET
+description: |-
+  내 프로필을 조회한다. 마이페이지·프로필 수정 화면 진입 시 호출한다.
+
+  - **인증**: 필요 (`Authorization: Bearer <accessToken>`, 모든 역할)
+  - **요청**: 없음
+  - **응답 data (ProfileResponse)**
+    - `userId`: 사용자 ID
+    - `email`: 계정 이메일. 카카오·Apple 계정은 실제 이메일이 아닌 `{수단}_{ID}@{수단}.local`
+    - `nickname`: 닉네임
+    - `name`: 이름. 설정 전이면 `null`
+    - `description`: 자기소개. 없으면 `null`
+    - `avatarUrl`: 아바타 이미지 URL. 없으면 `null`
+    - `year`, `month`, `day`: 생년월일 (숫자). 설정 전이면 `0`
+  - **오류**: 401 토큰이 없거나 만료·위조 (`Access Denied`). 토큰은 맞는데 사용자가 없으면 본문 형식이 다른 401. 프로필 행이 없는 계정이면 500 (코드상 null 처리 없음)
+  - **프론트 참고**: 401 이면 토큰 갱신(`POST /api/auth/token/refresh`) 후 한 번 재시도
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Profile Show (프로필 조회).resources/examples
 order: 1759483727288524

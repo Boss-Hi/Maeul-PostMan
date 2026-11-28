@@ -1,14 +1,33 @@
 $kind: http-example
+auth:
+  type: noauth
 request:
-  url: "{{server-url}}/api/location?latitude=37.1&longitude=126.1"
+  url: "{{server-url}}/api/location?latitude=37.5264&longitude=126.8962"
   method: GET
   queryParams:
-    latitude: "37.1"
-    longitude: "126.1"
+    - key: latitude
+      value: "37.5264"
+      disabled: false
+      description: "위도 (필수, 숫자)"
+    - key: longitude
+      value: "126.8962"
+      disabled: false
+      description: "경도 (필수, 숫자)"
 response:
   statusCode: 200
-  statusText: ""
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
   body:
     type: json
-    content: ""
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "region1depth": "서울특별시",
+          "region2depth": "영등포구"
+        }
+      }
 order: 1789927306942

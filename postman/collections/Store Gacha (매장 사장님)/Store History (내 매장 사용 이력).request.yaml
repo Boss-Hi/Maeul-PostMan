@@ -1,17 +1,38 @@
 $kind: http-request
 url: "{{server-url}}/api/store/gacha/history?page=0&size=20"
 method: GET
+description: |-
+  내 매장(로그인한 사장님이 속한 매장)의 오프라인 가챠 이력을 최근 순으로 페이지 조회한다. 사장님 앱의 사용 이력 화면에서 호출한다.
+
+  - **인증**: 필수. `Authorization: Bearer {{store-token}}`, 역할 STORE_OWNER 이고 운영자가 매장에 연결한 계정만 쓸 수 있다.
+    - 토큰이 없거나 만료됐거나, 일반 사용자(USER)·관리자(ADMIN) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+    - 역할은 STORE_OWNER 이지만 매장에 연결되지 않은 계정이면 **400** `매장에 연결된 사장님이 아닙니다.`
+  - **요청 (query)**: `page` (0부터, 기본 0), `size` (기본 20). 다른 매장 이력은 볼 수 없다.
+  - **응답 data**: Spring Page (`content` + `page`).
+    - `content[]` (`OfflineGachaLogResponse`)
+      - `id` (number): 이력 id
+      - `action` (string enum): `TICKET_USED` 가챠권 사용, `PRIZE_DELIVERED` 상품 지급, `TICKET_USE_CANCELLED` 운영자가 가챠권 사용 취소, `PRIZE_DELIVERY_CANCELLED` 운영자가 상품 지급 취소
+      - `ticketId` (number|null): 관련 가챠권 id
+      - `prizeQrId` (number|null): 관련 상품 QR id (가챠권 이력이면 null)
+      - `storeId` (number): 매장 id
+      - `actorUserId` (number): 스캔한 사장님 또는 취소한 운영자의 사용자 id
+      - `reason` (string|null): 취소 사유 (취소 이력에만 있음)
+      - `createdAt` (string, LocalDateTime): 기록 시각
+    - `page`: `size`, `number`(현재 페이지, 0부터), `totalElements`, `totalPages`
+  - **오류**: 400 `매장에 연결된 사장님이 아닙니다.`, 401 `Access Denied` (역할이 STORE_OWNER 가 아님/토큰 없음·만료).
+  - **프론트 참고**: 이력에는 운영자의 취소도 이 매장 기준으로 나온다. 상품 이름은 응답에 없다 (상품 종류 id 는 이 API 에 없고 prizeQrId 만 있다).
 queryParams:
   - key: page
     value: "0"
     disabled: false
-    description: "0부터"
+    description: "페이지 번호 (0부터, 기본 0)"
   - key: size
     value: "20"
     disabled: false
-    description: ""
+    description: "페이지 크기 (기본 20)"
 auth:
   type: bearer
   credentials:
     token: "{{store-token}}"
+examples: .resources/Store History (내 매장 사용 이력).resources/examples
 order: 5190

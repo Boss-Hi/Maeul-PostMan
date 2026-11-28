@@ -2,22 +2,31 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/prize-kinds/:kindId/qrs?page=0&size=50"
 method: GET
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
-pathVariables:
-  - key: kindId
-    value: "1"
-    description: ""
+  상품 종류의 상품 QR 목록을 id 오름차순으로 페이지 조회한다. 인쇄 대상 확인과 지급 상태 확인에 쓴다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**: path `kindId`, query `page` (0부터, 기본 0), `size` (기본 50)
+  - **응답 data**: Spring Page
+    - `content[]` (`PrizeQrResponse`): `id`, `kindId`, `code` (`GP-...`), `delivered` (boolean), `deliveredAt` (LocalDateTime|null), `ticketId` (연결된 가챠권 id|null)
+    - `page`: `size`, `number` (0부터), `totalElements`, `totalPages`
+  - **오류**: 401 `Access Denied`. 없는 kindId 는 오류 없이 빈 페이지.
+  - **프론트 참고**: 지급된 QR 을 잘못 처리했으면 그 `id` 로 `Prize QR Cancel Delivery` 를 호출한다.
 queryParams:
   - key: page
     value: "0"
     disabled: false
-    description: ""
+    description: "페이지 번호 (0부터, 기본 0)"
   - key: size
     value: "50"
     disabled: false
-    description: ""
+    description: "페이지 크기 (기본 50)"
+pathVariables:
+  - key: kindId
+    value: "2"
+    description: "상품 종류 id (Prize Kind Create / Prize Kind Index 의 id)"
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Prize QR Index (상품 QR 목록).resources/examples
 order: 5270

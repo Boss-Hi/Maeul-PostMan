@@ -1,0 +1,36 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+request:
+  url: "{{server-url}}/api/admin/gacha/prize-kinds"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": [
+          {
+            "id": 1,
+            "name": "화성 한정 스티커",
+            "issued": 500,
+            "delivered": 87
+          },
+          {
+            "id": 2,
+            "name": "마을 펫 키링",
+            "issued": 200,
+            "delivered": 13
+          }
+        ]
+      }
+order: 52500

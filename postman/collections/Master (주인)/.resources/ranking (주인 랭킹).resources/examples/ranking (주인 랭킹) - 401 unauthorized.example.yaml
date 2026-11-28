@@ -1,0 +1,41 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/master/ranking?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: regionCode
+      value: "26"
+      disabled: true
+      description: "시도 코드 (region_subdivisions.region_code). 선택. 없으면 전국"
+    - key: code
+      value: "350"
+      disabled: true
+      description: "시군구 코드 (region_subdivisions.code). 선택. 보낼 때는 regionCode 와 함께 보내야 함"
+    - key: page
+      value: "0"
+      disabled: false
+      description: "페이지 번호 (0부터). 선택, 기본 0"
+    - key: size
+      value: "10"
+      disabled: false
+      description: "페이지 크기. 선택, 기본 10. 1~100 으로 맞춰짐"
+response:
+  statusCode: 401
+  statusText: "Unauthorized"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 20002

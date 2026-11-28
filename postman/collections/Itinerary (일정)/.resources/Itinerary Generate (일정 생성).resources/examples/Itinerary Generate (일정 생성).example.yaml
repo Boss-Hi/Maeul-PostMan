@@ -10,14 +10,25 @@ request:
     type: json
     content: |-
       {
-        "tour_id": 3497502,
-        "startDate": "20261010",
-        "endDate": "20261015"
+        "tour_id": "2756476",
+        "startDate": "20261017",
+        "endDate": "20261018",
+        "pace": "MODERATE",
+        "dayStartTime": "09:30",
+        "dayEndTime": "22:30"
       }
 response:
   statusCode: 200
-  statusText: ""
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
   body:
     type: json
-    content: ""
-order: 1789927283512
+    content: |-
+      {
+        "success": true,
+        "message": "일정 생성 요청이 성공적으로 처리되었습니다.",
+        "data": 12
+      }
+order: 1000

@@ -1,0 +1,35 @@
+$kind: http-example
+name: "Itinerary Schedule Show - 400 없는 상세 일정"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:itinerary/days/:itineraryDay/schedules/:id"
+  method: GET
+  pathVariables:
+    - key: itinerary
+      value: "12"
+      description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
+    - key: itineraryDay
+      value: "31"
+      description: "일차 ID (일정 응답 days[].id. dayNumber 가 아님)"
+    - key: id
+      value: "999"
+      description: "없는 상세 일정 ID"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "일정 항목을 찾을 수 없습니다: 999"
+      }
+order: 2000

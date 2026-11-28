@@ -1,10 +1,33 @@
 $kind: http-request
-url: "{{server-url}}/api/timeline?date=2026-11-15"
+url: "{{server-url}}/api/timeline?date=2026-11-28"
 method: GET
+description: |-
+  하루 위치 기록을 머문 장소(STAY)와 이동(MOVE) 구간으로 묶어 돌려준다. 타임라인(하루 기록) 화면에서 날짜를 고를 때 호출.
+
+  - **인증**: 필요 (본인 기록만)
+  - **요청**: 쿼리 `date` (필수, `yyyy-MM-dd`). 그날 00:00 ~ 24:00 (Asia/Seoul) 기록 대상
+  - **응답 data**
+    - `date`: 요청 날짜
+    - `segments[]`: 시간순 구간. 기록이 없으면 `[]`
+      - 공통: `type`(STAY / MOVE), `startAt`, `endAt`(Asia/Seoul 시각, 시간대 없는 `yyyy-MM-ddTHH:mm:ss`), `durationSeconds`, `pointCount`(구간 기록 수)
+      - STAY(머문 장소): 반경 100m 안에 5분 이상 머문 구간. `latitude`, `longitude` = 구간 중심 좌표. 5분 미만으로 벗어났다 돌아온 GPS 튐은 한 STAY로 합침
+      - MOVE(이동): STAY 사이 구간. `distanceMeters`(경로 거리 합, m 정수), `path[]`(`{latitude, longitude, recordedAt}`, 앞뒤 STAY의 경계 기록 포함)
+      - 해당 없는 필드는 응답에서 빠짐 (STAY에는 distanceMeters/path 없음, MOVE에는 latitude/longitude 없음)
+  - **오류**
+    - 400 `Required request parameter 'date' for method parameter type LocalDate is not present`
+    - 400 날짜 형식 오류 (Spring 변환 오류 메시지)
+    - 401 `Access Denied`
+  - **프론트 참고**
+    - 반경 100m, 최소 5분은 서버 기본값(환경 설정으로 바뀔 수 있음)
+    - 하루 단위 삭제 API는 현재 서버에 없음
 queryParams:
-  date: 2026-11-15
+  - key: date
+    value: "2026-11-28"
+    disabled: false
+    description: "조회할 날짜 (필수, yyyy-MM-dd, Asia/Seoul 기준 하루)"
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: ".resources/위치 기록 조회.resources/examples"
 order: 2000

@@ -1,0 +1,74 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/surveys/responses/current"
+  method: PUT
+  body:
+    type: json
+    content: |-
+      {
+        "answers": [
+          {
+            "questionId": 1,
+            "selectedOptionIds": [
+              3
+            ]
+          },
+          {
+            "questionId": 2,
+            "selectedOptionIds": [
+              7
+            ]
+          },
+          {
+            "questionId": 3,
+            "selectedOptionIds": [
+              11
+            ]
+          },
+          {
+            "questionId": 4,
+            "selectedOptionIds": [
+              16
+            ]
+          },
+          {
+            "questionId": 5,
+            "selectedOptionIds": [
+              25
+            ]
+          },
+          {
+            "questionId": 6,
+            "selectedOptionIds": [
+              27,
+              29
+            ]
+          },
+          {
+            "questionId": 7,
+            "selectedOptionIds": [
+              34
+            ]
+          }
+        ]
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "존재하지 않는 설문 응답입니다. UserID: 42, SurveyID: 1"
+      }
+order: 9132

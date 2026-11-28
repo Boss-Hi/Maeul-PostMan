@@ -2,9 +2,26 @@ $kind: http-request
 url: "{{server-url}}/api/gacha/tickets"
 method: GET
 description: |-
-  status: USABLE, USED(상품 대기), PRIZE_RECEIVED(상품 받음), EXPIRED. code 가 QR 에 담길 값이다.
+  내 오프라인 가챠권을 최근 순으로 조회한다. 가챠권 목록 화면과, 소켓 연결 직후 놓친 발급을 확인할 때 호출한다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: 파라미터 없음
+  - **응답 data**: 배열
+    - id: 가챠권 ID (QR 이미지 요청의 path 값)
+    - code: QR 에 담기는 1회용 코드 ("GT-" + 24자). 사장님이 이 값을 스캔한다. 직접 QR 을 그릴 때는 이 값을 인코딩한다
+    - status: USABLE(사용 가능) | USED(사장님이 스캔함, 상품 대기) | PRIZE_RECEIVED(상품 QR 연결됨, 상품 받음) | EXPIRED(쓰지 않고 유효기간 지남). 사용됨 이후에는 만료되지 않는다
+    - expiresAt: 유효기간 끝 (발급 + 관리자 설정 일수, 기본 30일) / usedAt: 사용 시각 (안 썼으면 null) / createdAt: 발급 시각. LocalDateTime
+    - prizeName: PRIZE_RECEIVED 일 때 연결된 상품 종류 이름, 아니면 null
+  - **규칙**: 일정 완료 때 1장(서버 가챠와 별도), 사진 미션 성공 때 1장 발급된다. 어느 매장에서나 쓸 수 있고, 사장님은 되돌릴 수 없으며 운영자만 사용을 취소할 수 있다 (취소된 권은 다시 USABLE)
+  - **실시간 발급 알림 (STOMP)**
+    - 연결: {{server-url}}/ws-stomp (SockJS), CONNECT 헤더 Authorization: Bearer <accessToken>
+    - 구독: /private/queue/gacha-ticket-issued
+    - 페이로드: {"ticketId": 15, "eventType": "ITINERARY_COMPLETION", "expiresAt": "2026-12-28T10:30:00.418"}. eventType 은 ITINERARY_COMPLETION | PHOTO_MISSION. code 는 담기지 않는다
+    - 접속 중인 본인에게만 발급 커밋 직후 1회 보낸다. 오프라인이면 놓치고 다시 보내지 않으므로, 소켓 연결 직후와 알림을 받았을 때 이 API 를 다시 호출한다
+  - **오류**: 401 토큰 없음/만료
+  - **프론트 참고**: QR 은 GET /api/gacha/tickets/{id}/qr.png 로 받거나 code 로 앱에서 직접 그린다. USABLE 인 권만 QR 을 보여준다.
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Gacha Tickets (내 가챠권).resources/examples
 order: 5150

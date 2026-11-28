@@ -1,0 +1,42 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/points?size=20"
+  method: GET
+  queryParams:
+    - key: "size"
+      value: "20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "balance": 1300,
+          "transactions": [
+            {
+              "id": 15,
+              "amount": 100,
+              "reason": "OCCUPATION",
+              "createdAt": "2026-11-27T18:42:10.512301"
+            },
+            {
+              "id": 14,
+              "amount": 500,
+              "reason": "GACHA",
+              "createdAt": "2026-11-25T09:05:33.104877"
+            }
+          ]
+        }
+      }
+order: 9136

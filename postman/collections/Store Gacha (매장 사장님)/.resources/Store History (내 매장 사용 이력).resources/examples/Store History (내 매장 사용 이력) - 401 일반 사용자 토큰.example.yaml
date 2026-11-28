@@ -1,0 +1,31 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/store/gacha/history?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+      disabled: false
+    - key: size
+      value: "20"
+      disabled: false
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 51902

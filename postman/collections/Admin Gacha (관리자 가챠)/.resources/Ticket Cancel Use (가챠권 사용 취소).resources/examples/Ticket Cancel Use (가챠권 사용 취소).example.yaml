@@ -1,0 +1,32 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+request:
+  url: "{{server-url}}/api/admin/gacha/tickets/:ticketId/cancel-use"
+  method: POST
+  pathVariables:
+    - key: ticketId
+      value: "57"
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "사장님이 다른 손님의 가챠권을 잘못 스캔함"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": null
+      }
+order: 52900

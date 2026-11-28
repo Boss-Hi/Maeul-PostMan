@@ -1,0 +1,32 @@
+$kind: http-example
+name: "Itinerary Day Show - 400 다른 사용자의 일정"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:itinerary/days/:id"
+  method: GET
+  pathVariables:
+    - key: itinerary
+      value: "12"
+      description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
+    - key: id
+      value: "31"
+      description: "일차 ID (days[].id. dayNumber 가 아님)"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "해당 일정에 대한 수정 권한이 없습니다."
+      }
+order: 2000

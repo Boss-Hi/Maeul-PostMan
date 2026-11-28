@@ -1,1 +1,5 @@
 $kind: collection
+description: |-
+  로그인한 사용자 본인의 프로필 조회·수정.
+
+  호출 순서: 로그인 후 마이페이지 진입 시 `GET /api/users/me/profile` -> 수정 화면에서 바꾼 필드만 `PUT /api/users/me/profile` -> 응답의 최신 프로필로 화면 갱신.

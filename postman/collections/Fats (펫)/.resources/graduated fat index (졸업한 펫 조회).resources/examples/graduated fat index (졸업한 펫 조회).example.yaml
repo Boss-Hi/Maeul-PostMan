@@ -1,0 +1,53 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/fats/graduated?page=0&size=10"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+      disabled: false
+      description: "페이지 번호 (0부터). 선택, 기본 0"
+    - key: size
+      value: "10"
+      disabled: false
+      description: "페이지 크기. 선택, 기본 10"
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "content": [
+            {
+              "fatId": 3,
+              "regionSubdivisionId": 58,
+              "regionCode": "26",
+              "code": "350",
+              "sidoName": "부산광역시",
+              "sigunguName": "해운대구",
+              "adoptedAt": "2026-11-02T14:20:31.512",
+              "graduatedAt": "2026-11-28T10:12:45.201",
+              "level": 81,
+              "exp": 10200
+            }
+          ],
+          "page": {
+            "size": 10,
+            "number": 0,
+            "totalElements": 1,
+            "totalPages": 1
+          }
+        }
+      }
+order: 20000

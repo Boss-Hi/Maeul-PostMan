@@ -1,0 +1,25 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/app?src=shop_1"
+  method: GET
+  queryParams:
+    - key: "src"
+      value: "shop_1"
+  headers:
+    - key: "User-Agent"
+      value: "Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: "Content-Type"
+      value: "text/html;charset=UTF-8"
+    - key: "Cache-Control"
+      value: "no-store"
+  body:
+    type: text
+    content: |-
+      <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maeul 앱 설치</title><meta http-equiv="refresh" content="2;url=https://play.google.com/store/apps/details?id=com.bosshi.maeul"><style>body{font-family:sans-serif;text-align:center;margin:0;padding:48px 24px}.btn{display:block;max-width:280px;margin:12px auto;padding:14px;border-radius:10px;background:#222;color:#fff;text-decoration:none}.off{background:#bbb}</style></head><body><h1>Maeul</h1><p>앱을 설치하러 이동합니다.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.bosshi.maeul">Google Play</a></body></html>
+order: 9139

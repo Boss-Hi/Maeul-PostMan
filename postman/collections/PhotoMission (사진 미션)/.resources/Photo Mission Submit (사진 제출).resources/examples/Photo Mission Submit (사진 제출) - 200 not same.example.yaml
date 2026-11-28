@@ -1,0 +1,48 @@
+$kind: http-example
+name: "Photo Mission Submit - 판정 실패(success false)"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/photo-missions/:id/submit"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "7"
+      description: "사진 미션 ID (Photo Mission Current 의 id)"
+  body:
+    type: form-data
+    content:
+      - key: photo
+        value: ""
+        type: file
+        description: "방금 촬영한 사진 파일 (필수). JPEG/PNG/WebP, 5MB 이하"
+      - key: lat
+        value: "37.2081"
+        type: text
+        description: "현재 위치 위도 (필수, 숫자)"
+      - key: lng
+        value: "126.9892"
+        type: text
+        description: "현재 위치 경도 (필수, 숫자)"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "success": false,
+          "message": "같은 장소로 보이지 않아요. 기준 사진과 같은 곳을 다시 찍어 보세요.",
+          "remainingAttempts": 3,
+          "ticketIssued": false
+        }
+      }
+order: 2000

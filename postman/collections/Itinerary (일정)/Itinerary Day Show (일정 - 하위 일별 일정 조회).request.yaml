@@ -1,16 +1,23 @@
 $kind: http-request
 url: "{{server-url}}/api/itinerary/:itinerary/days/:id"
 method: GET
+description: |-
+  일정의 하루(일차) 하나를 상세 일정 목록과 함께 조회한다. 일차 탭을 다시 불러올 때 쓴다.
+
+  - **인증**: 필수 (Bearer), 본인 일정만
+  - **응답 data** (ItineraryDayResponse): id, date(`yyyy-MM-dd`), dayNumber, scheduleCount, schedules[] (일정 조회 응답의 days[] 원소와 같은 구조, schedules[].location 은 null)
+  - **오류**
+    - 400 `해당 일정에 대한 수정 권한이 없습니다.` (다른 사용자의 일정)
+    - 400 `일정을 찾을 수 없습니다: ` (없는 일정)
+    - 400 `일정을 찾을 수 없습니다: {id}` (그 일정에 없는 일차. 문구가 일정 없음과 같다)
+    - 401 토큰 없음/만료
 pathVariables:
   - key: itinerary
-    value: ""
-    description: 일정 id
+    value: "12"
+    description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
   - key: id
-    value: ""
-    description: 하위 일별 id
-body:
-  type: json
-  content: ""
+    value: "31"
+    description: "일차 ID (days[].id. dayNumber 가 아님)"
 auth:
   type: bearer
   credentials:

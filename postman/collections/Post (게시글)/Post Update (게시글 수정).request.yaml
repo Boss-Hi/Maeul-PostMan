@@ -1,15 +1,34 @@
 $kind: http-request
 url: "{{server-url}}/api/posts/:postId"
 method: PUT
+description: |-
+  게시글 제목과 본문을 바꾼다. 게시글 수정 화면의 저장 버튼에서 호출.
+
+  - **인증**: 불필요 (서버가 인증을 확인하지 않음)
+  - **요청**
+    - 경로 `postId`
+    - 본문 JSON
+      - `title` (필수): 새 제목, 최대 128자
+      - `content` (필수): 새 본문
+    - 둘 다 통째로 교체한다 (빠진 값은 null로 저장 시도). `category`는 바꿀 수 없음
+  - **응답**: `ApiResponse` 래퍼 **없이** 수정된 게시글 객체
+  - `id` 게시글 ID, `userId` 작성자 ID, `category` 분류(NEWS / QUESTION / INFO / TRADE / EVENT), `title`, `content`, `viewCount` 조회수, `createdAt` 작성 시각(ISO `yyyy-MM-ddTHH:mm:ss`)
+  - **오류**
+    - 400 `게시글을 찾을 수 없습니다.`
+    - 500 `title`/`content` 누락 또는 `title` 128자 초과 (DB 제약에서 실패)
+  - **프론트 참고**: 작성자 본인인지 서버가 확인하지 않는다. 수정 버튼 노출은 화면에서 `userId`로 판단
 pathVariables:
   - key: postId
     value: "1"
-    description: ""
+    description: "게시글 ID"
 body:
   type: json
   content: |-
     {
-      "title": "",
-      "content": ""
+      "title": "영등포 문래동 주말 플리마켓 정보 (시간 변경)",
+      "content": "이번 주 토요일 플리마켓은 오후 1시부터로 바뀌었어요."
     }
+auth:
+  type: noauth
+examples: ".resources/Post Update (게시글 수정).resources/examples"
 order: 5400

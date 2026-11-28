@@ -1,0 +1,34 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/posts?userId=1"
+  method: POST
+  queryParams:
+    - key: userId
+      value: "1"
+      disabled: false
+  body:
+    type: json
+    content: |-
+      {
+        "category": "FREE",
+        "title": "자유글",
+        "content": "안녕하세요"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "No enum constant com.bosshi.maeul.post.type.PostCategory.FREE"
+      }
+order: 5372

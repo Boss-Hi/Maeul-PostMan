@@ -1,0 +1,36 @@
+$kind: http-example
+name: "Itinerary Generate - 400 없는 주축제"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/generate"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "tour_id": "9999999",
+        "startDate": "20261017",
+        "endDate": "20261018",
+        "pace": "MODERATE",
+        "dayStartTime": "09:30",
+        "dayEndTime": "22:30"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "관광 정보를 찾을 수 없습니다: 9999999"
+      }
+order: 3000

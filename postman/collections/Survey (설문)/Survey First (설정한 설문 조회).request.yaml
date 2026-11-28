@@ -1,4 +1,26 @@
 $kind: http-request
 url: "{{server-url}}/api/surveys/first"
 method: GET
+description: |-
+  활성화된 설문(현재는 취향 조사 `MAEUL_FIRST_SURVEY`) 하나를 질문·옵션과 함께 조회한다. 설문 화면을 그릴 때 호출한다.
+
+  - **인증**: 없음 (공개)
+  - **요청**: 없음
+  - **응답 data**
+    - `surveyId`: 설문 ID (제출 시 `surveyId`)
+    - `code`: 설문 코드 (예: `MAEUL_FIRST_SURVEY`)
+    - `title`: 설문 제목
+    - `totalSteps`: 질문 수 (진행 표시용)
+    - `questions[]` (stepOrder 오름차순)
+      - `questionId`, `stepOrder`(1부터)
+      - `stepBadge`: `AGE` | `OCCUPATION` | `TRIP_PURPOSE` | `THEME` | `STAY` | `TASTE` | `ROUTE`
+      - `title`, `subTitle`(없으면 null)
+      - `questionType`: `SINGLE_CHOICE` | `MULTIPLE_CHOICE`
+      - `isRequired`: 필수 여부
+      - `options[]` (optionOrder 오름차순): `optionId`, `label`, `subLabel`(없으면 null), `value`(예: `age_20`), `iconUrl`(없으면 null)
+  - **오류**: 400 `활성화된 설문이 존재하지 않습니다.`
+  - **프론트 참고**: 질문·옵션 ID 를 하드코딩하지 말고 이 응답의 값을 쓴다. 마지막 질문(ROUTE, 일정 템포)의 `value` relaxed/moderate/packed 가 일정 생성 페이스 기본값이 된다
+auth:
+  type: noauth
+examples: .resources/Survey First (설정한 설문 조회).resources/examples
 order: 1788617414050

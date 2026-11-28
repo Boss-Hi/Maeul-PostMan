@@ -1,6 +1,20 @@
 $kind: http-request
 url: "{{server-url}}/api/festivals/categories"
 method: GET
+description: |-
+  축제 검색에 쓰는 카테고리(관광 분류 대분류) 목록. 축제 목록 화면의 카테고리 탭/필터에서 호출.
+
+  - **인증**: 불필요
+  - **요청**: 파라미터 없음
+  - **응답 data**: 배열
+    - `id`: 관광 카테고리 DB ID (숫자)
+    - `name`: 카테고리 이름 (축제/공연/행사, 체험관광, 역사관광, 문화관광)
+  - **오류**: 일반 500 외 없음
+  - **프론트 참고**
+    - 대상은 코드 EV, EX, HS, VE 인 대분류 4개. 순서는 DB 조회 순서 그대로
+    - 응답에 **코드가 없다**. `Festival Index`의 `tourCategoryCode`에는 `EV`/`EX`/`HS`/`VE`를 보내야 하므로, 이름-코드 매핑은 화면에서 고정하거나 `/api/tour-categories`의 `id`(소문자 코드)를 대문자로 바꿔 쓴다
+    - 예시의 `id` 숫자는 샘플이며 실제 값은 DB에 따라 다름
 auth:
   type: noauth
+examples: ".resources/Festival Categories (축제 카테고리).resources/examples"
 order: 3739119771106243

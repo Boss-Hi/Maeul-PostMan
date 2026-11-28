@@ -1,0 +1,30 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{store-token}}"
+request:
+  url: "{{server-url}}/api/store/gacha/tickets/scan"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "code": "GP-q3Zx8LmN0pRt2VwY5aBcD7eF"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "가챠권 QR 이 아닙니다."
+      }
+order: 51702

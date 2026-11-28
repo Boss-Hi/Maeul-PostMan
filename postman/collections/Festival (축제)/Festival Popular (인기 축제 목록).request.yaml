@@ -1,6 +1,18 @@
 $kind: http-request
 url: "{{server-url}}/api/festivals/popular"
 method: GET
+description: |-
+  축제 10개를 돌려준다. 홈/메인의 "인기 축제" 영역에서 호출.
+
+  - **인증**: 불필요
+  - **요청**: 파라미터 없음
+  - **응답 data**: 축제(Tour) 배열, 최대 10개. 필드는 `Festival Index`의 `content[]` 항목과 같음
+  - **오류**: 일반 500 외 없음
+  - **프론트 참고**
+    - 실제 인기도 기준이 아니라 contentTypeId "15"(축제/공연/행사) 중 **무작위 10개**다. 호출할 때마다 목록과 순서가 바뀜
+    - 종료된 축제도 섞일 수 있음 (기간 조건 없음). 필요하면 `eventEndDate`로 화면에서 거른다
+    - 페이지 래퍼 없이 배열이 바로 `data`에 옴
 auth:
   type: noauth
+examples: ".resources/Festival Popular (인기 축제 목록).resources/examples"
 order: 3577654436099493

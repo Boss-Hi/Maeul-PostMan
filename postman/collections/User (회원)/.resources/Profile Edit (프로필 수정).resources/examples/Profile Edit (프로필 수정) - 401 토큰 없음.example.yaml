@@ -1,0 +1,28 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/users/me/profile"
+  method: PUT
+  body:
+    type: json
+    content: |-
+      {
+        "nickname": "마을여행자"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 9123

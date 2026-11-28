@@ -2,9 +2,23 @@ $kind: http-request
 url: "{{server-url}}/api/photo-missions/current"
 method: GET
 description: |-
-  진행 중 일정의 사진 미션. referencePhotos 의 imageUrl 이 / 로 시작하면 서버 주소를 앞에 붙인다. 없으면 빈 목록.
+  진행 중(또는 예정) 일정에 붙은 사진 미션 목록. 사진 미션 퀴즈 화면 진입 시 호출한다.
+
+  - **인증**: 필수 (Bearer)
+  - **대상 일정**: `GET /api/itinerary/current` 와 같은 규칙. 일정이 없거나 사진 미션이 없으면 빈 배열 `[]`
+  - **언제 붙나**: 앵커 일정(주축제가 화성시)에서 상세 일정 제목에 장소 키워드(예: `융건릉`)가 있고 기준 사진이 등록된 장소일 때, 일정 생성/기간 변경 시 자동으로 붙는다
+  - **응답 data[]** (PhotoMissionResponse)
+    - id: 사진 미션 ID (제출 API 의 `:id`)
+    - placeName: 장소 이름
+    - referencePhotos[]: { id, imageUrl } 퀴즈로 보여 줄 기준 사진 (정조효공원·융건릉은 3장). 이 중 하나라도 같은 지점을 찍으면 성공
+      - imageUrl 이 `/` 로 시작하면 서버 경로(`/api/photo-missions/reference-photos/{id}/image`)이므로 `{{server-url}}` 을 앞에 붙인다. 아니면 운영자가 등록한 외부 URL 그대로
+    - status: `READY` | `COMPLETE`
+    - remainingAttempts: 오늘 남은 시도 횟수 (하루 5회, 서울 시간 자정에 초기화)
+    - startDate, endDate (`yyyy-MM-dd`): 제출 가능한 기간 (일정 기간)
+  - **오류**: 401 토큰 없음/만료
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Photo Mission Current (진행 중 사진 미션).resources/examples
 order: 5330

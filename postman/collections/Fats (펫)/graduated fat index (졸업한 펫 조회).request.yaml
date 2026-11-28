@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{server-url}}/api/fats/graduated?page=0&size=10"
+method: GET
+description: |-
+  내가 졸업시킨 펫을 최근 졸업 순으로 조회한다. 펫 도감/졸업 기록 화면에서 호출한다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: page(0부터, 기본 0), size(기본 10). sort 는 무시되고 항상 졸업 시각 내림차순
+  - **응답 data**: Spring Page (via-dto). content[] 항목:
+    - fatId, regionSubdivisionId, regionCode, code, sidoName, sigunguName: 펫과 그 시군구
+    - adoptedAt / graduatedAt: 분양 시각 / 졸업 시각 (LocalDateTime)
+    - level / exp: 졸업 때의 레벨과 경험치 (이후 바뀌지 않음)
+    - page = {size, number, totalElements, totalPages}
+  - **오류**: 401 토큰 없음/만료
+  - **프론트 참고**: 졸업 가챠 결과는 여기 없다. 가챠 결과는 GET /api/gacha/results 로 본다.
+queryParams:
+  - key: page
+    value: "0"
+    disabled: false
+    description: "페이지 번호 (0부터). 선택, 기본 0"
+  - key: size
+    value: "10"
+    disabled: false
+    description: "페이지 크기. 선택, 기본 10"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+examples: .resources/graduated fat index (졸업한 펫 조회).resources/examples
+order: 2000

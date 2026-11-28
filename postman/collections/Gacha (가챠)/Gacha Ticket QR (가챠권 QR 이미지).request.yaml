@@ -2,13 +2,22 @@ $kind: http-request
 url: "{{server-url}}/api/gacha/tickets/:ticketId/qr.png"
 method: GET
 description: |-
-  PNG. Authorization 헤더가 필요해서 <img src> 로는 못 쓴다.
+  가챠권 QR 이미지를 PNG 로 받는다. 매장에서 사장님에게 QR 을 보여줄 때 호출한다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: path 의 ticketId
+  - **응답**: JSON 이 아니라 PNG 바이너리 (Content-Type: image/png, 320×320). QR 에는 가챠권 code 가 담긴다
+  - **규칙**: 상태와 관계없이(사용됨·만료 포함) 본인 가챠권이면 이미지를 준다. 사용 가능 여부는 GET /api/gacha/tickets 의 status 로 판단한다
+  - **오류**
+    - 400 "가챠권을 찾을 수 없습니다: 99" (없는 ID, 남의 권, 삭제된 권). 오류 본문은 JSON 이다
+    - 401 토큰 없음/만료
+  - **프론트 참고**: Authorization 헤더가 필요해서 <img src> 로 바로 쓸 수 없다. fetch 로 받아 Blob URL 로 보여주거나, code 를 앱에서 직접 QR 로 그린다.
 pathVariables:
   - key: ticketId
-    value: "1"
-    description: "가챠권 ID"
+    value: "15"
+    description: "가챠권 ID (GET /api/gacha/tickets 의 id). 본인 가챠권만 가능"
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Gacha Ticket QR (가챠권 QR 이미지).resources/examples
 order: 5160

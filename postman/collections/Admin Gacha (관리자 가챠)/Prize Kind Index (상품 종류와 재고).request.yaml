@@ -2,10 +2,18 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/prize-kinds"
 method: GET
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
-  issued 가 재고(발급한 상품 QR 개수), delivered 가 지급 완료 개수.
+  상품 종류 전체와 종류별 재고를 id 오름차순으로 조회한다 (페이지 없음). 운영자 재고 화면에서 호출한다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**: 없음
+  - **응답 data**: `PrizeKindResponse[]`
+    - `id`, `name`
+    - `issued` (number): 재고 = 발급한(삭제되지 않은) 상품 QR 개수
+    - `delivered` (number): 그중 지급 완료된 개수. 남은 수량은 `issued - delivered` 로 계산한다.
+  - **오류**: 401 `Access Denied`
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Prize Kind Index (상품 종류와 재고).resources/examples
 order: 5250

@@ -2,13 +2,20 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/stores/:storeId/owners"
 method: GET
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  매장에 연결된 사장님 목록을 조회한다 (페이지 없음).
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**: path `storeId` (number)
+  - **응답 data**: `StoreOwnerResponse[]` - `id` (연결 id), `storeId`, `userId`. 없는 매장 id 여도 오류 없이 `[]`.
+  - **오류**: 401 `Access Denied`, storeId 가 숫자가 아니면 400 (Spring 변환 오류 메시지)
+  - **프론트 참고**: 사용자 이름·이메일은 응답에 없다. 사용자 정보가 필요하면 userId 로 따로 조회한다.
 pathVariables:
   - key: storeId
-    value: "1"
-    description: ""
+    value: "3"
+    description: "매장 id (Store Create / Store Index 의 id)"
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Store Owner Index (사장님 목록).resources/examples
 order: 5230

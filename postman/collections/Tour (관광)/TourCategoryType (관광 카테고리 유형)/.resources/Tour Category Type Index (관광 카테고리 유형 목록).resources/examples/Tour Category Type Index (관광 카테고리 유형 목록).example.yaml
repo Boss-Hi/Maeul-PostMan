@@ -1,0 +1,32 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/tour-category-types"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "id": 1,
+          "contentTypeId": "12",
+          "contentTypeIdMultiLang": "76",
+          "name": "관광지"
+        },
+        {
+          "id": 3,
+          "contentTypeId": "15",
+          "contentTypeIdMultiLang": "85",
+          "name": "축제/공연/행사"
+        }
+      ]
+order: 5081

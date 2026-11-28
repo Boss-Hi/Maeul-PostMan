@@ -1,0 +1,28 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/fats/:fat/graduate"
+  method: POST
+  pathVariables:
+    - key: fat
+      value: "5"
+      description: "아직 건국 전인 펫"
+response:
+  statusCode: 400
+  statusText: "Bad Request"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "건국(Lv.81)부터 졸업할 수 있습니다."
+      }
+order: 15051

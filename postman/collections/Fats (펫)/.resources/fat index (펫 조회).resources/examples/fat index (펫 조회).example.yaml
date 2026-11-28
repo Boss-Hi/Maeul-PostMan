@@ -1,0 +1,70 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/fats"
+  method: GET
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "fats": [
+            {
+              "fatId": 3,
+              "regionSubdivisionId": 58,
+              "regionCode": "26",
+              "code": "350",
+              "sidoName": "부산광역시",
+              "sigunguName": "해운대구",
+              "adoptedAt": "2026-11-02T14:20:31.512",
+              "level": 81,
+              "stageName": "건국",
+              "exp": 10200,
+              "levelExp": 120,
+              "nextLevelExp": 126,
+              "maxLevel": false,
+              "foundingLevel": 81,
+              "exchangeable": true
+            },
+            {
+              "fatId": 5,
+              "regionSubdivisionId": 1,
+              "regionCode": "11",
+              "code": "110",
+              "sidoName": "서울특별시",
+              "sigunguName": "종로구",
+              "adoptedAt": "2026-11-20T09:05:12.034",
+              "level": 22,
+              "stageName": null,
+              "exp": 2650,
+              "levelExp": 4,
+              "nextLevelExp": 126,
+              "maxLevel": false,
+              "foundingLevel": 81,
+              "exchangeable": false
+            }
+          ],
+          "maxActiveFats": 3,
+          "suggestedAdoptionRegions": [
+            {
+              "regionSubdivisionId": 62,
+              "regionCode": "26",
+              "code": "710",
+              "sidoName": "부산광역시",
+              "sigunguName": "기장군"
+            }
+          ]
+        }
+      }
+order: 10000

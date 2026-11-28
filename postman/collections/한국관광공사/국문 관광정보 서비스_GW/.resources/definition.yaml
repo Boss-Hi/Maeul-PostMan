@@ -1,3 +1,7 @@
 $kind: collection
 name: 국문 관광정보 서비스_GW
+description: |-
+  한국관광공사 국문 관광정보 서비스_GW (공공데이터포털 TourAPI) 호출 모음이다. 백엔드가 호출하는 외부 API이며 프론트엔드가 직접 호출하는 대상이 아니다.
+  - 환경 변수 open-api-url, open-api-korService2-path, open-api-service-key 가 필요하다.
+  - 프론트엔드 연동은 Maeul API 폴더(Festival, Tour, Region 등)를 사용한다.
 order: 1787132733703

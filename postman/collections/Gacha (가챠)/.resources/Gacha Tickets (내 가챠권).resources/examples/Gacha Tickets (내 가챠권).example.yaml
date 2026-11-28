@@ -1,0 +1,42 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/gacha/tickets"
+  method: GET
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": [
+          {
+            "id": 15,
+            "code": "GT-q3V9xLm2PzT8kR4wYc1NbHs7",
+            "status": "USABLE",
+            "expiresAt": "2026-12-28T10:30:00.418",
+            "usedAt": null,
+            "prizeName": null,
+            "createdAt": "2026-11-28T10:30:00.420"
+          },
+          {
+            "id": 11,
+            "code": "GT-Zk8sW2nQ0vHc5JtR1yLp9MaE",
+            "status": "PRIZE_RECEIVED",
+            "expiresAt": "2026-12-15T13:05:41.100",
+            "usedAt": "2026-11-20T15:22:09.310",
+            "prizeName": "마을 캐릭터 키링",
+            "createdAt": "2026-11-15T13:05:41.102"
+          }
+        ]
+      }
+order: 51500

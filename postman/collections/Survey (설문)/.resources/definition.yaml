@@ -1,1 +1,12 @@
 $kind: collection
+description: |-
+  사용자 성향 설문(취향 조사). 설문 응답은 일정 생성 시 페이스(일정 템포) 기본값과 "사전 등록 정보" 카드에 쓰인다.
+
+  용어: 응답(SurveyResponse) = 한 사용자가 설문 하나에 낸 결과 전체. **답변(SurveyAnswer) = 선택한 옵션 1개** (복수 선택 질문에서 2개 고르면 답변 2개). 수정은 응답 단위로 답변 전체를 교체한다.
+
+  호출 순서
+  1. `GET /api/surveys/first` 로 질문·옵션 ID 를 받아 설문 화면을 그린다 (로그인 불필요)
+  2. 처음 제출: `POST /api/surveys`
+  3. 다시 들어왔을 때: `GET /api/surveys/responses/current` 로 이전 선택을 채운다 (없으면 400)
+  4. 수정: `PUT /api/surveys/responses/current` (답변 전체 교체)
+  5. 일정 설정 화면: `GET /api/surveys/responses/current/summary`

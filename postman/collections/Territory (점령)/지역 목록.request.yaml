@@ -1,9 +1,29 @@
 $kind: http-request
 url: "{{server-url}}/api/territory/regions"
 method: GET
+description: |-
+  점령 화면에서 쓰는 지역 목록(전국 / 시도 / 시군구)을 돌려준다. 순위 화면의 지역 선택 UI에서 호출.
+
+  - **인증**: 필요
+  - **요청**: 쿼리 `parentRegionId` (선택)
+    - 없음: 전국 1건 + 시도 + 시군구 전체
+    - `KR`: 시도 목록, 시도 ID(예: `11`): 그 시도의 시군구 목록 (바로 아래 단계만)
+  - **응답 data**: 배열 (전국 -> 시도 코드순, 각 시도 뒤에 시군구 코드순)
+    - `regionId`: 지역 ID. 전국 `KR`, 시도 2자리, 시군구 5자리를 한 체계로 씀
+    - `name`: 이름, `parentRegionId`: 상위 지역 ID (전국은 `null`)
+    - `regionType`: `COUNTRY`(전국) / `PROVINCE`(시도) / `DISTRICT`(시군구)
+  - **오류**: 401 `Access Denied`. 없는 parentRegionId는 오류 없이 `[]`
+  - **프론트 참고**
+    - 시군구 `regionId`는 화면에서 만들지 말고 이 응답 값을 그대로 `월간 점령 순위`의 경로에 넣는다
+    - 이 regionId는 점령 전용 ID 체계다. 축제 검색·펫 등 시도 코드와 시군구 코드를 따로 받는 API에는 `Region (주소)`의 코드를 쓴다
+queryParams:
+  - key: parentRegionId
+    value: "11"
+    disabled: true
+    description: "상위 지역 ID (선택). 생략: 전체(전국+시도+시군구), KR: 시도 목록, 시도 ID(예: 11): 그 시도의 시군구 목록"
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
-examples: .resources/지역 목록.resources/examples
+examples: ".resources/지역 목록.resources/examples"
 order: 2000

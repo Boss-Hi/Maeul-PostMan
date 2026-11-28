@@ -1,0 +1,27 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+request:
+  url: "{{server-url}}/api/admin/gacha/prize-qrs/:prizeQrId/qr.png"
+  method: GET
+  pathVariables:
+    - key: prizeQrId
+      value: "999"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "상품 QR 을 찾을 수 없습니다: 999"
+      }
+order: 52801

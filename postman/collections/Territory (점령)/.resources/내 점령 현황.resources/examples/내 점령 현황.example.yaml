@@ -1,0 +1,72 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/territory/me"
+  method: GET
+  queryParams:
+    - key: month
+      value: "2026-11"
+      disabled: true
+      description: "월간 순위 기준 월 (선택, yyyy-MM). 생략하면 이번 달 (Asia/Seoul)"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "rankingMonth": "2026-11",
+          "currentVisit": {
+            "regionId": "11560",
+            "regionName": "영등포구",
+            "startedAt": "2026-11-28T09:00:00",
+            "confirmedUntil": "2026-11-28T09:58:00",
+            "confirmedStaySeconds": 3480,
+            "live": true
+          },
+          "regions": [
+            {
+              "regionId": "11560",
+              "name": "영등포구",
+              "parentRegionId": "11",
+              "parentName": "서울특별시",
+              "totalStaySeconds": 86400,
+              "personalOrder": 1,
+              "monthlyStaySeconds": 43200,
+              "monthlyRank": 2,
+              "participantCount": 15
+            },
+            {
+              "regionId": "11110",
+              "name": "종로구",
+              "parentRegionId": "11",
+              "parentName": "서울특별시",
+              "totalStaySeconds": 7200,
+              "personalOrder": 2,
+              "monthlyStaySeconds": 0,
+              "monthlyRank": null,
+              "participantCount": 0
+            }
+          ],
+          "rewardProgress": {
+            "unitSeconds": 3600,
+            "unitPoints": 100,
+            "earnedUnits": 26,
+            "progressSeconds": 0,
+            "remainingSeconds": 3600
+          },
+          "points": {
+            "balance": 2600
+          }
+        }
+      }
+order: 1001

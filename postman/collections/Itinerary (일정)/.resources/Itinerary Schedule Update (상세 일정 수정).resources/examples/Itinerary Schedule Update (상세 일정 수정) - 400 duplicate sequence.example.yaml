@@ -1,0 +1,41 @@
+$kind: http-example
+name: "Itinerary Schedule Update - 400 sequence 중복"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:itinerary/days/:itineraryDay/schedules/:id"
+  method: PUT
+  pathVariables:
+    - key: itinerary
+      value: "12"
+      description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
+    - key: itineraryDay
+      value: "31"
+      description: "일차 ID (일정 응답 days[].id. dayNumber 가 아님)"
+    - key: id
+      value: "103"
+      description: "상세 일정 ID (days[].schedules[].id)"
+  body:
+    type: json
+    content: |-
+      {
+        "sequence": 1
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "동일한 sequence가 이미 존재합니다: 1"
+      }
+order: 4000

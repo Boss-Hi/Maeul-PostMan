@@ -1,0 +1,47 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/timeline/points"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "points": [
+          {
+            "latitude": 37.5264,
+            "longitude": 126.8962,
+            "accuracy": 12.5,
+            "recordedAt": "2026-11-28T09:00:00+09:00"
+          },
+          {
+            "latitude": 37.5265,
+            "longitude": 126.8963,
+            "accuracy": 10,
+            "recordedAt": "2026-11-28T09:01:00+09:00"
+          },
+          {
+            "latitude": 37.5265,
+            "longitude": 126.8963,
+            "accuracy": 10,
+            "recordedAt": "2026-11-28T09:01:20+09:00"
+          }
+        ]
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 1002

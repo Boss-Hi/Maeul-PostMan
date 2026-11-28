@@ -1,0 +1,72 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/surveys/responses/current"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "id": 7,
+          "answers": [
+            {
+              "id": 101,
+              "questionId": 1,
+              "optionId": 2
+            },
+            {
+              "id": 102,
+              "questionId": 2,
+              "optionId": 7
+            },
+            {
+              "id": 103,
+              "questionId": 3,
+              "optionId": 11
+            },
+            {
+              "id": 104,
+              "questionId": 4,
+              "optionId": 15
+            },
+            {
+              "id": 105,
+              "questionId": 4,
+              "optionId": 21
+            },
+            {
+              "id": 106,
+              "questionId": 5,
+              "optionId": 25
+            },
+            {
+              "id": 107,
+              "questionId": 6,
+              "optionId": 27
+            },
+            {
+              "id": 108,
+              "questionId": 6,
+              "optionId": 29
+            },
+            {
+              "id": 109,
+              "questionId": 7,
+              "optionId": 34
+            }
+          ]
+        }
+      }
+order: 9129

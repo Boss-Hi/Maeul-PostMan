@@ -1,0 +1,46 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/photo-missions/current"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": [
+          {
+            "id": 7,
+            "placeName": "정조효공원·융건릉",
+            "referencePhotos": [
+              {
+                "id": 1,
+                "imageUrl": "/api/photo-missions/reference-photos/1/image"
+              },
+              {
+                "id": 2,
+                "imageUrl": "/api/photo-missions/reference-photos/2/image"
+              },
+              {
+                "id": 3,
+                "imageUrl": "/api/photo-missions/reference-photos/3/image"
+              }
+            ],
+            "status": "READY",
+            "remainingAttempts": 5,
+            "startDate": "2026-10-17",
+            "endDate": "2026-10-18"
+          }
+        ]
+      }
+order: 1000

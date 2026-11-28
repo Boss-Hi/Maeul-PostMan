@@ -2,45 +2,178 @@ $kind: http-example
 auth:
   type: noauth
 request:
-  url: "{{server-url}}/api/festivals?page=1&size=20&location.region1depth=11&location.region2depth=140&status=ONGOING"
+  url: "{{server-url}}/api/festivals?page=0&size=10&status=ONGOING"
   method: GET
   queryParams:
-    - key: eventStartDate
-      value: "20260101"
+    - key: page
+      value: "0"
+      disabled: false
+      description: "페이지 번호 (0부터 시작). 기본 0"
+    - key: size
+      value: "10"
+      disabled: false
+      description: "페이지 크기. 기본 10 (Spring 기본 최대 2000)"
+    - key: sort
+      value: "eventStartDate,asc"
       disabled: true
-      description: 행사시작일(형식 :YYYYMMDD)
-    - key: eventEndDate
+      description: "정렬 `필드,방향`. 기본 `createdAt,desc`. 필드는 Tour 필드명 (예: eventStartDate, title)"
+    - key: status
+      value: "ONGOING"
+      disabled: false
+      description: "진행 상태: ALL(기본, 예정 포함) / ONGOING(시작일 <= 오늘 <= 종료일) / ENDED(종료일 < 오늘). 오늘은 Asia/Seoul 기준"
+    - key: eventStartDate
       value: "20261201"
       disabled: true
-      description: 행사종료일(형식 :YYYYMMDD)
-    - key: tourCategoryCode
-      value: EV
+      description: "조회 기간 시작 (YYYYMMDD). 행사 종료일이 이 값 이상인 행사"
+    - key: eventEndDate
+      value: "20261231"
       disabled: true
-      description: 카테고리 코드
-    - key: page
-      value: "1"
-      disabled: false
-      description: ""
-    - key: size
-      value: "20"
-      disabled: false
-      description: ""
+      description: "조회 기간 끝 (YYYYMMDD). 행사 시작일이 이 값 이하인 행사"
+    - key: tourCategoryCode
+      value: "EV"
+      disabled: true
+      description: "관광 분류 대분류 코드. EV / EX / HS / VE 만 허용 (lclsSystm1로 필터)"
     - key: location.region1depth
       value: "11"
-      disabled: false
-      description: 시
+      disabled: true
+      description: "시도 코드 (`/api/regions`의 `code`, 예: 11). lDongRegnCd와 같으면 포함"
     - key: location.region2depth
-      value: "140"
-      disabled: false
-      description: 구
-    - key: status
-      value: ONGOING
-      disabled: false
-      description: ALL/ONGOING/ENDED
+      value: "110"
+      disabled: true
+      description: "시군구 코드 (`/api/regions`의 `sigungus[].code`, 예: 110). lDongSignguCd와 같으면 포함. 시도 코드와 따로 보냄"
 response:
   statusCode: 200
-  statusText: ""
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
   body:
     type: json
-    content: ""
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "content": [
+            {
+              "addr1": "서울특별시 종로구 세종대로 175",
+              "addr2": "(세종로)",
+              "agelimit": "전체관람가",
+              "areaCode": "1",
+              "bookingplace": null,
+              "cat1": "A02",
+              "cat2": "A0207",
+              "cat3": "A02070200",
+              "contentId": "1049327",
+              "contentTypeId": "15",
+              "cpyrhtDivCd": "Type3",
+              "createdAt": "2026-10-01T03:00:00",
+              "createdTime": "20231106150512",
+              "deleted": false,
+              "deletedAt": null,
+              "discountinfofestival": null,
+              "eventEndDate": "20261214",
+              "eventStartDate": "20261115",
+              "eventhomepage": "<a href=\"https://www.seoullantern.com\">https://www.seoullantern.com</a>",
+              "eventplace": "청계천 일대",
+              "festivalType": null,
+              "festivalgrade": null,
+              "festivaltype": null,
+              "firstImage": "http://tong.visitkorea.or.kr/cms/resource/57/3343457_image2_1.jpg",
+              "firstImage2": "http://tong.visitkorea.or.kr/cms/resource/57/3343457_image3_1.jpg",
+              "homepage": null,
+              "lDongRegnCd": "11",
+              "lDongSignguCd": "110",
+              "lclsSystm1": "EV",
+              "lclsSystm2": "EV01",
+              "lclsSystm3": "EV010500",
+              "mLevel": "6",
+              "mapX": 126.9769,
+              "mapY": 37.572,
+              "modifiedTime": "20261020101203",
+              "overview": null,
+              "placeinfo": null,
+              "playtime": "17:00~22:00",
+              "program": null,
+              "progressType": null,
+              "progresstype": null,
+              "sigunguCode": "23",
+              "spendtimefestival": null,
+              "sponsor1": "서울특별시",
+              "sponsor1tel": "02-120",
+              "sponsor2": null,
+              "sponsor2tel": null,
+              "subevent": null,
+              "tel": "02-3789-7961",
+              "telname": "서울빛초롱축제 운영사무국",
+              "title": "서울빛초롱축제",
+              "updatedAt": "2026-11-20T09:12:30",
+              "usetimefestival": "무료",
+              "zipcode": "03154"
+            },
+            {
+              "addr1": "서울특별시 종로구 종로 99",
+              "addr2": null,
+              "agelimit": "전체관람가",
+              "areaCode": "1",
+              "bookingplace": null,
+              "cat1": "A02",
+              "cat2": "A0207",
+              "cat3": "A02070200",
+              "contentId": "2786391",
+              "contentTypeId": "15",
+              "cpyrhtDivCd": "Type3",
+              "createdAt": "2026-10-05T03:00:00",
+              "createdTime": "20231106150512",
+              "deleted": false,
+              "deletedAt": null,
+              "discountinfofestival": null,
+              "eventEndDate": "20261130",
+              "eventStartDate": "20261120",
+              "eventhomepage": "<a href=\"https://www.seoullantern.com\">https://www.seoullantern.com</a>",
+              "eventplace": "종로 일대",
+              "festivalType": null,
+              "festivalgrade": null,
+              "festivaltype": null,
+              "firstImage": "http://tong.visitkorea.or.kr/cms/resource/91/3451891_image2_1.jpg",
+              "firstImage2": "http://tong.visitkorea.or.kr/cms/resource/91/3451891_image3_1.jpg",
+              "homepage": null,
+              "lDongRegnCd": "11",
+              "lDongSignguCd": "110",
+              "lclsSystm1": "EV",
+              "lclsSystm2": "EV01",
+              "lclsSystm3": "EV010200",
+              "mLevel": "6",
+              "mapX": 126.9882,
+              "mapY": 37.5704,
+              "modifiedTime": "20261020101203",
+              "overview": null,
+              "placeinfo": null,
+              "playtime": "17:00~22:00",
+              "program": null,
+              "progressType": null,
+              "progresstype": null,
+              "sigunguCode": "23",
+              "spendtimefestival": null,
+              "sponsor1": "서울특별시",
+              "sponsor1tel": "02-120",
+              "sponsor2": null,
+              "sponsor2tel": null,
+              "subevent": null,
+              "tel": "02-2148-1234",
+              "telname": "종로구청 문화과",
+              "title": "종로 한복축제",
+              "updatedAt": "2026-10-05T03:00:00",
+              "usetimefestival": "무료",
+              "zipcode": "03154"
+            }
+          ],
+          "page": {
+            "size": 10,
+            "number": 0,
+            "totalElements": 2,
+            "totalPages": 1
+          }
+        }
+      }
 order: 1789927246503

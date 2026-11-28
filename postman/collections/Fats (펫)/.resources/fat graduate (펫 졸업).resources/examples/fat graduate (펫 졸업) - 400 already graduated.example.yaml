@@ -1,0 +1,28 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/fats/:fat/graduate"
+  method: POST
+  pathVariables:
+    - key: fat
+      value: "3"
+      description: "졸업시킬 펫 ID (GET /api/fats 의 fatId). 본인 펫만 가능"
+response:
+  statusCode: 400
+  statusText: "Bad Request"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "이미 졸업한 펫입니다."
+      }
+order: 15052

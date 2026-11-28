@@ -1,8 +1,21 @@
 $kind: http-request
 url: "{{server-url}}/api/surveys/responses/current/summary"
 method: GET
+description: |-
+  일정 설정 화면의 "사전 등록 정보" 카드용 요약(나이대, 직업, 선호 숙소, 선호 테마)을 조회한다. 일정 설정 화면 진입 시 호출한다.
+
+  - **인증**: 필요 (`Authorization: Bearer <accessToken>`, 모든 역할)
+  - **요청**: 없음
+  - **응답 data (PreferenceSummaryResponse)**. 각 항목은 `{ label, value }` (label: 화면 이름, value: 옵션 값)
+    - `ageGroup`: 나이대 질문(stepBadge AGE)의 선택. 없으면 `null`
+    - `occupation`: 직업 질문(OCCUPATION)의 선택. 없으면 `null`
+    - `lodgings[]`: 선호 숙소 질문(STAY)의 선택, 옵션 순서대로. 없으면 `[]`
+    - `themes[]`: 테마 질문(THEME)의 선택, 옵션 순서대로. 없으면 `[]`
+  - 설문에 답한 적이 없거나 활성 설문이 없어도 **200** 에 빈 값(null, [])을 준다
+  - **오류**: 401 토큰이 없거나 만료·위조 (`Access Denied`). 토큰은 맞는데 사용자가 없으면 본문 형식이 다른 401
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Survey Summary (설문 응답 요약).resources/examples
 order: 218895110376238

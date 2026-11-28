@@ -1,0 +1,42 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/regions"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "code": "11",
+          "name": "서울특별시",
+          "sigungus": [
+            {
+              "code": "110",
+              "name": "종로구"
+            },
+            {
+              "code": "560",
+              "name": "영등포구"
+            }
+          ]
+        },
+        {
+          "code": "26",
+          "name": "부산광역시",
+          "sigungus": [
+            {
+              "code": "350",
+              "name": "해운대구"
+            }
+          ]
+        }
+      ]
+order: 1788628226142

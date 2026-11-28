@@ -1,40 +1,76 @@
 $kind: http-request
-url: "{{server-url}}/api/festivals?status=ONGOING"
+url: "{{server-url}}/api/festivals?page=0&size=10&status=ONGOING"
 method: GET
+description: |-
+  축제 목록을 조건으로 검색해 페이지 단위로 돌려준다. 축제 목록/검색 화면에서 호출.
+
+  - **인증**: 불필요
+  - **요청** (모두 선택 쿼리)
+    - `page`(0부터), `size`(기본 10), `sort`(기본 `createdAt,desc`)
+    - `status`: `ALL`(기본) / `ONGOING` / `ENDED`
+    - `eventStartDate`, `eventEndDate`: `YYYYMMDD`. 기간과 겹치는 행사만 (형식 검증 없음, 문자열 비교)
+    - `tourCategoryCode`: `EV`, `EX`, `HS`, `VE` 중 하나 (대분류 코드만 통과, `EV01` 같은 중분류는 400)
+    - `location.region1depth` 시도 코드, `location.region2depth` 시군구 코드: `/api/regions` 응답의 코드 값을 각각 그대로 보냄 (이름 아님)
+  - **응답 data** (페이지 래퍼)
+    - `content`: 축제(Tour) 배열
+    - `page`: `{ size, number, totalElements, totalPages }` (`number`는 0부터)
+    - 각 항목 필드:
+      - `contentId` 한국관광공사 콘텐츠 ID(문자열), `contentTypeId` 관광 타입(축제는 "15"), `title`
+      - `eventStartDate` / `eventEndDate` 행사 기간 (`YYYYMMDD` 문자열)
+      - `addr1`, `addr2`, `zipcode`, `tel`, `telname`, `mapX`(경도), `mapY`(위도), `firstImage`, `firstImage2`(썸네일)
+      - `lDongRegnCd` 시도 코드, `lDongSignguCd` 시군구 코드 (`/api/regions`의 `code`와 같은 체계, 서로 따로 사용)
+      - `lclsSystm1`~`3` 관광 분류 코드 (예: EV / EV01 / EV010500), `cat1`~`3`, `areaCode`, `sigunguCode`는 한국관광공사 구 분류
+      - 상세 정보(`playtime`, `eventplace`, `eventhomepage`, `homepage`, `overview`, `program`, `sponsor1` 등)는 상세 동기화 전에는 `null`일 수 있음
+      - `createdAt`, `updatedAt`, `deletedAt`(ISO `yyyy-MM-ddTHH:mm:ss`), `deleted`(boolean)
+      - 엔티티(Tour)를 그대로 직렬화하므로 위 외 한국관광공사 원본 필드도 함께 옴 (예시 참고, 대부분 문자열·null 가능)
+  - **오류**
+    - 400 `존재하지 않는 카테고리 코드입니다.` (tourCategoryCode가 DB에 없음)
+    - 400 `올바른 카테고리가 아닙니다.` (EV/EX/HS/VE 외 코드)
+    - 400 status 값이 enum이 아니거나 page/size가 숫자가 아님 (Spring 변환 오류 메시지)
+    - 500 존재하지 않는 sort 필드
+  - **프론트 참고**
+    - 다음 페이지 여부: `page.number + 1 < page.totalPages`
+    - 축제(contentTypeId 15)만 거르는 조건은 코드에 없음. `tourCategoryCode=EV` 를 함께 보내야 축제/공연/행사 분류만 확실히 옴
+    - 지역 필터 값은 `/api/regions`에서 받는다. `/api/location`은 이름(예: "서울특별시")을 주므로 여기 넣을 수 없음
+    - 카테고리 선택지는 `/api/festivals/categories`(이름만) 또는 `/api/tour-categories`(코드 포함, 소문자 id)를 쓴다
 queryParams:
-  - key: eventStartDate
-    value: ""
-    disabled: true
-    description: 행사시작일(형식 :YYYYMMDD)
-  - key: eventEndDate
-    value: ""
-    disabled: true
-    description: 행사종료일(형식 :YYYYMMDD)
-  - key: tourCategoryCode
-    value: ""
-    disabled: true
-    description: 카테고리 코드
   - key: page
-    value: ""
-    disabled: true
-    description: ""
-  - key: size
-    value: ""
-    disabled: true
-    description: ""
-  - key: location.region1depth
-    value: ""
-    disabled: true
-    description: 시
-  - key: location.region2depth
-    value: ""
-    disabled: true
-    description: 구
-  - key: status
-    value: ONGOING
+    value: "0"
     disabled: false
-    description: ALL/ONGOING/ENDED
+    description: "페이지 번호 (0부터 시작). 기본 0"
+  - key: size
+    value: "10"
+    disabled: false
+    description: "페이지 크기. 기본 10 (Spring 기본 최대 2000)"
+  - key: sort
+    value: "eventStartDate,asc"
+    disabled: true
+    description: "정렬 `필드,방향`. 기본 `createdAt,desc`. 필드는 Tour 필드명 (예: eventStartDate, title)"
+  - key: status
+    value: "ONGOING"
+    disabled: false
+    description: "진행 상태: ALL(기본, 예정 포함) / ONGOING(시작일 <= 오늘 <= 종료일) / ENDED(종료일 < 오늘). 오늘은 Asia/Seoul 기준"
+  - key: eventStartDate
+    value: "20261201"
+    disabled: true
+    description: "조회 기간 시작 (YYYYMMDD). 행사 종료일이 이 값 이상인 행사"
+  - key: eventEndDate
+    value: "20261231"
+    disabled: true
+    description: "조회 기간 끝 (YYYYMMDD). 행사 시작일이 이 값 이하인 행사"
+  - key: tourCategoryCode
+    value: "EV"
+    disabled: true
+    description: "관광 분류 대분류 코드. EV / EX / HS / VE 만 허용 (lclsSystm1로 필터)"
+  - key: location.region1depth
+    value: "11"
+    disabled: true
+    description: "시도 코드 (`/api/regions`의 `code`, 예: 11). lDongRegnCd와 같으면 포함"
+  - key: location.region2depth
+    value: "110"
+    disabled: true
+    description: "시군구 코드 (`/api/regions`의 `sigungus[].code`, 예: 110). lDongSignguCd와 같으면 포함. 시도 코드와 따로 보냄"
 auth:
   type: noauth
-examples: .resources/Festival Index (축제 목록).resources/examples
+examples: ".resources/Festival Index (축제 목록).resources/examples"
 order: 3470908172852646

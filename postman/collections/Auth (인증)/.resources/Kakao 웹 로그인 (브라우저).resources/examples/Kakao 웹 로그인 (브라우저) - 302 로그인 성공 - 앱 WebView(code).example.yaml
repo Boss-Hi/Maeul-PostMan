@@ -1,0 +1,20 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/login/oauth2/code/kakao?code=<카카오 인가 코드>&state=<state>"
+  method: GET
+  headers:
+    - key: "User-Agent"
+      value: "Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 Mobile Safari/537.36 MaeulApp/1.0"
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    - key: "Location"
+      value: "http://localhost:8080/oauth/redirect?code=Hk3dP9sLqW2mZx7Vb4Nc1Ty8Ru5Ej0Ga6Fo3Ki9Lp2"
+  body:
+    type: text
+    content: |-
+      (본문 없음. code 를 1분 안에 POST /api/auth/code/exchange 로 교환)
+order: 9112
