@@ -1,0 +1,28 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/auth/code/exchange"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "code": "Hk3dP9sLqW2mZx7Vb4Nc1Ty8Ru5Ej0Ga6Fo3Ki9Lp2"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Authentication failed. Please check your credentials."
+      }
+order: 9109

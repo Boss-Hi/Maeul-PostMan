@@ -1,8 +1,25 @@
 $kind: http-request
 url: "{{server-url}}/api/surveys/responses/current"
 method: GET
+description: |-
+  활성 설문에 대한 내 가장 최근 응답을 조회한다. 설문 수정 화면에서 이전 선택을 채울 때 호출한다.
+
+  - **인증**: 필요 (`Authorization: Bearer <accessToken>`, 모든 역할)
+  - **요청**: 없음
+  - **응답 data (SurveyResResponse)**
+    - `id`: 응답(SurveyResponse) ID
+    - `answers[]`: 답변 목록. **답변 1개 = 선택한 옵션 1개** (복수 선택 질문은 고른 옵션 수만큼 같은 `questionId` 가 여러 번 나온다)
+      - `id`: 답변 ID
+      - `questionId`: 질문 ID
+      - `optionId`: 선택한 옵션 ID
+  - **오류**
+    - 400 `존재하지 않는 설문 응답입니다. UserID: {userId}, SurveyID: {surveyId}` (아직 제출 안 함)
+    - 400 `활성화된 설문이 존재하지 않습니다.`
+    - 401 토큰이 없거나 만료·위조 (`Access Denied`). 토큰은 맞는데 사용자가 없으면 본문 형식이 다른 401
+  - **프론트 참고**: 400(응답 없음)이면 처음 제출 흐름(`POST /api/surveys`)으로 보낸다. 화면 표시는 `GET /api/surveys/first` 의 질문·옵션과 ID 로 맞춘다
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Survey Response Current (회원 저장한 설문 조회).resources/examples
 order: 262502837238496

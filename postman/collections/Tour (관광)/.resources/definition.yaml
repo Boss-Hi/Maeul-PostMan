@@ -1,2 +1,8 @@
 $kind: collection
 name: Tour (관광)
+description: |-
+  관광 분류 기준 데이터 API (로그인 불필요). 화면의 카테고리 선택지와 코드-이름 변환에 쓴다.
+
+  - `TourCategory`: 관광 분류 트리 (대분류 > 중분류, id는 소문자 코드)
+  - `TourCategoryType`: 한국관광공사 관광 타입(contentTypeId) 목록
+  앱 시작 시 한 번 받아 캐시해 두면 된다.

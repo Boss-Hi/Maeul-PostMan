@@ -1,13 +1,27 @@
 $kind: http-request
 url: "{{server-url}}/api/festivals/:contentId"
 method: GET
+description: |-
+  축제 하나의 상세 정보를 돌려준다. 축제 상세 화면 진입 시 호출.
+
+  - **인증**: 불필요 (토큰을 보내도 무시됨. 컬렉션은 bearer로 둠)
+  - **요청**: 경로 `contentId` (문자열, 예: 1049327)
+  - **응답 data**: 축제(Tour) 1건. 필드는 `Festival Index`의 `content[]` 항목과 같음
+    - 조회할 때 서버가 한국관광공사 상세 API(공통 정보, 소개 정보)로 `overview`, `homepage`, `playtime`, `eventplace` 등을 갱신한 뒤 돌려줌
+    - 동기화가 실패해도 오류 없이 DB에 있는 값을 그대로 돌려줌 (이때 상세 필드가 `null`일 수 있음)
+  - **오류**
+    - 400 `Tour을 찾을 수 없습니다: {contentId}` (DB에 없는 contentId)
+  - **프론트 참고**
+    - 외부 API를 거치므로 목록보다 느릴 수 있음 (한국관광공사 타임아웃 5초, 재시도 1회 설정)
+    - 축제가 아닌 관광지 contentId도 DB에 있으면 조회됨
+    - `homepage`, `eventhomepage`는 `<a>` 태그가 들어 있는 HTML 문자열일 수 있음
 pathVariables:
   - key: contentId
-    value: ""
-    description: ""
+    value: "1049327"
+    description: "한국관광공사 콘텐츠 ID (목록 응답의 contentId)"
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
-examples: .resources/Festival Show (축제 조회).resources/examples
+examples: ".resources/Festival Show (축제 조회).resources/examples"
 order: 4080384437513754

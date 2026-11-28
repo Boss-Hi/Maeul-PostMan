@@ -1,0 +1,47 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/gacha/:gachaType/odds"
+  method: GET
+  pathVariables:
+    - key: gachaType
+      value: "MISSION"
+      description: "미션 가챠"
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "gachaType": "MISSION",
+          "entries": [
+            {
+              "label": "펫 경험치 12시간",
+              "rewardType": "FAT_EXP",
+              "amount": 720,
+              "probability": 0.3333333333333333
+            },
+            {
+              "label": "펫 경험치 6시간",
+              "rewardType": "FAT_EXP",
+              "amount": 360,
+              "probability": 0.3333333333333333
+            },
+            {
+              "label": "펫 경험치 3시간",
+              "rewardType": "FAT_EXP",
+              "amount": 180,
+              "probability": 0.3333333333333333
+            }
+          ]
+        }
+      }
+order: 51201

@@ -1,0 +1,36 @@
+$kind: http-example
+name: "Itinerary Generate - 503 AI 사용 불가"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/generate"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "tour_id": "2756476",
+        "startDate": "20261017",
+        "endDate": "20261018",
+        "pace": "MODERATE",
+        "dayStartTime": "09:30",
+        "dayEndTime": "22:30"
+      }
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 503,
+        "error": "Service Unavailable",
+        "message": "일정 생성 서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해주세요."
+      }
+order: 4000

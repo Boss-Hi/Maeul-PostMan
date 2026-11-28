@@ -2,14 +2,20 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/prize-qrs/:prizeQrId/qr.png"
 method: GET
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
-  PNG.
+  상품 QR 한 개의 인쇄용 QR 이미지를 받는다. 이미지에는 그 상품 QR 의 `code` (`GP-...`) 가 담긴다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**: path `prizeQrId` (number, 상품 QR id). 크기·형식 파라미터는 없다.
+  - **응답**: JSON 이 아니라 이미지 바이트. `Content-Type: image/png`, 항상 **320 x 320 px** 고정 (QrImageService.SIZE).
+  - **오류**: 없는(또는 삭제된) id 면 400 `상품 QR 을 찾을 수 없습니다: {prizeQrId}`. 이 경로는 `image/png` 만 produce 하므로 오류 본문이 JSON 으로 오는지는 Accept 헤더에 따라 다를 수 있다 (코드로 확인 못 함, 상태 코드로 판단할 것). 401 `Access Denied`.
+  - **프론트 참고**: `<img src>` 로는 Authorization 헤더를 보낼 수 없다. `fetch` 로 Bearer 토큰과 함께 받아 `blob` → `URL.createObjectURL` 로 표시·인쇄한다. 많이 인쇄할 때는 목록의 `code` 로 프론트에서 직접 QR 을 그리는 편이 빠르다.
 pathVariables:
   - key: prizeQrId
-    value: "1"
-    description: ""
+    value: "101"
+    description: "상품 QR id (Prize QR Issue / Prize QR Index 의 id. code 가 아님)"
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Prize QR Image (상품 QR 인쇄용 이미지).resources/examples
 order: 5280

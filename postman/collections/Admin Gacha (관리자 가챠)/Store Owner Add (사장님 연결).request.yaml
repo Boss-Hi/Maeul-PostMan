@@ -2,20 +2,32 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/stores/:storeId/owners"
 method: POST
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
-  매장과 사용자를 잇기만 한다. 그 사용자의 역할(STORE_OWNER)은 따로 지정해야 스캔할 수 있다.
+  사용자 계정을 매장의 사장님으로 연결한다. 한 매장에 여러 명(직원 포함)을 연결할 수 있고, 한 사용자는 매장 하나에만 속한다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**
+    - path `storeId` (number): 매장 id
+    - body `userId` (number, 필수): 연결할 사용자 id
+  - **응답 data** (`StoreOwnerResponse`): `id` (연결 id), `storeId`, `userId`
+  - **오류** (400)
+    - `매장을 찾을 수 없습니다: {storeId}`
+    - `사용자를 찾을 수 없습니다: {userId}`
+    - `이미 매장에 연결된 사장님입니다: {userId}` - 다른 매장 포함, 이미 어딘가에 연결됨
+    - userId 누락/빈 값이면 400, message 는 Bean Validation 기본 메시지 (서버 locale 에 따라 예: `must not be blank`). 본문 JSON 이 깨지거나 타입이 틀리면 400 `요청 본문을 읽을 수 없습니다.`
+  - **프론트 참고**: 이 API 는 매장과 사용자를 잇기만 한다. 스캔하려면 그 사용자의 역할이 **STORE_OWNER** 여야 하며 역할은 따로 지정해야 한다 (이 폴더에는 역할을 바꾸는 API 가 없다). 역할은 요청마다 DB 에서 다시 읽으므로(JwtAuthenticationFilter) 바뀐 뒤 기존 토큰으로도 바로 사장님 API 를 쓸 수 있다.
 pathVariables:
   - key: storeId
-    value: "1"
-    description: ""
+    value: "3"
+    description: "매장 id (Store Create / Store Index 의 id)"
 body:
   type: json
   content: |-
     {
-      "userId": 0
+      "userId": 42
     }
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Store Owner Add (사장님 연결).resources/examples
 order: 5220

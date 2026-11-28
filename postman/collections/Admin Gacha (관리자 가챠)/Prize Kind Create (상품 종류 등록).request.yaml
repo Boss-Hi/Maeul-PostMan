@@ -2,15 +2,22 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/prize-kinds"
 method: POST
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  오프라인 가챠 상품 종류를 등록한다 (예: 펫 키링). 서버 가챠의 상품(Prize)과 별개이며 재고도 섞이지 않는다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청 (JSON)**: `name` (string, 필수, 공백 불가, DB 컬럼 최대 100자)
+  - **응답 data** (`PrizeKindResponse`): `id`, `name`, `issued` (발급한 상품 QR 개수 = 재고, 새로 만들면 0), `delivered` (지급 완료 개수, 0)
+  - **오류**: name 누락/빈 값이면 400, message 는 Bean Validation 기본 메시지 (서버 locale 에 따라 예: `must not be blank`). 본문 JSON 이 깨지거나 타입이 틀리면 400 `요청 본문을 읽을 수 없습니다.`
+  - **프론트 참고**: 등록 뒤 `Prize QR Issue` 로 상품 QR 을 발급해야 재고가 생긴다.
 body:
   type: json
   content: |-
     {
-      "name": ""
+      "name": "마을 펫 키링"
     }
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Prize Kind Create (상품 종류 등록).resources/examples
 order: 5240

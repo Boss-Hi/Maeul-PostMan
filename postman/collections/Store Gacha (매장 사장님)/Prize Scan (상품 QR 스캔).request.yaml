@@ -2,16 +2,41 @@ $kind: http-request
 url: "{{server-url}}/api/store/gacha/prizes/scan"
 method: POST
 description: |-
-  사용된 가챠권의 ticketId 와 상품 QR 코드를 함께 보내 연결하고 지급 완료로 바꾼다.
+  장비에서 나온 캡슐의 상품 QR 을 스캔해, 방금 사용 처리한 가챠권과 연결하고 **지급 완료(상품 받음)** 로 바꾼다. `Ticket Scan` 다음 단계.
+
+  - **인증**: 필수. `Authorization: Bearer {{store-token}}`, 역할 STORE_OWNER 이고 운영자가 매장에 연결한 계정만 쓸 수 있다.
+    - 토큰이 없거나 만료됐거나, 일반 사용자(USER)·관리자(ADMIN) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+    - 역할은 STORE_OWNER 이지만 매장에 연결되지 않은 계정이면 **400** `매장에 연결된 사장님이 아닙니다.`
+  - **요청 (JSON)**
+    - `ticketId` (number, 필수): `Ticket Scan` 응답의 `ticketId`. 이 매장에서 사용된 가챠권이어야 한다.
+    - `code` (string, 필수, 공백 불가): 상품 QR 에 담긴 문자열 그대로. 상품 QR 코드는 `GP-` 로 시작한다 (`GP-` + 24자 URL-safe Base64). 가챠권 QR(`GT-`)을 넣으면 거부된다.
+  - **응답 data** (`PrizeDeliveryResponse`)
+    - `prizeQrId` (number): 지급된 상품 QR id
+    - `kindId` (number): 상품 종류 id (이름은 이 API 응답에 없다)
+    - `ticketId` (number): 연결된 가챠권 id
+    - `deliveredAt` (string, LocalDateTime): 지급 완료 시각
+  - **오류** (모두 400, `message` 그대로)
+    - `매장에 연결된 사장님이 아닙니다.`
+    - `상품 QR 이 아닙니다.` - code 가 `GP-` 로 시작하지 않음
+    - `가챠권을 찾을 수 없습니다: {ticketId}`
+    - `이 매장에서 사용된 가챠권이 아닙니다.` - 다른 매장에서 사용됐거나 아직 사용되지 않은 가챠권
+    - `이미 상품이 연결된 가챠권입니다.` - 가챠권 한 장에는 상품 QR 하나만 연결된다
+    - `상품 QR 을 찾을 수 없습니다.` - 없는 코드
+    - `이미 지급된 상품 QR 입니다.` - 상품 QR 은 한 번만 쓸 수 있다
+    - ticketId/code 누락: Bean Validation 기본 메시지 (예: `must not be null`, `must not be blank`)
+  - **프론트 참고**
+    - 사장님은 지급을 되돌릴 수 없다. 운영자만 상품 지급 취소를 할 수 있다.
+    - 상품 QR 재고(발급한 상품 QR 개수)는 서버 가챠의 상품과 별개다.
 body:
   type: json
   content: |-
     {
-      "ticketId": 1,
-      "code": "GP-..."
+      "ticketId": 57,
+      "code": "GP-q3Zx8LmN0pRt2VwY5aBcD7eF"
     }
 auth:
   type: bearer
   credentials:
     token: "{{store-token}}"
+examples: .resources/Prize Scan (상품 QR 스캔).resources/examples
 order: 5180

@@ -1,1 +1,9 @@
 $kind: collection
+description: |-
+  축제(한국관광공사 축제/공연/행사 데이터) 조회 API. 모두 로그인 없이 호출할 수 있다.
+
+  일반적인 호출 순서:
+  1. `Festival Categories`로 카테고리 탭, `/api/regions`(Region 폴더)로 시도·시군구 선택지를 받는다
+  2. `Festival Index`로 조건 검색 (page는 0부터, 응답은 `content` + `page`)
+  3. 항목 선택 시 `Festival Show`로 상세 조회
+  홈 화면 추천 영역은 `Festival Popular`(무작위 10개)를 쓴다.

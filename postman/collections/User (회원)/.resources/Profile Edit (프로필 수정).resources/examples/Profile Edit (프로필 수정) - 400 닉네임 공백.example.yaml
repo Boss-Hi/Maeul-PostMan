@@ -1,0 +1,30 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/users/me/profile"
+  method: PUT
+  body:
+    type: json
+    content: |-
+      {
+        "nickname": "   "
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "닉네임은 비어 있을 수 없습니다."
+      }
+order: 9122

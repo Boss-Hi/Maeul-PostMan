@@ -1,0 +1,29 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/fats/ranking?regionCode=99"
+  method: GET
+  queryParams:
+    - key: regionCode
+      value: "99"
+      disabled: false
+      description: "없는 시도 코드"
+response:
+  statusCode: 400
+  statusText: "Bad Request"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "존재하지 않는 지역입니다. regionCode: 99, code: null"
+      }
+order: 11322

@@ -1,12 +1,29 @@
 $kind: http-request
 url: "{{server-url}}/api/auth/login"
 method: POST
+description: |-
+  이메일(BASIC) 계정으로 로그인해 토큰 한 쌍을 받는다. 카카오·Apple 로그인과 응답 모양이 같다.
+
+  - **인증**: 없음
+  - **요청**: `email`, `password` (둘 다 필수, 서버 쪽 형식 검증 없음)
+  - 호출할 때마다 새 기기 로그인(새 리프레시 토큰 family)이 생긴다
+  - **응답 data (TokenResponse, 이메일 로그인. sub 는 이메일, authType 은 BASIC)**
+    - `accessToken`: API 호출용 JWT. 헤더 `Authorization: Bearer <accessToken>`. 수명 `auth.token.access-ttl` (기본 1시간)
+    - `tokenType`: 항상 `"Bearer"`
+    - `accessTokenExpiresIn`: 액세스 토큰 수명(초). 기본 `3600`
+    - `refreshToken`: 기기별 리프레시 토큰 원문(32바이트 base64url, 43자). 서버는 해시만 저장. 수명 `auth.token.refresh-ttl` (기본 60일)
+    - `refreshTokenExpiresAt`: 리프레시 토큰 만료 시각 (LocalDateTime, 서버 시간대 Asia/Seoul, 오프셋 없음. 예: `2027-01-27T10:00:00.123456`)
+    - JWT claim: `sub`(이메일 로그인은 이메일, 카카오·Apple 은 그 수단의 사용자 ID), `userId`, `email`, `authId`, `authType`(KAKAO/APPLE/BASIC), `iat`, `exp`
+  - **오류**: 400 `이메일 또는 비밀번호가 올바르지 않습니다.` (없는 이메일, 틀린 비밀번호 모두 같은 메시지)
+  - **프론트 참고**: 카카오·Apple 로 만든 계정은 비밀번호가 무작위라 이 API 로 로그인할 수 없다
 body:
   type: json
   content: |-
     {
-        "email" : "",
-        "password" : ""
+      "email": "traveler@example.com",
+      "password": "maeul1234!"
     }
+auth:
+  type: noauth
 examples: .resources/Login (로그인).resources/examples
 order: 1788420105950

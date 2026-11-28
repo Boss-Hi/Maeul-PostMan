@@ -2,20 +2,32 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/tickets/:ticketId/cancel-use"
 method: POST
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
-  상품이 연결된 가챠권은 상품 지급을 먼저 취소해야 한다. 사유는 필수.
+  사장님이 사용 처리한 가챠권을 **사용 가능** 으로 되돌린다. 사장님은 되돌릴 수 없고 운영자만 할 수 있다. 취소된 가챠권은 다시 스캔해 쓸 수 있다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**
+    - path `ticketId` (number): 가챠권 id
+    - body `reason` (string, 필수, 공백 불가, 최대 500자 DB 컬럼): 취소 사유. 누가(로그인한 운영자), 언제, 왜가 이력에 남는다.
+  - **응답 data**: `null` (`{"success":true,"message":"success","data":null}`)
+  - **오류** (400)
+    - `가챠권을 찾을 수 없습니다: {ticketId}`
+    - `사용되지 않은 가챠권입니다.`
+    - `상품이 연결된 가챠권입니다. 상품 QR 지급을 먼저 취소하세요.` - 먼저 `Prize QR Cancel Delivery` 를 호출해야 한다
+    - reason 누락/빈 값이면 400, message 는 Bean Validation 기본 메시지 (서버 locale 에 따라 예: `must not be blank`). 본문 JSON 이 깨지거나 타입이 틀리면 400 `요청 본문을 읽을 수 없습니다.`
+  - **프론트 참고**: 이 취소는 사용한 매장 이력에 `TICKET_USE_CANCELLED` 로 남는다. 가챠권 유효기간은 바뀌지 않으므로 이미 지난 권은 다시 스캔해도 만료로 거부된다.
 pathVariables:
   - key: ticketId
-    value: "1"
-    description: ""
+    value: "57"
+    description: "가챠권 id (Ticket Scan 응답의 ticketId, 매장 이력의 ticketId)"
 body:
   type: json
   content: |-
     {
-      "reason": ""
+      "reason": "사장님이 다른 손님의 가챠권을 잘못 스캔함"
     }
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Ticket Cancel Use (가챠권 사용 취소).resources/examples
 order: 5290

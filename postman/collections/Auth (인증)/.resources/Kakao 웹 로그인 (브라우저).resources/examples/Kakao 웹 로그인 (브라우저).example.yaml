@@ -1,0 +1,17 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/oauth2/authorization/kakao"
+  method: GET
+response:
+  statusCode: 302
+  statusText: Found
+  headers:
+    - key: "Location"
+      value: "https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=<KAKAO_REST_API_KEY>&scope=profile_nickname&state=<state>&redirect_uri=http://localhost:8080/login/oauth2/code/kakao"
+  body:
+    type: text
+    content: |-
+      (본문 없음. Location 의 카카오 로그인 페이지로 이동)
+order: 9110

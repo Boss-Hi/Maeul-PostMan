@@ -1,0 +1,38 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/festivals/categories"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": [
+          {
+            "id": 52,
+            "name": "축제/공연/행사"
+          },
+          {
+            "id": 56,
+            "name": "체험관광"
+          },
+          {
+            "id": 64,
+            "name": "역사관광"
+          },
+          {
+            "id": 69,
+            "name": "문화관광"
+          }
+        ]
+      }
+order: 1789927246701

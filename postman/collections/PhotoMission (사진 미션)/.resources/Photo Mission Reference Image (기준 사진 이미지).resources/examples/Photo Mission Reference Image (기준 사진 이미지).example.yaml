@@ -1,0 +1,23 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/photo-missions/reference-photos/:id/image"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "1"
+      description: "기준 사진 ID (Photo Mission Current 의 referencePhotos[].id)"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "image/jpeg"
+    - key: Cache-Control
+      value: "max-age=86400, public"
+  body:
+    type: text
+    content: |-
+      <binary JPEG image data>
+order: 1000

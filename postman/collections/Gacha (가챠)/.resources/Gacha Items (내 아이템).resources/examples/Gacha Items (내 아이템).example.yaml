@@ -1,0 +1,36 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/gacha/items"
+  method: GET
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": [
+          {
+            "itemId": 1,
+            "name": "벚꽃 모자",
+            "imageUrl": "https://example.com/items/cherry-blossom-hat.png",
+            "quantity": 2
+          },
+          {
+            "itemId": 3,
+            "name": "파란 리본",
+            "imageUrl": null,
+            "quantity": 1
+          }
+        ]
+      }
+order: 51300

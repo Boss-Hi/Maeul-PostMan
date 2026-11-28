@@ -4,20 +4,124 @@ request:
   method: GET
   pathVariables:
     - key: id
-      value: "14"
-      description: 일정 id
+      value: "12"
+      description: "일정 ID (생성 응답 data, 소켓 메시지 itineraryId)"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
   body:
     type: json
     content: |-
       {
-        "tour_id": 1806376,
-        "startDate": "20260901",
-        "endDate": "20260903"
+        "success": true,
+        "message": "success",
+        "data": {
+          "id": 12,
+          "startDate": "2026-10-17",
+          "endDate": "2026-10-18",
+          "tour": {
+            "contentId": "2756476",
+            "title": "세계유산 조선왕릉축전",
+            "tel": "031-290-3600",
+            "addr1": "경기도 화성시 효행로481번길 21",
+            "addr2": "",
+            "zipcode": "18338",
+            "firstImage": "http://tong.visitkorea.or.kr/cms/resource/76/2756476_image2_1.jpg",
+            "firstImage2": "http://tong.visitkorea.or.kr/cms/resource/76/2756476_image3_1.jpg",
+            "mapX": 126.9892183546,
+            "mapY": 37.2081453806,
+            "createdTime": "20210831151215",
+            "modifiedTime": "20260912103040"
+          },
+          "days": [
+            {
+              "id": 31,
+              "date": "2026-10-17",
+              "dayNumber": 1,
+              "scheduleCount": 3,
+              "schedules": [
+                {
+                  "id": 101,
+                  "type": "NORMAL",
+                  "sequence": 1,
+                  "startTime": "09:30",
+                  "endTime": "10:30",
+                  "tour": null,
+                  "title": "동탄 호수공원·동탄역",
+                  "description": "출발 거점. 출발 인증 후 융건릉 방면으로 이동합니다.",
+                  "location": null
+                },
+                {
+                  "id": 102,
+                  "type": "TOUR",
+                  "sequence": 2,
+                  "startTime": "11:00",
+                  "endTime": "13:00",
+                  "tour": {
+                    "contentId": "2756476",
+                    "title": "세계유산 조선왕릉축전",
+                    "tel": "031-290-3600",
+                    "addr1": "경기도 화성시 효행로481번길 21",
+                    "addr2": "",
+                    "zipcode": "18338",
+                    "firstImage": "http://tong.visitkorea.or.kr/cms/resource/76/2756476_image2_1.jpg",
+                    "firstImage2": "http://tong.visitkorea.or.kr/cms/resource/76/2756476_image3_1.jpg",
+                    "mapX": 126.9892183546,
+                    "mapY": 37.2081453806,
+                    "createdTime": "20210831151215",
+                    "modifiedTime": "20260912103040"
+                  },
+                  "title": null,
+                  "description": null,
+                  "location": null
+                },
+                {
+                  "id": 103,
+                  "type": "NORMAL",
+                  "sequence": 3,
+                  "startTime": "13:10",
+                  "endTime": "14:00",
+                  "tour": null,
+                  "title": "정조효공원·융건릉",
+                  "description": "역사 자원. 30분 역사 미션과 사진 미션을 진행합니다.",
+                  "location": null
+                }
+              ]
+            },
+            {
+              "id": 32,
+              "date": "2026-10-18",
+              "dayNumber": 2,
+              "scheduleCount": 2,
+              "schedules": [
+                {
+                  "id": 107,
+                  "type": "NORMAL",
+                  "sequence": 1,
+                  "startTime": "09:30",
+                  "endTime": "10:30",
+                  "tour": null,
+                  "title": "궁평항 수산시장",
+                  "description": "로컬 상점. 아침 식사 쿠폰 사용처입니다.",
+                  "location": null
+                },
+                {
+                  "id": 108,
+                  "type": "NORMAL",
+                  "sequence": 2,
+                  "startTime": "17:00",
+                  "endTime": "19:00",
+                  "tour": null,
+                  "title": "황금해안길(17km, 3구간)",
+                  "description": "앵커 시설. 저녁 낙조 걷기로 체류 시간을 쌓습니다.",
+                  "location": null
+                }
+              ]
+            }
+          ]
+        }
       }
-response:
-  statusCode: 200
-  statusText: ""
-  body:
-    type: json
-    content: ""
-order: 1789927295196
+order: 1000

@@ -2,11 +2,21 @@ $kind: http-request
 url: "{{server-url}}/api/auth/logout"
 method: POST
 description: |-
-  이 기기의 리프레시 토큰을 폐기한다.
+  이 기기의 로그인을 끝낸다. 보낸 리프레시 토큰이 속한 기기 로그인(family)의 리프레시 토큰을 모두 폐기한다. 설정 화면의 로그아웃 버튼에서 호출한다.
+
+  - **인증**: 없음 (본문의 리프레시 토큰으로 기기를 찾음)
+  - **요청**: `refreshToken` (필수, 공백 불가) 이 기기의 현재 리프레시 토큰
+  - **응답 data**: `true`. 모르는 토큰이어도 아무것도 하지 않고 `true`
+  - 다른 기기의 로그인은 그대로 유지된다
+  - **오류**: 400 `refreshToken` 누락·공백 (Bean Validation 기본 메시지)
+  - **프론트 참고**: 액세스 토큰은 서버에 저장하지 않는 JWT 라 폐기되지 않고 만료(최대 1시간)까지 유효하다. 응답과 상관없이 기기에 저장한 액세스·리프레시 토큰을 지운다
 body:
   type: json
   content: |-
     {
-      "refreshToken": ""
+      "refreshToken": "Z8bWc1nPq4Ls7Ty0Vu3Xr6Ej9Kd2Mh5Ga8Fz1Bi4No7"
     }
+auth:
+  type: noauth
+examples: .resources/Logout (로그아웃).resources/examples
 order: 5040

@@ -2,13 +2,21 @@ $kind: http-request
 url: "{{server-url}}/api/admin/gacha/ticket-rules/:eventType"
 method: GET
 description: |-
-  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  이벤트 종류별 가챠권 발급 설정(발급 여부, 유효기간)을 조회한다.
+
+  - **인증**: 필수. `Authorization: Bearer {{admin-token}}` (역할 ADMIN). 토큰이 없거나 만료됐거나 일반 사용자(USER)·사장님(STORE_OWNER) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+  - **요청**: path `eventType` - `ITINERARY_COMPLETION` (일정 완료 때 1장), `PHOTO_MISSION` (사진 미션 성공 때 1장). 대문자 그대로.
+  - **응답 data** (`TicketRuleResponse`): `eventType` (string enum), `enabled` (boolean, 발급 여부), `validityDays` (number, 발급일부터 유효기간 일수). 초기값은 둘 다 enabled=true, validityDays=30 (마이그레이션 V17, V18).
+  - **오류** (400)
+    - 정의되지 않은 eventType: Spring 변환 오류 메시지 (`Method parameter 'eventType': Failed to convert value ...`)
+    - `가챠권 발급 설정이 없습니다: {eventType}` - 설정 행이 없을 때 (초기 데이터가 있으면 나오지 않음)
 pathVariables:
   - key: eventType
     value: "PHOTO_MISSION"
-    description: "ITINERARY_COMPLETION, PHOTO_MISSION"
+    description: "가챠권을 주는 이벤트: ITINERARY_COMPLETION (일정 완료), PHOTO_MISSION (사진 미션 성공)"
 auth:
   type: bearer
   credentials:
     token: "{{admin-token}}"
+examples: .resources/Ticket Rule Show (가챠권 발급 설정 조회).resources/examples
 order: 5310

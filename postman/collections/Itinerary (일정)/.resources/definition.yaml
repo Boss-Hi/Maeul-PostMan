@@ -1,1 +1,11 @@
 $kind: collection
+description: |-
+  여행 일정 생성·조회·편집. 일정(Itinerary) > 일차(days) > 상세 일정(schedules) 구조이며, 주축제가 화성시면 앵커 일정으로 만들어진다.
+
+  프론트 호출 순서
+  1. GET /api/itinerary/settings 로 페이스·시간대 선택지와 기본값 표시
+  2. STOMP /ws-stomp 연결 후 /private/queue/itinerary-generate 구독
+  3. POST /api/itinerary/kafka/generate (비동기, 권장) 또는 POST /api/itinerary/generate (동기)
+  4. 소켓 SUCCESS 의 itineraryId 로 GET /api/itinerary/{id}
+  5. 편집: 상세 일정 추가(POST) / 수정(PUT) / 순서 변경(PUT reorder), 일차·상세 일정 단건 조회
+  6. 홈: GET /api/itinerary/current

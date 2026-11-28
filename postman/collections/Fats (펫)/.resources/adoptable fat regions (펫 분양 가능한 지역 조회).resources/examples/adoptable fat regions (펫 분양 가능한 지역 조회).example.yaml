@@ -1,0 +1,38 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/fats/regions"
+  method: GET
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": [
+          {
+            "regionSubdivisionId": 1,
+            "regionCode": "11",
+            "code": "110",
+            "sidoName": "서울특별시",
+            "sigunguName": "종로구"
+          },
+          {
+            "regionSubdivisionId": 58,
+            "regionCode": "26",
+            "code": "350",
+            "sidoName": "부산광역시",
+            "sigunguName": "해운대구"
+          }
+        ]
+      }
+order: 10850

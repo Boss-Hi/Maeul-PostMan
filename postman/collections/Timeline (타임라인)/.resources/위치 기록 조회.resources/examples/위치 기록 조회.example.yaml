@@ -1,0 +1,75 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/timeline?date=2026-11-28"
+  method: GET
+  queryParams:
+    - key: date
+      value: "2026-11-28"
+      disabled: false
+      description: "조회할 날짜 (필수, yyyy-MM-dd, Asia/Seoul 기준 하루)"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "date": "2026-11-28",
+          "segments": [
+            {
+              "type": "STAY",
+              "startAt": "2026-11-28T09:00:00",
+              "endAt": "2026-11-28T10:30:00",
+              "durationSeconds": 5400,
+              "latitude": 37.52645,
+              "longitude": 126.89625,
+              "pointCount": 91
+            },
+            {
+              "type": "MOVE",
+              "startAt": "2026-11-28T10:30:00",
+              "endAt": "2026-11-28T10:42:00",
+              "durationSeconds": 720,
+              "pointCount": 3,
+              "distanceMeters": 2214,
+              "path": [
+                {
+                  "latitude": 37.5265,
+                  "longitude": 126.8963,
+                  "recordedAt": "2026-11-28T10:30:00"
+                },
+                {
+                  "latitude": 37.5221,
+                  "longitude": 126.9102,
+                  "recordedAt": "2026-11-28T10:36:00"
+                },
+                {
+                  "latitude": 37.5172,
+                  "longitude": 126.9205,
+                  "recordedAt": "2026-11-28T10:42:00"
+                }
+              ]
+            },
+            {
+              "type": "STAY",
+              "startAt": "2026-11-28T10:42:00",
+              "endAt": "2026-11-28T12:10:00",
+              "durationSeconds": 5280,
+              "latitude": 37.51718,
+              "longitude": 126.92049,
+              "pointCount": 89
+            }
+          ]
+        }
+      }
+order: 2001

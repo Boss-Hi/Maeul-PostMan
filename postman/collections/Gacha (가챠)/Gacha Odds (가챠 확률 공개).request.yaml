@@ -1,8 +1,24 @@
 $kind: http-request
 url: "{{server-url}}/api/gacha/:gachaType/odds"
 method: GET
+description: |-
+  가챠의 지금 확률을 공개 조회한다. 가챠 안내/확률 보기 화면에서 호출한다.
+  - **인증**: 없음 (공개)
+  - **요청**: path 의 gachaType
+  - **응답 data**
+    - gachaType: 요청한 가챠 종류
+    - entries[]: {label, rewardType, amount, probability}
+      - rewardType: PRIZE | ITEM | POINT | FAT_EXP | NONE
+      - amount: POINT 면 포인트, FAT_EXP 면 펫 경험치, 그 밖에는 null
+      - probability: 0~1 사이 실수 (가중치 / 가중치 합)
+  - **규칙**: 가중치가 0인 결과와 재고가 떨어진 상품은 빠지고 남은 결과끼리 확률을 다시 계산한다. 결과 목록이 비어 있으면 entries 가 빈 배열이다. 기본 결과: 졸업 = 상품·아이템·포인트, 일정 완료 = 아이템·포인트·꽝, 미션 = 펫 경험치 720·360·180
+  - **오류**: 400 gachaType 이 위 값이 아닐 때 (Spring 변환 오류 메시지가 그대로 나옴, 예시 참고)
+  - **프론트 참고**: 확률은 재고에 따라 바뀌므로 화면을 열 때마다 조회한다. 퍼센트 표시는 probability × 100 을 반올림해서 쓴다.
 pathVariables:
   - key: gachaType
     value: "GRADUATION"
-    description: "GRADUATION, ITINERARY_COMPLETION, MISSION"
+    description: "가챠 종류: GRADUATION(펫 졸업) | ITINERARY_COMPLETION(일정 완료) | MISSION(미션 완료). 대문자 그대로"
+auth:
+  type: noauth
+examples: .resources/Gacha Odds (가챠 확률 공개).resources/examples
 order: 5120

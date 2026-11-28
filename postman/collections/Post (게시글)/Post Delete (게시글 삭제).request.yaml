@@ -1,8 +1,19 @@
 $kind: http-request
 url: "{{server-url}}/api/posts/:postId"
 method: DELETE
+description: |-
+  게시글을 삭제한다 (복구 불가, 딸린 댓글도 함께 삭제). 게시글 상세의 삭제 버튼에서 호출.
+
+  - **인증**: 불필요 (서버가 인증을 확인하지 않음)
+  - **요청**: 경로 `postId`
+  - **응답**: HTTP 204 No Content, 본문 없음
+  - **오류**: 400 `게시글을 찾을 수 없습니다.`
+  - **프론트 참고**: 204를 받으면 목록에서 제거. 작성자 본인 확인은 서버에 없음
 pathVariables:
   - key: postId
     value: "1"
-    description: ""
+    description: "게시글 ID"
+auth:
+  type: noauth
+examples: ".resources/Post Delete (게시글 삭제).resources/examples"
 order: 5410

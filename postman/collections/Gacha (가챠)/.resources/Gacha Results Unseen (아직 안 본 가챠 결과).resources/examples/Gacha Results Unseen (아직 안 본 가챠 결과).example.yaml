@@ -1,0 +1,48 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/gacha/results/unseen"
+  method: GET
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": [
+          {
+            "resultId": 41,
+            "gachaType": "GRADUATION",
+            "rewardType": "PRIZE",
+            "label": "해운대 기념 머그컵",
+            "amount": null,
+            "prizeId": 1,
+            "itemId": null,
+            "voucherId": 12,
+            "drawnAt": "2026-11-28T10:12:45.215",
+            "seenAt": null
+          },
+          {
+            "resultId": 42,
+            "gachaType": "ITINERARY_COMPLETION",
+            "rewardType": "POINT",
+            "label": "100 포인트",
+            "amount": 100,
+            "prizeId": null,
+            "itemId": null,
+            "voucherId": null,
+            "drawnAt": "2026-11-28T10:30:00.402",
+            "seenAt": null
+          }
+        ]
+      }
+order: 51000

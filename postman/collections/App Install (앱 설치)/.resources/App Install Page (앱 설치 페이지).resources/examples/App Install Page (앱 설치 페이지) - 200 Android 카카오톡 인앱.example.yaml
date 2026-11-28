@@ -1,0 +1,25 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/app?src=shop_1"
+  method: GET
+  queryParams:
+    - key: "src"
+      value: "shop_1"
+  headers:
+    - key: "User-Agent"
+      value: "Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 KAKAOTALK/11.0.0"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: "Content-Type"
+      value: "text/html;charset=UTF-8"
+    - key: "Cache-Control"
+      value: "no-store"
+  body:
+    type: text
+    content: |-
+      <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Maeul 앱 설치</title><style>body{font-family:sans-serif;text-align:center;margin:0;padding:48px 24px}.btn{display:block;max-width:280px;margin:12px auto;padding:14px;border-radius:10px;background:#222;color:#fff;text-decoration:none}.off{background:#bbb}</style></head><body><h1>Maeul</h1><p>기본 브라우저(Chrome, Safari)로 열어 주세요.</p><a class="btn" href="kakaotalk://web/openExternal?url=http%3A%2F%2Flocalhost%3A8080%2Fapp">기본 브라우저로 열기</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.bosshi.maeul">Google Play</a><span class="btn off">App Store 준비 중</span></body></html>
+order: 9142

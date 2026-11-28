@@ -1,4 +1,6 @@
 $kind: http-example
+auth:
+  type: noauth
 request:
   url: "{{server-url}}/api/auth/login"
   method: POST
@@ -6,13 +8,27 @@ request:
     type: json
     content: |-
       {
-          "email" : "test@example.com",
-          "password" : "test"
+        "email": "traveler@example.com",
+        "password": "maeul1234!"
       }
 response:
   statusCode: 200
-  statusText: ""
+  statusText: OK
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
   body:
     type: json
-    content: ""
-order: 1789927204287
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ0cmF2ZWxlckBleGFtcGxlLmNvbSIsImlhdCI6MTc5NTgzMDQwMCwiZXhwIjoxNzk1ODM0MDAwLCJ1c2VySWQiOjQzLCJlbWFpbCI6InRyYXZlbGVyQGV4YW1wbGUuY29tIiwiYXV0aElkIjoiIiwiYXV0aFR5cGUiOiJCQVNJQyJ9.Pk2vW8xQ1nR5tY7uI0oA3sD6fG9hJ4kL2zX5cV8bN1m",
+          "tokenType": "Bearer",
+          "accessTokenExpiresIn": 3600,
+          "refreshToken": "q3Jx8m2VtN5kLw7zRb0cYd4FhUe9GsPa1iKoXjMnQrE",
+          "refreshTokenExpiresAt": "2027-01-27T10:00:00.123456"
+        }
+      }
+order: 9117

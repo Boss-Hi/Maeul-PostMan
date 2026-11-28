@@ -2,9 +2,17 @@ $kind: http-request
 url: "{{server-url}}/api/photo-missions/reference-photos/:id/image"
 method: GET
 description: |-
-  인증 없이 열린 이미지. Photo Mission Current 의 referencePhotos[].id.
+  서버에 저장된 기준 사진 이미지 원본(바이너리)을 내려준다. 퀴즈 화면의 `<img src>` 에 바로 넣는 용도.
+
+  - **인증**: 없음 (img 태그에서 헤더 없이 쓰도록 열려 있다)
+  - **요청**: path `id`. 보통 이 URL 을 직접 만들지 말고 referencePhotos[].imageUrl 을 쓴다
+  - **응답**: 200 이미지 바이트, `Content-Type` 은 등록된 형식(image/jpeg, image/png, image/webp), `Cache-Control: max-age=86400, public` (1일 캐시). JSON 이 아니다
+  - **오류**: 404 본문 없음 (없는 id, 사용 중지/삭제된 사진, 외부 URL 로만 등록된 사진), 400 숫자가 아닌 id
 pathVariables:
   - key: id
     value: "1"
-    description: "기준 사진 ID"
+    description: "기준 사진 ID (Photo Mission Current 의 referencePhotos[].id)"
+auth:
+  type: noauth
+examples: .resources/Photo Mission Reference Image (기준 사진 이미지).resources/examples
 order: 5350

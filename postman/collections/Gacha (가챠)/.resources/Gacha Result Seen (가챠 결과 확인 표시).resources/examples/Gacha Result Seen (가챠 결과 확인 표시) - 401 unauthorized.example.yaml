@@ -1,0 +1,28 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/gacha/results/:resultId/seen"
+  method: POST
+  pathVariables:
+    - key: resultId
+      value: "41"
+      description: "확인 표시할 가챠 결과 ID (GET /api/gacha/results/unseen 의 resultId). 본인 결과만 가능"
+response:
+  statusCode: 401
+  statusText: "Unauthorized"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 51102

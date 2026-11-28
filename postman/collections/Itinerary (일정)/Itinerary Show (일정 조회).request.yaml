@@ -1,17 +1,29 @@
 $kind: http-request
 url: "{{server-url}}/api/itinerary/:id"
 method: GET
+description: |-
+  일정 하나를 일차·상세 일정까지 통째로 조회한다. 일정 생성(동기 응답 data 또는 소켓 SUCCESS 메시지의 itineraryId) 직후와 일정 상세 화면에서 호출한다.
+
+  - **인증**: 현재 코드상 불필요 (`@PreAuthorize` 없음, 소유자 확인도 없음). 토큰을 보내도 무방하다
+  - **요청**: path `id` 만. 본문 없음
+  - **응답 data** (ItineraryResponse)
+    - id, startDate, endDate (`yyyy-MM-dd`)
+    - tour: 주축제 (TourResponse)
+    - contentId(한국관광공사 contentId), title, tel, addr1, addr2, zipcode, firstImage, firstImage2(이미지 URL, 빈 문자열일 수 있음), mapX(경도), mapY(위도), createdTime/modifiedTime(관광공사 원본 문자열 `yyyyMMddHHmmss`)
+    - days[]: 일차 목록
+      - id(일차 ID, 하위 API 의 `itineraryDay`), date(`yyyy-MM-dd`), dayNumber(1부터), scheduleCount(상세 일정 수)
+      - schedules[]: 상세 일정 (sequence 오름차순)
+        - id, type(`TOUR` | `NORMAL`), sequence(하루 안 방문 순서), startTime/endTime(`HH:mm`, 하루 시간대 밖이면 null)
+        - tour: TOUR 일 때 장소 정보(TourResponse), NORMAL 이면 null
+        - title, description: NORMAL 일 때 직접 입력/AI 가 쓴 제목·설명, TOUR 이면 null
+        - location: 목록 응답에서는 항상 null (상세 일정 조회에서만 채워질 수 있음)
+  - **앵커 일정(화성시)**: 주축제의 시도 코드 41, 시군구 코드 590·591·593·595·597 이면 앵커 장소(동탄 호수공원·동탄역, 정조효공원·융건릉, 전곡항·서해랑 케이블카 등)가 `NORMAL` 항목(title/description)으로 들어가고, 주축제·주변 장소는 `TOUR` 항목이다. 응답에 앵커 여부 플래그는 없다
+  - **미션·사진 미션은 이 응답에 없다**: 일정 미션은 `GET /api/missions/current`, 사진 미션(정조효공원·융건릉 등)은 `GET /api/photo-missions/current` 로 따로 조회한다
+  - **오류**: 400 `일정을 찾을 수 없습니다: ` (없는 id), 400 숫자가 아닌 id
+  - **프론트 참고**: days 는 서버에서 정렬을 보장하지 않으므로(@OrderBy 없음) `dayNumber` 로 정렬해 그린다. schedules 는 sequence 순으로 온다
 pathVariables:
   - key: id
-    value: ""
-    description: 일정 id
-body:
-  type: json
-  content: |-
-    {
-      "tour_id": 1806376,
-      "startDate": "20260901",
-      "endDate": "20260903"
-    }
+    value: "12"
+    description: "일정 ID (생성 응답 data, 소켓 메시지 itineraryId)"
 examples: .resources/Itinerary Show (일정 조회).resources/examples
 order: 4423886037762572

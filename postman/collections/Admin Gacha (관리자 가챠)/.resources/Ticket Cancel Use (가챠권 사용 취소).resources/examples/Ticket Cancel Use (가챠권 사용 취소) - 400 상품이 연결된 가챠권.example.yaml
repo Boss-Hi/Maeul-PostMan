@@ -1,0 +1,33 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+request:
+  url: "{{server-url}}/api/admin/gacha/tickets/:ticketId/cancel-use"
+  method: POST
+  pathVariables:
+    - key: ticketId
+      value: "57"
+  body:
+    type: json
+    content: |-
+      {
+        "reason": "사장님이 다른 손님의 가챠권을 잘못 스캔함"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "상품이 연결된 가챠권입니다. 상품 QR 지급을 먼저 취소하세요."
+      }
+order: 52901

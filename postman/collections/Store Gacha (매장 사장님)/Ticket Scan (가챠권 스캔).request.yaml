@@ -2,15 +2,37 @@ $kind: http-request
 url: "{{server-url}}/api/store/gacha/tickets/scan"
 method: POST
 description: |-
-  STORE_OWNER 역할 사용자의 토큰({{store-token}}). 가챠권을 사용됨으로 바꾸고 ticketId 를 돌려준다.
+  손님 앱에 뜬 가챠권 QR 을 사장님 앱으로 스캔해 **사용됨(상품 대기)** 으로 바꾼다. 스캔 화면에서 QR 을 읽자마자 호출한다.
+
+  - **인증**: 필수. `Authorization: Bearer {{store-token}}`, 역할 STORE_OWNER 이고 운영자가 매장에 연결한 계정만 쓸 수 있다.
+    - 토큰이 없거나 만료됐거나, 일반 사용자(USER)·관리자(ADMIN) 토큰이면 **401** `{"status":401,"error":"Unauthorized","message":"Access Denied"}` (403 이 아니다).
+    - 역할은 STORE_OWNER 이지만 매장에 연결되지 않은 계정이면 **400** `매장에 연결된 사장님이 아닙니다.`
+  - **요청 (JSON)**
+    - `code` (string, 필수, 공백 불가): QR 에 담긴 문자열 그대로. 가챠권 코드는 `GT-` 로 시작한다 (`GT-` + 24자 URL-safe Base64). 상품 QR(`GP-`)을 넣으면 거부된다.
+  - **응답 data** (`TicketScanResponse`)
+    - `ticketId` (number): 사용 처리한 가챠권 id. 이어서 상품 QR 을 스캔할 때 함께 보낸다.
+    - `usedAt` (string, LocalDateTime `yyyy-MM-ddTHH:mm:ss[.SSSSSS]`): 사용 시각.
+  - **오류** (모두 400, `message` 그대로)
+    - `매장에 연결된 사장님이 아닙니다.`
+    - `가챠권 QR 이 아닙니다.` - code 가 `GT-` 로 시작하지 않음 (상품 QR 을 잘못 스캔한 경우 등)
+    - `가챠권을 찾을 수 없습니다.` - 없는 코드
+    - `이미 사용된 가챠권입니다.` - 이미 스캔됨 (동시에 두 번 스캔해도 하나만 성공)
+    - `유효기간이 지난 가챠권입니다.` - 만료 (발급일 + 관리자가 정한 유효기간, 기본 30일)
+    - code 누락/빈 값: Bean Validation 기본 메시지 (서버 locale 에 따라 예: `must not be blank`), 본문 JSON 이 깨지면 `요청 본문을 읽을 수 없습니다.`
+  - **프론트 참고**
+    - 사장님은 사용을 되돌릴 수 없다. 잘못 스캔했으면 운영자에게 취소를 요청해야 한다 (운영자가 취소한 가챠권은 다시 스캔할 수 있다).
+    - 응답의 `ticketId` 를 화면 상태에 들고 있다가, 손님이 장비를 돌려 캡슐이 나오면 `Prize Scan` 에 보낸다.
+    - 가챠권은 어느 매장에서나 쓸 수 있다. 사용 매장은 이 사장님의 매장으로 기록된다.
+    - 401 이면 다시 로그인시킨다 (역할이 맞지 않는 계정일 수도 있다).
 body:
   type: json
   content: |-
     {
-      "code": "GT-..."
+      "code": "GT-Hk4nW2sQ9xLc7VbM1pZr6tYe"
     }
 auth:
   type: bearer
   credentials:
     token: "{{store-token}}"
+examples: .resources/Ticket Scan (가챠권 스캔).resources/examples
 order: 5170

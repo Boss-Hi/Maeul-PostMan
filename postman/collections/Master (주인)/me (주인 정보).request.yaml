@@ -1,11 +1,23 @@
 $kind: http-request
 url: "{{server-url}}/api/master"
 method: GET
-body:
-  type: json
-  content: ""
+description: |-
+  내 주인의 레벨과 경험치를 조회한다. 마이/펫 화면 상단의 주인 레벨 표시에 쓴다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: 파라미터 없음
+  - **규칙**: 주인 경험치 = 내 모든 펫 경험치 합(키우는 중인 펫은 지금 값, 졸업한 펫은 졸업 때 값) × 주인 비율(관리자 설정, 기본 1.0, 소수점 버림). 저장하지 않고 조회할 때 계산한다. 레벨은 펫과 별도인 주인 레벨표로 정한다 (기본 Lv.1~100, 레벨마다 1,008). 주인에는 건국 같은 교환 레벨이 없다
+  - **응답 data**
+    - level: 주인 레벨
+    - stageName: 주인 레벨표의 단계 이름 (기본 레벨표에는 없어 null)
+    - exp: 주인 경험치
+    - fatExpSum: 바탕이 된 펫 경험치 합
+    - levelExp: 지금 레벨에서 쌓은 경험치 / nextLevelExp: 다음 레벨까지 필요한 경험치 (최대 레벨이면 null)
+    - maxLevel: 최대 레벨 여부
+  - **오류**: 401 토큰 없음/만료 ("Access Denied")
+  - **프론트 참고**: 펫이 한 마리도 없으면 exp 0, level 1 이다. 키우는 중인 펫의 경험치가 줄면(위치 기록·일정 삭제) 주인 경험치도 줄 수 있다.
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/me (주인 정보).resources/examples
 order: 1000

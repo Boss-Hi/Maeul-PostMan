@@ -1,1 +1,9 @@
 $kind: collection
+description: |-
+  사진 미션: 앵커 일정(화성)의 장소 기준 사진을 퀴즈로 보여 주고, 사용자가 그 장소 반경 150m 안에서 같은 지점을 찍어 올리면 AI 가 판정한다. 성공 시 미션 완료 + 가챠권 1장.
+
+  프론트 호출 순서
+  1. GET /api/photo-missions/current 로 미션·기준 사진·남은 횟수 조회
+  2. referencePhotos[].imageUrl (서버 경로면 {{server-url}} 붙임) 을 img 로 표시 (GET reference-photos/{id}/image, 인증 없음)
+  3. 현장에서 촬영 후 POST /api/photo-missions/{id}/submit (form-data photo, lat, lng)
+  4. 결과 success/message/remainingAttempts 표시, ticketIssued 면 가챠권 목록 갱신

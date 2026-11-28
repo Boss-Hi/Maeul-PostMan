@@ -1,0 +1,28 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/gacha/tickets/:ticketId/qr.png"
+  method: GET
+  pathVariables:
+    - key: ticketId
+      value: "15"
+      description: "가챠권 ID (GET /api/gacha/tickets 의 id). 본인 가챠권만 가능"
+response:
+  statusCode: 401
+  statusText: "Unauthorized"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 51602

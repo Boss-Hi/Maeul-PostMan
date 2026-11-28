@@ -1,0 +1,29 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/master/ranking?code=350"
+  method: GET
+  queryParams:
+    - key: code
+      value: "350"
+      disabled: false
+      description: "regionCode 없이 code 만 보냄"
+response:
+  statusCode: 400
+  statusText: "Bad Request"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "시군구 코드(code)는 시도 코드(regionCode)와 함께 보내야 합니다."
+      }
+order: 20001

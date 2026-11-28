@@ -1,8 +1,20 @@
 $kind: http-request
 url: "{{server-url}}/api/gacha/vouchers"
 method: GET
+description: |-
+  서버 가챠(졸업 가챠)에서 상품이 나와 받은 교환권을 최근 순으로 조회한다. 내 상품/교환권 화면에서 호출한다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: 파라미터 없음
+  - **응답 data**: 배열
+    - voucherId: 교환권 ID (가챠 결과의 voucherId 와 같은 값)
+    - prizeId / prizeName: 상품 ID / 상품 이름 (상품이 없어졌으면 prizeName 이 null)
+    - status: ISSUED(발급됨) | FULFILLED(지급 완료, 운영자가 정함)
+    - issuedAt: 발급 시각 / fulfilledAt: 지급 완료 시각 (ISSUED 면 null). LocalDateTime
+  - **오류**: 401 토큰 없음/만료
+  - **프론트 참고**: 오프라인 가챠권·상품 QR 과는 다른 것이다 (가챠권은 GET /api/gacha/tickets).
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Gacha Vouchers (내 교환권).resources/examples
 order: 5140

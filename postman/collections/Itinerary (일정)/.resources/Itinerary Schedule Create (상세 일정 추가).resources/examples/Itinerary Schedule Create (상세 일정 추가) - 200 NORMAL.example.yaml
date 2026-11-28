@@ -1,0 +1,51 @@
+$kind: http-example
+name: "Itinerary Schedule Create - NORMAL"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:itinerary/days/:itineraryDay/schedules"
+  method: POST
+  pathVariables:
+    - key: itinerary
+      value: "12"
+      description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
+    - key: itineraryDay
+      value: "31"
+      description: "일차 ID (일정 응답 days[].id. dayNumber 가 아님)"
+  body:
+    type: json
+    content: |-
+      {
+        "type": "NORMAL",
+        "title": "카페에서 휴식",
+        "description": "융건릉 관람 후 근처 카페에서 쉬어 갑니다.",
+        "startTime": "14:10",
+        "endTime": "14:50"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "id": 110,
+          "type": "NORMAL",
+          "sequence": 4,
+          "startTime": "14:10",
+          "endTime": "14:50",
+          "tour": null,
+          "title": "카페에서 휴식",
+          "description": "융건릉 관람 후 근처 카페에서 쉬어 갑니다.",
+          "location": null
+        }
+      }
+order: 2000

@@ -1,0 +1,36 @@
+$kind: http-example
+name: "Itinerary Generate - 400 시간대 오류"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/generate"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "tour_id": "2756476",
+        "startDate": "20261017",
+        "endDate": "20261018",
+        "pace": "MODERATE",
+        "dayStartTime": "22:00",
+        "dayEndTime": "09:00"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "dayEndTime 은 dayStartTime 보다 늦어야 합니다."
+      }
+order: 2000

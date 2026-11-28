@@ -1,0 +1,33 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/users/me/profile"
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "userId": 42,
+          "email": "kakao_4012345678@kakao.local",
+          "nickname": "마을여행자",
+          "name": "김마을",
+          "description": "축제 따라 전국을 다니는 중입니다.",
+          "avatarUrl": "https://cdn.example.com/avatars/42.png",
+          "year": 1998,
+          "month": 5,
+          "day": 17
+        }
+      }
+order: 9119

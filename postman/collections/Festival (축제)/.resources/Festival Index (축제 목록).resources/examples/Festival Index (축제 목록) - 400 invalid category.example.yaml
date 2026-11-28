@@ -1,0 +1,29 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/festivals?status=ONGOING&tourCategoryCode=AC"
+  method: GET
+  queryParams:
+    - key: status
+      value: "ONGOING"
+      disabled: false
+    - key: tourCategoryCode
+      value: "AC"
+      disabled: false
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "올바른 카테고리가 아닙니다."
+      }
+order: 1789927246504

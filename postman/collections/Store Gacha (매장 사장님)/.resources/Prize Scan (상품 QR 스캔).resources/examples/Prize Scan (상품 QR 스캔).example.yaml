@@ -1,0 +1,35 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{store-token}}"
+request:
+  url: "{{server-url}}/api/store/gacha/prizes/scan"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "ticketId": 57,
+        "code": "GP-q3Zx8LmN0pRt2VwY5aBcD7eF"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "prizeQrId": 101,
+          "kindId": 2,
+          "ticketId": 57,
+          "deliveredAt": "2026-11-28T14:07:45"
+        }
+      }
+order: 51800

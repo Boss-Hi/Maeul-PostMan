@@ -1,0 +1,32 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/posts/:postId"
+  method: PUT
+  pathVariables:
+    - key: postId
+      value: "9999"
+  body:
+    type: json
+    content: |-
+      {
+        "title": "영등포 문래동 주말 플리마켓 정보 (시간 변경)",
+        "content": "이번 주 토요일 플리마켓은 오후 1시부터로 바뀌었어요."
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "게시글을 찾을 수 없습니다."
+      }
+order: 5402

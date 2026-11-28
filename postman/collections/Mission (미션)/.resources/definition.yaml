@@ -1,1 +1,5 @@
 $kind: collection
+description: |-
+  일정에 붙은 일정 미션(장소 카테고리 기반, 일정당 1개)의 진행 상태 조회.
+
+  프론트 호출 순서: 일정 생성 후 홈/미션 화면에서 GET /api/missions/current. data 가 null 이면 미션 없음. 앵커 일정의 사진 미션은 PhotoMission 폴더를 쓴다.

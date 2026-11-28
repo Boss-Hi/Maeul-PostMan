@@ -1,0 +1,23 @@
+$kind: http-example
+name: "진행 중 미션 조회 - 500 토큰 없음"
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/missions/current"
+  method: GET
+response:
+  statusCode: 500
+  statusText: Internal Server Error
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 500,
+        "error": "Internal Server Error",
+        "message": "Cannot invoke \"com.bosshi.maeul.auth.CustomUserDetails.getId()\" because \"userDetails\" is null"
+      }
+order: 3000

@@ -1,11 +1,30 @@
 $kind: http-request
 url: "{{server-url}}/api/fats"
 method: GET
-body:
-  type: json
-  content: ""
+description: |-
+  내 펫 현황을 조회한다. 펫 메인 화면에 들어올 때 호출한다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: 파라미터 없음
+  - **응답 data**
+    - fats: 키우는 중인 펫 목록 (분양 순, 졸업한 펫 제외). 각 항목은 아래 필드
+    - fatId: 펫 ID (졸업 요청의 path 값)
+    - regionSubdivisionId: 시군구 ID (region_subdivisions.id)
+    - regionCode / code: 시도 코드 / 시군구 코드 (region_subdivisions.region_code / code). 두 값을 따로 다루고 이어 붙이지 않는다
+    - sidoName / sigunguName: 시도 이름 / 시군구 이름
+    - adoptedAt: 분양 시각 (LocalDateTime, "yyyy-MM-ddTHH:mm:ss.SSS", 서버 시간대 Asia/Seoul)
+    - level: 지금 레벨 (지금 레벨표 기준. 레벨표가 바뀌거나 경험치가 줄면 내려갈 수 있음)
+    - stageName: 지금 레벨 이하에서 가장 가까운 단계 이름 (예: "건국"). 없으면 null
+    - exp: 지금 경험치 = 일정 기간 안 머문 시간(1분=1) + 방문일 경험치 + 미션 가챠 경험치
+    - levelExp: 지금 레벨에서 쌓은 경험치 / nextLevelExp: 다음 레벨까지 필요한 경험치 (최대 레벨이면 null)
+    - maxLevel: 최대 레벨 여부 (최대 레벨에서도 exp 는 계속 쌓임)
+    - foundingLevel: 건국 레벨 (레벨표에 없으면 null) / exchangeable: 건국 이상이라 졸업할 수 있는지
+    - maxActiveFats: 동시에 키울 수 있는 펫 수 (관리자 설정, 기본 3). fats 개수가 이 값이면 분양할 수 없다
+    - suggestedAdoptionRegions: 추천 분양 지역. 오늘 점령 시간이 있거나, 오늘 펫이 졸업했거나, 아직 끝나지 않은 내 일정의 시군구 중 펫이 없는 곳 ({regionSubdivisionId, regionCode, code, sidoName, sigunguName}). 분양 버튼을 먼저 보여줄 곳일 뿐 분양 조건이 아니다
+  - **오류**: 401 토큰 없음/만료 ("Access Denied")
+  - **프론트 참고**: 레벨 게이지는 levelExp / nextLevelExp 로 그린다. exchangeable=true 인 펫에 졸업 버튼을 보여준다. 경험치는 조회할 때마다 계산되며, 위치 기록이나 일정을 지우면 줄어들 수 있다.
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/fat index (펫 조회).resources/examples
 order: 1000

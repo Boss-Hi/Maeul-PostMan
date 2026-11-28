@@ -10,56 +10,108 @@ request:
     type: json
     content: |-
       {
-          "answers": [
-              {
-                  "questionId": 1,
-                  "selectedOptionIds": [
-                      1
-                  ]
-              },
-              {
-                  "questionId": 2,
-                  "selectedOptionIds": [
-                      7
-                  ]
-              },
-              {
-                  "questionId": 3,
-                  "selectedOptionIds": [
-                      11
-                  ]
-              },
-              {
-                  "questionId": 4,
-                  "selectedOptionIds": [
-                      20, 21
-                  ]
-              },
-              {
-                  "questionId": 5,
-                  "selectedOptionIds": [
-                      23
-                  ]
-              },
-              {
-                  "questionId": 6,
-                  "selectedOptionIds": [
-                      27
-                  ]
-              },
-              {
-                  "questionId": 7,
-                  "selectedOptionIds": [
-                      33
-                  ]
-              }
-
-          ]
+        "answers": [
+          {
+            "questionId": 1,
+            "selectedOptionIds": [
+              3
+            ]
+          },
+          {
+            "questionId": 2,
+            "selectedOptionIds": [
+              7
+            ]
+          },
+          {
+            "questionId": 3,
+            "selectedOptionIds": [
+              11
+            ]
+          },
+          {
+            "questionId": 4,
+            "selectedOptionIds": [
+              16
+            ]
+          },
+          {
+            "questionId": 5,
+            "selectedOptionIds": [
+              25
+            ]
+          },
+          {
+            "questionId": 6,
+            "selectedOptionIds": [
+              27,
+              29
+            ]
+          },
+          {
+            "questionId": 7,
+            "selectedOptionIds": [
+              34
+            ]
+          }
+        ]
       }
 response:
   statusCode: 200
-  statusText: ""
+  statusText: OK
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
   body:
     type: json
-    content: ""
-order: 1789927322751
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "id": 7,
+          "answers": [
+            {
+              "id": 111,
+              "questionId": 1,
+              "optionId": 3
+            },
+            {
+              "id": 112,
+              "questionId": 2,
+              "optionId": 7
+            },
+            {
+              "id": 113,
+              "questionId": 3,
+              "optionId": 11
+            },
+            {
+              "id": 114,
+              "questionId": 4,
+              "optionId": 16
+            },
+            {
+              "id": 115,
+              "questionId": 5,
+              "optionId": 25
+            },
+            {
+              "id": 116,
+              "questionId": 6,
+              "optionId": 27
+            },
+            {
+              "id": 117,
+              "questionId": 6,
+              "optionId": 29
+            },
+            {
+              "id": 118,
+              "questionId": 7,
+              "optionId": 34
+            }
+          ]
+        }
+      }
+order: 9131

@@ -1,0 +1,52 @@
+$kind: http-request
+name: "Itinerary Schedule Update (상세 일정 수정)"
+url: "{{server-url}}/api/itinerary/:itinerary/days/:itineraryDay/schedules/:id"
+method: PUT
+description: |-
+  상세 일정 하나를 부분 수정한다. 보낸 필드만 바뀐다 (장소 바꾸기, TOUR↔NORMAL 전환, 시간 변경/삭제).
+
+  - **인증**: 필수 (Bearer), 본인 일정만
+  - **요청 본문** (ItineraryTourUpdateRequest, 모두 선택)
+    - `type`: `TOUR` | `NORMAL`. 생략하면 기존 타입 유지
+    - `contentId`: TOUR 일 때 바꿀 관광지. 지정하면 title/description 은 지워진다
+    - `title`, `description`: NORMAL 일 때. NORMAL 로 저장되면 tour 는 지워진다. NORMAL 로 바꿀 때 기존 title/description 이 없으면 둘 다 보내야 한다
+    - `sequence`: 다른 항목과 겹치면 400
+    - `startTime`, `endTime` (`HH:mm`): 둘 다 함께. 같은 일차의 다른 항목과 겹치면 400
+    - `clearTime`: `true` 면 시간을 지운다 (startTime/endTime 무시)
+  - **응답 data** (ItineraryScheduleResponse): id, type(`TOUR` | `NORMAL`), sequence, startTime/endTime(`HH:mm` 또는 null), tour(TOUR 일 때 TourResponse, 아니면 null), title/description(NORMAL 일 때, 아니면 null), location (location 은 null)
+  - **오류**
+    - 400 `해당 일정에 대한 수정 권한이 없습니다.` (다른 사용자의 일정)
+    - 400 `일정을 찾을 수 없습니다: ` (없는 일정)
+    - 400 `일차 정보를 찾을 수 없습니다: {itineraryDay}` (그 일정에 없는 일차)
+    - 400 `일정 항목을 찾을 수 없습니다: {id}`
+    - 400 `TOUR 타입은 contentId가 필수입니다.`, `NORMAL 타입은 title이 필수입니다.`, `NORMAL 타입은 description이 필수입니다.`
+    - 400 `관광 정보를 찾을 수 없습니다: {contentId}` (서버 DB 에 없는 contentId)
+    - 400 `동일한 sequence가 이미 존재합니다: {sequence}`
+    - 400 `시작 시간과 종료 시간은 함께 입력해야 합니다.`, `종료 시간은 시작 시간보다 늦어야 합니다.`
+    - 400 `같은 일차 내 겹치는 시간대가 존재합니다.` (경계 포함 비교라서 앞 항목 종료 시각과 같은 시각에 시작해도 겹침으로 본다)
+    - 400 `요청 본문을 읽을 수 없습니다.` (type 이 TOUR/NORMAL 이 아니거나 시간 형식 오류)
+    - 401 토큰 없음/만료
+pathVariables:
+  - key: itinerary
+    value: "12"
+    description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
+  - key: itineraryDay
+    value: "31"
+    description: "일차 ID (일정 응답 days[].id. dayNumber 가 아님)"
+  - key: id
+    value: "103"
+    description: "상세 일정 ID (days[].schedules[].id)"
+body:
+  type: json
+  content: |-
+    {
+      "type": "NORMAL",
+      "title": "정조효공원 산책",
+      "description": "융건릉 입구 정조효공원을 천천히 걷습니다."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+examples: .resources/Itinerary Schedule Update (상세 일정 수정).resources/examples
+order: 4446449907423402

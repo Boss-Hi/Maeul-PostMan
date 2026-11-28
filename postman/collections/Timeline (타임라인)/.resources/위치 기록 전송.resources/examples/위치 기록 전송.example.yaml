@@ -10,25 +10,42 @@ request:
     type: json
     content: |-
       {
-          "points": [
-              {
-                  "latitude": 37.5264,
-                  "longitude": 126.8962,
-                  "accuracy": 12.5,
-                  "recordedAt": "2026-11-07T09:00:00+09:00"
-              },
-              {
-                  "latitude": 37.5264,
-                  "longitude": 126.8962,
-                  "accuracy": 12.5,
-                  "recordedAt": "2026-11-07T09:01:00+09:00"
-              }
-          ]
+        "points": [
+          {
+            "latitude": 37.5264,
+            "longitude": 126.8962,
+            "accuracy": 12.5,
+            "recordedAt": "2026-11-28T09:00:00+09:00"
+          },
+          {
+            "latitude": 37.5265,
+            "longitude": 126.8963,
+            "accuracy": 10,
+            "recordedAt": "2026-11-28T09:01:00+09:00"
+          },
+          {
+            "latitude": 37.5265,
+            "longitude": 126.8963,
+            "accuracy": 10,
+            "recordedAt": "2026-11-28T09:01:20+09:00"
+          }
+        ]
       }
 response:
   statusCode: 200
-  statusText: ""
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
   body:
     type: json
-    content: ""
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "accepted": 2,
+          "skipped": 1
+        }
+      }
 order: 1000

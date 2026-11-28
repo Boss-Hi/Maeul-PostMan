@@ -1,22 +1,39 @@
 $kind: http-request
-url: "{{server-url}}/api/territory/regions/:regions/ranking?size=50"
+url: "{{server-url}}/api/territory/regions/:regionId/ranking?size=50"
 method: GET
-pathVariables:
-  - key: regions
-    value: "26720"
-    description: ""
+description: |-
+  한 시군구의 월간 순위(그달 점령 시간 순)를 돌려준다. 점령 순위 화면에서 시군구를 고를 때 호출.
+
+  - **인증**: 필요
+  - **요청**
+    - 경로 `regionId`: 시군구 regionId, **숫자 5자리만** 허용 (전국 `KR`, 시도 2자리는 불가)
+    - 쿼리 `month` (선택, `yyyy-MM`, 기본 이번 달), `size` (선택, 기본 50, 1 미만은 1, 100 초과는 100으로)
+  - **응답 data**
+    - `regionId`, `regionName`(이름을 찾지 못하면 `null`), `rankingMonth`(`"2026-11"`)
+    - `participantCount`: 그달 이 시군구에 점령 시간이 있는 사용자 수
+    - `rankings[]`: 상위 `size`명. `rank`(같은 시간은 같은 순위, 다음 순위는 건너뜀: 1, 1, 3), `nickname`(프로필이 없으면 `null`), `staySeconds`(그달 점령 시간, 초), `me`(내 항목이면 true)
+    - `myRank`: 내 항목 (그달 기록이 없으면 `null`). 상위 목록 밖이어도 옴
+  - **오류**
+    - 400 `regionId 는 시군구 코드 5자리여야 합니다.`
+    - 400 `month`/`size` 형식 오류 (Spring 변환 오류 메시지)
+    - 401 `Access Denied`
+  - **프론트 참고**: 기록이 없는 시군구는 `participantCount=0`, `rankings=[]`, `myRank=null`로 정상 응답한다
 queryParams:
   - key: month
     value: "2026-11"
     disabled: true
-    description: yyyy-MM. 생략하면 이번 달
+    description: "월간 순위 기준 월 (선택, yyyy-MM). 생략하면 이번 달 (Asia/Seoul)"
   - key: size
     value: "50"
     disabled: false
-    description: 기본 50
+    description: "순위 목록 크기 (선택, 기본 50). 1~100 범위로 맞춰짐"
+pathVariables:
+  - key: regionId
+    value: "11560"
+    description: "시군구 regionId (5자리 숫자, `지역 목록`의 DISTRICT regionId)"
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
-examples: .resources/월간 점령 순위.resources/examples
+examples: ".resources/월간 점령 순위.resources/examples"
 order: 3000

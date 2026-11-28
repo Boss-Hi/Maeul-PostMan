@@ -1,0 +1,27 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/territory/regions/:regionId/ranking"
+  method: GET
+  pathVariables:
+    - key: regionId
+      value: "11"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "regionId 는 시군구 코드 5자리여야 합니다."
+      }
+order: 3002

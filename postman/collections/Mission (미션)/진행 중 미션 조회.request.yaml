@@ -1,8 +1,25 @@
 $kind: http-request
 url: "{{server-url}}/api/missions/current"
 method: GET
+description: |-
+  진행 중(또는 예정) 일정에 붙은 일정 미션과 진행률을 조회한다. 홈/미션 카드에서 호출한다.
+
+  - **인증**: 토큰 필수. 컨트롤러에 `@PreAuthorize` 가 없어 토큰 없이 부르면 401 이 아니라 500(NullPointerException)이 난다
+  - **대상 일정**: `GET /api/itinerary/current` 와 같은 규칙 (종료일 ≥ 오늘인 내 일정 중 시작일이 가장 늦은 것)
+  - **응답 data** (CurrentMissionResponse). 대상 일정이 없거나 일정에 미션이 없으면 `data: null`
+    - id: **일정 ID** (미션 ID 가 아님)
+    - startDate, endDate (`yyyy-MM-dd`): 일정 기간
+    - name, description: 미션 이름·설명 (일정 생성 때 장소 카테고리로 1개만 매핑)
+    - totalCount, completedCount, percentage(0~100 정수, 내림)
+    - remainingDay: 종료일 - 오늘 (일, 마지막 날이면 0)
+    - neighborhoodCount: **임시 값** (서버가 0~2 를 무작위로 넣는다, 실제 데이터 아님)
+    - missionTasks[]: { id, name, description, isComplete }
+  - **사진 미션은 여기 없다**: 앵커 일정의 사진 미션은 `GET /api/photo-missions/current`
+  - **오류**: 500 토큰 없음 (위 참고)
+  - **프론트 참고**: data 가 null 이면 미션 카드를 숨긴다.
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/진행 중 미션 조회.resources/examples
 order: 1791191292590

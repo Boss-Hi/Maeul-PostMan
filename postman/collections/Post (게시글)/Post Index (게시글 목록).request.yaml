@@ -1,4 +1,16 @@
 $kind: http-request
 url: "{{server-url}}/api/posts"
 method: GET
+description: |-
+  모든 게시글을 돌려준다. 게시판 목록 화면에서 호출.
+
+  - **인증**: 불필요 (서버가 인증을 확인하지 않음)
+  - **요청**: 파라미터 없음 (페이지, 분류 필터, 정렬 없음)
+  - **응답**: `ApiResponse` 래퍼 **없이** 게시글 배열
+  - `id` 게시글 ID, `userId` 작성자 ID, `category` 분류(NEWS / QUESTION / INFO / TRADE / EVENT), `title`, `content`, `viewCount` 조회수, `createdAt` 작성 시각(ISO `yyyy-MM-ddTHH:mm:ss`)
+  - **오류**: 일반 500 외 없음
+  - **프론트 참고**: 전체를 한 번에 주며 정렬 순서는 보장하지 않음 (DB 조회 순서). 최신순 등은 `createdAt`으로 화면에서 정렬. 분류 탭은 `category`로 화면에서 거른다
+auth:
+  type: noauth
+examples: ".resources/Post Index (게시글 목록).resources/examples"
 order: 5380

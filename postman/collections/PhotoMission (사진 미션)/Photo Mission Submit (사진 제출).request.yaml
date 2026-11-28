@@ -2,28 +2,55 @@ $kind: http-request
 url: "{{server-url}}/api/photo-missions/:id/submit"
 method: POST
 description: |-
-  장소 반경 150m 안에서만 받는다. 같은 장소로 판정되지 않으면 200 + success:false. 400: 반경 밖, 기간 밖, 한도 초과, 중복 사진 등. 503: AI 일시 장애(시도로 세지 않음).
+  사진 미션 장소에서 찍은 사진과 현재 위치를 올려 판정받는다. 성공하면 미션 완료 + 가챠권 1장.
+
+  - **인증**: 필수 (Bearer), 본인 사진 미션만
+  - **요청** (`multipart/form-data`)
+    - `photo` (file): JPEG/PNG/WebP (파일 앞부분으로 판별), 5MB 이하. 서버에 저장하지 않는다
+    - `lat`, `lng` (number): 현재 위치. 장소 좌표에서 반경(장소별 radius_m, 정조효공원·융건릉은 **150m**) 안이어야 한다
+  - **서버 검사 순서**: 미션 소유 → 미완료 → 일정 기간 안(시작일 0시~종료일 24시, 서울 시간) → 반경 → 크기 → 형식 → 같은 사진 재업로드 → 오늘 시도 횟수(하루 5회) → EXIF 촬영 시각(있으면 업로드 시각과 30분 이내) → AI 판정(기준 사진 중 하나와 같은 지점, 확신도 0.7 이상)
+  - **응답 data** (PhotoMissionSubmitResponse): HTTP 200 이면 판정까지 간 것
+    - success: 성공 여부. **판정 실패도 200 + success:false** 이다 (오류 아님)
+    - message: 화면에 그대로 보여 줄 문구
+      - 성공: `미션 성공! 가챠권 1장을 받았어요.` / 가챠권 없이 성공: `미션 성공!`
+      - 다른 장소/확신 부족: `같은 장소로 보이지 않아요. 기준 사진과 같은 곳을 다시 찍어 보세요.`
+      - 오래된 사진(EXIF): `방금 촬영한 사진을 올려 주세요.`
+    - remainingAttempts: 이번 시도 후 오늘 남은 횟수. 판정 실패·오래된 사진도 1회로 센다
+    - ticketIssued: 가챠권 발급 여부. 같은 시군구에 기간이 겹치는 일정에서 이미 보상받았으면 성공해도 false
+  - **성공 시 부수 효과**: 미션 상태 `COMPLETE`, 가챠권 발급 시 소켓 `/private/queue/gacha-ticket-issued` 알림, 그 시군구에 키우는 펫이 있으면 미션 가챠로 펫 경험치
+  - **오류**
+    - 400 `사진 미션을 찾을 수 없습니다: {id}`, `이미 완료한 사진 미션입니다.`, `일정 기간에만 도전할 수 있습니다.`
+    - 400 `미션 장소 근처에서 촬영해 주세요.` (반경 밖)
+    - 400 `사진은 5MB 이하여야 합니다.`, `JPEG, PNG, WebP 사진만 올릴 수 있습니다.`, `사진을 읽을 수 없습니다.`
+    - 400 `이미 올린 사진입니다. 새로 촬영해 주세요.` (같은 파일 재업로드)
+    - 400 `오늘 시도 횟수를 모두 사용했습니다. 내일 다시 도전해 주세요.`
+    - 400 `Required request parameter 'lat' for method parameter type double is not present` (lat/lng 누락)
+    - 503 `사진을 확인할 수 없습니다. 잠시 후 다시 시도해주세요.`: AI 가 답하지 못함. **시도로 세지 않으며** 통과시키지도 않는다. 잠시 후 재시도 안내
+    - 401 토큰 없음/만료
+    - (미확인) photo 파트 누락이나 multipart 상한(파일 5MB, 요청 6MB) 초과는 전용 예외 처리가 없어 500 으로 응답할 수 있다
+  - **프론트 참고**: 400 의 message 는 그대로 보여 주면 된다. success:false 면 remainingAttempts 로 남은 기회를 안내한다
 pathVariables:
   - key: id
-    value: "1"
-    description: "사진 미션 ID"
+    value: "7"
+    description: "사진 미션 ID (Photo Mission Current 의 id)"
 body:
   type: form-data
   content:
     - key: photo
       value: ""
       type: file
-      description: "JPEG/PNG/WebP, 5MB 이하"
+      description: "방금 촬영한 사진 파일 (필수). JPEG/PNG/WebP, 5MB 이하"
     - key: lat
       value: "37.2081"
       type: text
-      description: "현재 위치 위도"
+      description: "현재 위치 위도 (필수, 숫자)"
     - key: lng
       value: "126.9892"
       type: text
-      description: "현재 위치 경도"
+      description: "현재 위치 경도 (필수, 숫자)"
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Photo Mission Submit (사진 제출).resources/examples
 order: 5340

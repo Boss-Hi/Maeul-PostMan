@@ -1,0 +1,26 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/festivals?tourCategoryCode=ZZ"
+  method: GET
+  queryParams:
+    - key: tourCategoryCode
+      value: "ZZ"
+      disabled: false
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "존재하지 않는 카테고리 코드입니다."
+      }
+order: 1789927246505

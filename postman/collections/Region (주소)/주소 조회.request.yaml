@@ -1,4 +1,22 @@
 $kind: http-request
 url: "{{server-url}}/api/regions"
 method: GET
+description: |-
+  시도와 그 아래 시군구 **코드 목록**을 한 번에 돌려준다. 지역 선택 드롭다운(축제 검색, 일정 생성 등)을 그릴 때 호출.
+
+  - **인증**: 불필요
+  - **요청**: 파라미터 없음
+  - **응답**: `ApiResponse` 래퍼 **없이** 배열이 그대로 옴
+    - `code`: 시도 코드 (region_code, 예: "11")
+    - `name`: 시도 이름 (예: "서울특별시")
+    - `sigungus[]`: 시군구 `{ code, name }` (code는 시도 안에서의 시군구 코드, 예: "110" 종로구)
+  - **오류**: 일반 500 외 없음
+  - **프론트 참고**
+    - 시도 코드와 시군구 코드는 **따로** 보관하고 따로 보낸다 (이어 붙이지 말 것, 자릿수 가정 금지). 예: 축제 검색은 `location.region1depth=11&location.region2depth=110`
+    - 정렬은 보장하지 않음 (DB 조회 순서). 화면에서 필요하면 정렬
+    - **`Location (위치)/주소 조회`와 다른 API다.** 이쪽은 코드 목록, 위치 쪽은 좌표 -> 지역 이름 변환. 지역 코드가 필요하면 이 API를 쓴다
+    - 같은 응답을 주는 `GET /api/regions/2`(로그인 필요)도 서버에 있으나 컬렉션에는 없음. 프론트는 이 `/api/regions`를 쓴다
+auth:
+  type: noauth
+examples: ".resources/주소 조회.resources/examples"
 order: 1788628226141

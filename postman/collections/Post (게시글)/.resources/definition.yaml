@@ -1,1 +1,6 @@
 $kind: collection
+description: |-
+  게시판 게시글 CRUD API. 현재 서버는 인증과 작성자 확인을 하지 않으며, 응답은 ApiResponse 래퍼 없이 객체/배열이 바로 온다.
+
+  일반적인 호출 순서: `Post Index`(목록) -> `Post Show`(상세, 조회수 +1) -> `Post Create` / `Post Update` / `Post Delete`.
+  작성자는 `Post Create`의 `userId` 쿼리로 정한다.

@@ -2,7 +2,19 @@ $kind: http-request
 url: "{{server-url}}/oauth2/authorization/kakao"
 method: GET
 description: |-
-  브라우저에서 열어 카카오 로그인.
-  성공하면 redirect-url 로 돌아오며, 네이티브 앱이 아니면 ?token=<액세스 토큰>(10시간, 리프레시 없음),
-  User-Agent 에 MaeulApp 표식이 있는 네이티브 앱은 ?code=<1회용 코드> 를 받아 POST /api/auth/code/exchange 로 교환한다.
+  브라우저(또는 앱 WebView)에서 이 주소로 이동해 카카오 로그인을 시작한다. **JSON API 가 아니며 컨트롤러도 없다.** Spring Security `oauth2Login` 이 처리한다 (SecurityConfig, OAuth2SuccessHandler). Postman 으로 보내면 카카오 로그인 페이지로 가는 302 만 확인할 수 있다.
+
+  - **인증**: 없음
+  - **흐름**
+    1. `GET /oauth2/authorization/kakao` -> 302 `https://kauth.kakao.com/oauth/authorize?...` (scope `profile_nickname`, 닉네임만 받고 이메일은 받지 않음)
+    2. 카카오 로그인 후 카카오가 `{서버}/login/oauth2/code/kakao` 로 돌려보냄 (Spring Security 가 처리)
+    3. 성공하면 계정을 (KAKAO, 카카오 회원번호)로 찾거나 만들고, `server.oauth2.redirect-url` (env `SPRING_OAUTH_REDIRECT_URL`, 기본 `http://localhost:8080/oauth/redirect`)로 302
+       - **User-Agent 에 `MaeulApp` 이 들어 있으면(네이티브 앱 WebView, 대소문자 무시)**: `?code=<1회용 코드>` -> `POST /api/auth/code/exchange` 로 토큰 한 쌍 받기
+       - **그 밖(일반 웹 브라우저)**: `?token=<액세스 토큰 JWT>`. 수명 `auth.token.web-access-ttl` (기본 **10시간**), **리프레시 토큰 없음**
+  - 카카오 client 설정(`KAKAO_REST_API_KEY`)이 없어 ClientRegistrationRepository 가 없으면 oauth2Login 자체가 꺼진다
+  - 실패 처리 핸들러는 따로 없다. Spring Security 기본 동작(로그인 실패 시 `/login?error` 로 리다이렉트)을 따르는 것으로 보이나 코드로 확정하지 못했다
+  - **프론트 참고**: 웹은 리다이렉트 페이지에서 `token` 을 꺼내 저장하고, 만료(401)되면 이 주소로 다시 로그인시킨다. 앱 WebView 는 User-Agent 에 `MaeulApp` 을 붙여야 code 방식이 된다
+auth:
+  type: noauth
+examples: .resources/Kakao 웹 로그인 (브라우저).resources/examples
 order: 5010

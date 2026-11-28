@@ -1,0 +1,44 @@
+$kind: http-request
+url: "{{open-api-url}}{{open-api-korService2-path}}/ldongCode2?serviceKey={{open-api-service-key}}&numOfRows=10&pageNo=1&MobileOS=ETC&MobileApp=AppTest&_type=json&lDongRegnCd=11&lDongListYn=N"
+method: GET
+description: |-
+  법정동코드 목록을 시도, 시군구 코드별로 조회한다.
+  - **용도**: 일정, 축제, 펫의 지역 선택 목록을 만들 때 쓰는 시도(lDongRegnCd)와 시군구 코드를 확인한다. 시도 코드와 시군구 코드는 이어 붙이지 않고 각각 따로 다룬다.
+  - **시도 목록**: lDongRegnCd 를 비우면 전체 시도 목록을 준다.
+  - **시군구 목록**: lDongRegnCd 에 시도 코드(예: 11)를 넣으면 그 시도의 시군구 코드를 준다.
+  - **전체 목록**: lDongListYn=Y 이면 전체 목록을 조회한다 (N 은 코드 조회).
+queryParams:
+  - key: serviceKey
+    value: "{{open-api-service-key}}"
+    disabled: false
+    description: 공공데이터포털에서 받은 인증키 (URL-Encode)
+  - key: numOfRows
+    value: "10"
+    disabled: false
+    description: 한 페이지 결과 수
+  - key: pageNo
+    value: "1"
+    disabled: false
+    description: 페이지 번호
+  - key: MobileOS
+    value: ETC
+    disabled: false
+    description: "OS 구분 : IOS (아이폰), AND (안드로이드), WEB (웹), ETC(기타)"
+  - key: MobileApp
+    value: AppTest
+    disabled: false
+    description: 서비스명(어플명)
+  - key: _type
+    value: json
+    disabled: false
+    description: "응답메세지 형식 : REST방식의 URL호출 시 json값 추가(디폴트 응답메세지 형식은 XML)"
+  - key: lDongRegnCd
+    value: "11"
+    disabled: false
+    description: 법정동 시도코드 (해당되는 법정동 시군구코드 조회, 입력이 없을시 전체 시도목록 호출)
+  - key: lDongListYn
+    value: N
+    disabled: false
+    description: "법정동 목록조회 여부 (N:코드조회, Y:전체목록조회)"
+examples: .resources/법정동코드조회.resources/examples
+order: 1787132509579

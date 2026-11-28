@@ -1,0 +1,31 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{store-token}}"
+request:
+  url: "{{server-url}}/api/store/gacha/history?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: page
+      value: "0"
+      disabled: false
+    - key: size
+      value: "20"
+      disabled: false
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "매장에 연결된 사장님이 아닙니다."
+      }
+order: 51901

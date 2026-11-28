@@ -2,8 +2,25 @@ $kind: http-request
 url: "{{server-url}}/api/itinerary/generate"
 method: POST
 description: |-
-  날짜는 yyyyMMdd, 시간은 HH:mm. pace(RELAXED, MODERATE, PACKED)와 dayStartTime, dayEndTime 은 생략할 수 있다.
-  주축제가 화성시(또는 그 아래 구)이면 앵커 장소 중심 일정이 만들어지고, 정조효공원·융건릉이 있으면 사진 미션이 자동으로 붙는다.
+  [동기] 주축제와 기간으로 AI 일정을 만들고, 저장이 끝난 뒤 일정 ID 를 돌려준다. AI 호출을 기다리므로 응답이 수십 초 걸릴 수 있다. 앱 화면은 보통 비동기 버전(`POST /api/itinerary/kafka/generate`)을 쓴다.
+
+  - **인증**: 필수 (Bearer)
+  - **요청 본문** (ItineraryGenerateRequest)
+    - `tour_id` (string, 필수, **snake_case**): 주축제의 한국관광공사 contentId. 숫자로 보내도 문자열로 읽힌다
+    - `startDate`, `endDate` (string, 필수): `yyyyMMdd` (예: `20261017`). 다른 형식이면 400
+    - `pace` (선택): `RELAXED` | `MODERATE` | `PACKED`. 없으면 설문의 일정 템포, 그것도 없으면 `MODERATE`
+    - `dayStartTime`, `dayEndTime` (선택): `HH:mm`. 기본 `09:30` ~ `22:30`. 마감이 시작보다 늦어야 함
+    - `selectedCategories`: 받기는 하지만 **컨트롤러가 무시**한다 (서버가 고정 카테고리 VE06, EV02, AC01 과 반경 25km 필터를 쓴다)
+  - **처리**: 주축제 조회 → 설문 답변으로 페이스·시간대 보정 → 주변 장소 필터 → AI 제공자 순서대로 생성(실패 시 다음 제공자) → 저장 → 일정 미션 1개 매핑 → 사진 미션 연결
+    - 주축제가 화성시(시도 41, 시군구 590·591·593·595·597)이면 앵커 일정으로 만들고, 일정에 정조효공원·융건릉이 들어가면 사진 미션이 자동으로 붙는다 (기준 사진이 등록된 장소만)
+  - **응답 data**: 생성된 일정 ID (number). message 는 `일정 생성 요청이 성공적으로 처리되었습니다.`
+  - **오류**
+    - 400 `dayEndTime 은 dayStartTime 보다 늦어야 합니다.`
+    - 400 `요청 본문을 읽을 수 없습니다.` (날짜·시간 형식 오류, 잘못된 pace)
+    - 400 `관광 정보를 찾을 수 없습니다: {tour_id}`
+    - 503 `일정 생성 서비스를 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도해주세요.` (쓸 수 있는 AI 키 없음, 설문 조회 실패) / `현재 AI 사용량이 많아 일정을 생성하지 못했습니다. 잠시 후 다시 시도해주세요.`
+    - 500 `추천 가능한 관광지 목록이 비어있습니다.` (주축제 주변에 추천할 장소가 없을 때) 등 AI 응답을 일정으로 만들지 못한 경우
+  - **프론트 참고**: 성공하면 data 로 `GET /api/itinerary/{id}` 를 호출한다. 요청 시간 초과를 넉넉히 잡을 것
 body:
   type: json
   content: |-

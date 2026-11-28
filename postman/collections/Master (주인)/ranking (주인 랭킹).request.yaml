@@ -2,26 +2,41 @@ $kind: http-request
 url: "{{server-url}}/api/master/ranking?page=0&size=10"
 method: GET
 description: |-
-  regionCode + code 는 시군구, regionCode 만 있으면 시도, 둘 다 없으면 전국. 상위 100명만 나눠 조회한다.
+  지역별 주인 순위를 조회한다. 주인 랭킹 화면에서 호출한다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: regionCode + code = 시군구, regionCode 만 = 시도, 둘 다 없음 = 전국 (기본 호출은 전국)
+  - **순위 규칙**: 그 지역에서 펫을 키우는 중이거나 졸업시킨 사용자를 주인 경험치 전체(모든 지역 합) 순으로 줄 세운다. 같은 경험치는 같은 순위이고 다음 순위는 건너뛴다 (1, 1, 3). 상위 100명만 페이지로 나눈다
+  - **응답 data**
+    - regionCode / code: 요청한 지역 코드 (전국이면 둘 다 null, 시도면 code 가 null)
+    - regionName: "전국", 시도 이름, 또는 "시도 시군구"
+    - participantCount: 그 지역에서 순위에 든 주인 전체 수 (100명 제한 전 값)
+    - entries: Spring Page (via-dto). content[] = {rank, nickname, level, exp, mine}, page = {size, number, totalElements(최대 100), totalPages}
+    - mine: 내 순위. 100위 밖이어도 전체 순위로 나온다. 그 지역에 내 펫(키우는 중/졸업)이 없으면 null
+  - **오류**
+    - 400 "시군구 코드(code)는 시도 코드(regionCode)와 함께 보내야 합니다."
+    - 400 "존재하지 않는 지역입니다. regionCode: 99, code: null"
+    - 401 토큰 없음/만료
+  - **프론트 참고**: nickname 은 프로필이 없으면 null 일 수 있다. 순위는 조회할 때마다 계산된다.
 queryParams:
   - key: regionCode
-    value: ""
+    value: "26"
     disabled: true
-    description: region_subdivisions.region_code
+    description: "시도 코드 (region_subdivisions.region_code). 선택. 없으면 전국"
   - key: code
-    value: ""
+    value: "350"
     disabled: true
-    description: region_subdivisions.code
+    description: "시군구 코드 (region_subdivisions.code). 선택. 보낼 때는 regionCode 와 함께 보내야 함"
   - key: page
     value: "0"
     disabled: false
-    description: 0부터
+    description: "페이지 번호 (0부터). 선택, 기본 0"
   - key: size
     value: "10"
     disabled: false
-    description: 기본 10
+    description: "페이지 크기. 선택, 기본 10. 1~100 으로 맞춰짐"
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/ranking (주인 랭킹).resources/examples
 order: 2000

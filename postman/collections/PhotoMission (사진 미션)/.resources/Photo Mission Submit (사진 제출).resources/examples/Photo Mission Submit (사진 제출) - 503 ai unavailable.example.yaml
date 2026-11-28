@@ -1,0 +1,44 @@
+$kind: http-example
+name: "Photo Mission Submit - 503 AI 판정 불가"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/photo-missions/:id/submit"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "7"
+      description: "사진 미션 ID (Photo Mission Current 의 id)"
+  body:
+    type: form-data
+    content:
+      - key: photo
+        value: ""
+        type: file
+        description: "방금 촬영한 사진 파일 (필수). JPEG/PNG/WebP, 5MB 이하"
+      - key: lat
+        value: "37.2081"
+        type: text
+        description: "현재 위치 위도 (필수, 숫자)"
+      - key: lng
+        value: "126.9892"
+        type: text
+        description: "현재 위치 경도 (필수, 숫자)"
+response:
+  statusCode: 503
+  statusText: Service Unavailable
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 503,
+        "error": "Service Unavailable",
+        "message": "사진을 확인할 수 없습니다. 잠시 후 다시 시도해주세요."
+      }
+order: 5000

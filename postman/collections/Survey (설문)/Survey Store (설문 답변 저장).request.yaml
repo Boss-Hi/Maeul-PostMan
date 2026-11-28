@@ -1,13 +1,77 @@
 $kind: http-request
 url: "{{server-url}}/api/surveys"
 method: POST
+description: |-
+  설문 응답을 처음 제출한다. 설문 마지막 단계의 완료 버튼에서 호출한다.
+
+  - **인증**: 필요 (`Authorization: Bearer <accessToken>`, 모든 역할)
+  - **요청**
+    - `surveyId` (필수): `GET /api/surveys/first` 의 `surveyId`
+    - `answers` (필수, 1개 이상): 질문 단위 항목 목록
+      - `questionId` (필수): 질문 ID
+      - `selectedOptionIds` (필수, 1개 이상): 그 질문에서 고른 옵션 ID 목록. 단일 선택(SINGLE_CHOICE)은 정확히 1개, 복수 선택(MULTIPLE_CHOICE)은 1개 이상, 중복 불가
+    - 필수 질문(`isRequired: true`, 현재 시드는 7문항 모두 필수)은 전부 답해야 한다
+    - 예시의 questionId/optionId 는 시더(SurveySeeder)가 빈 DB 에 넣은 순서 기준 값이다. 실제 값은 반드시 `GET /api/surveys/first` 응답에서 쓴다
+  - **응답 data**: 새로 만든 응답(SurveyResponse) ID (숫자)
+  - 호출할 때마다 **새 응답이 하나 더 생긴다**(덮어쓰지 않음). 조회·요약·수정은 가장 최근 응답을 쓴다. 이미 응답이 있으면 `PUT /api/surveys/responses/current` 를 쓴다
+  - **오류**
+    - 400 `surveyId는 필수입니다.` / `존재하지 않는 설문입니다. ID: {id}`
+    - 400 `답변 항목은 최소 1개 이상이어야 합니다.` / `questionId는 필수입니다.` / `선택된 옵션 ID는 최소 1개 이상이어야 합니다.`
+    - 400 `설문에 존재하지 않는 질문입니다. ID: {id}` / `같은 질문에 대한 답변이 중복되었습니다. ID: {id}`
+    - 400 `필수 질문에 대한 답변이 없습니다. ID: {id}`
+    - 400 `같은 옵션이 중복 선택되었습니다. 질문 ID: {id}` / `단일 선택 질문은 옵션을 1개만 선택할 수 있습니다. 질문 ID: {id}`
+    - 400 `질문에 속하지 않는 옵션입니다. 질문 ID: {qid}, 옵션 ID: {oid}`
+    - 401 토큰이 없거나 만료·위조 (`Access Denied`). 토큰은 맞는데 사용자가 없으면 본문 형식이 다른 401
 body:
   type: json
   content: |-
     {
-      "surveyId": 0,
+      "surveyId": 1,
       "answers": [
-       
+        {
+          "questionId": 1,
+          "selectedOptionIds": [
+            2
+          ]
+        },
+        {
+          "questionId": 2,
+          "selectedOptionIds": [
+            7
+          ]
+        },
+        {
+          "questionId": 3,
+          "selectedOptionIds": [
+            11
+          ]
+        },
+        {
+          "questionId": 4,
+          "selectedOptionIds": [
+            15,
+            21
+          ]
+        },
+        {
+          "questionId": 5,
+          "selectedOptionIds": [
+            25
+          ]
+        },
+        {
+          "questionId": 6,
+          "selectedOptionIds": [
+            27,
+            29
+          ]
+        },
+        {
+          "questionId": 7,
+          "selectedOptionIds": [
+            34
+          ]
+        }
       ]
     }
 auth:

@@ -1,0 +1,34 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+request:
+  url: "{{server-url}}/api/admin/gacha/ticket-rules/:eventType"
+  method: PUT
+  pathVariables:
+    - key: eventType
+      value: "PHOTO_MISSION"
+  body:
+    type: json
+    content: |-
+      {
+        "enabled": true,
+        "validityDays": 0
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "유효기간은 1일 이상이어야 합니다."
+      }
+order: 53201

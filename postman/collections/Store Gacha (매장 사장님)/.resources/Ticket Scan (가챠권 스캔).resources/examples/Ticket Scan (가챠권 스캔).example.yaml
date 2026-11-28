@@ -1,0 +1,32 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{store-token}}"
+request:
+  url: "{{server-url}}/api/store/gacha/tickets/scan"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "code": "GT-Hk4nW2sQ9xLc7VbM1pZr6tYe"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "ticketId": 57,
+          "usedAt": "2026-11-28T14:05:12"
+        }
+      }
+order: 51700

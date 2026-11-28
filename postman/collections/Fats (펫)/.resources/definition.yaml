@@ -1,1 +1,10 @@
 $kind: collection
+description: |-
+  펫(fat): 사용자가 시군구 하나에서 키우는 캐릭터. 그 시군구 일정 기간 안의 머문 시간, 방문일, 미션 가챠로 경험치를 얻어 자라고, 건국 레벨부터 졸업 가챠를 돌려 졸업한다.
+
+  일반적인 호출 순서
+  1. GET /api/fats: 내 펫, 최대 마리 수, 추천 분양 지역
+  2. GET /api/fats/regions: 분양할 시군구 목록 (regionCode, code 를 따로 받음)
+  3. POST /api/fats: 분양
+  4. POST /api/fats/{fatId}/graduate: 건국(exchangeable=true) 이후 졸업 + 졸업 가챠
+  5. GET /api/fats/graduated: 졸업 기록, GET /api/fats/ranking: 지역별 펫 순위

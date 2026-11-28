@@ -1,8 +1,20 @@
 $kind: http-request
 url: "{{server-url}}/api/posts/:postId"
 method: GET
+description: |-
+  게시글 하나를 조회하고 조회수를 1 올린다. 게시글 상세 화면 진입 시 호출.
+
+  - **인증**: 불필요 (서버가 인증을 확인하지 않음)
+  - **요청**: 경로 `postId`
+  - **응답**: `ApiResponse` 래퍼 **없이** 게시글 객체. `viewCount`는 이번 조회가 반영된 값
+  - `id` 게시글 ID, `userId` 작성자 ID, `category` 분류(NEWS / QUESTION / INFO / TRADE / EVENT), `title`, `content`, `viewCount` 조회수, `createdAt` 작성 시각(ISO `yyyy-MM-ddTHH:mm:ss`)
+  - **오류**: 400 `게시글을 찾을 수 없습니다.`
+  - **프론트 참고**: 호출할 때마다 조회수가 오르므로, 상세 화면 새로고침·재진입 외에는 다시 부르지 않는다 (수정 후 갱신은 수정 응답을 사용)
 pathVariables:
   - key: postId
     value: "1"
-    description: ""
+    description: "게시글 ID"
+auth:
+  type: noauth
+examples: ".resources/Post Show (게시글 조회).resources/examples"
 order: 5390

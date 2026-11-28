@@ -1,0 +1,32 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/auth/:provider/token"
+  method: POST
+  pathVariables:
+    - key: "provider"
+      value: "apple"
+  body:
+    type: json
+    content: |-
+      {
+        "idToken": "eyJ...expired",
+        "nonce": "wrong-nonce"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Authentication failed. Please check your credentials."
+      }
+order: 9102

@@ -1,0 +1,32 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/auth/:provider/token"
+  method: POST
+  pathVariables:
+    - key: "provider"
+      value: "google"
+  body:
+    type: json
+    content: |-
+      {
+        "idToken": "eyJ...",
+        "nonce": "n-0S6_WzA2Mj"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: "Content-Type"
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "지원하지 않는 로그인 수단입니다: google"
+      }
+order: 9101

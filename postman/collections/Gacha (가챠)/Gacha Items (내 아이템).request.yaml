@@ -1,8 +1,21 @@
 $kind: http-request
 url: "{{server-url}}/api/gacha/items"
 method: GET
+description: |-
+  내가 가진 아이템(펫 꾸미기 외형)과 수량을 조회한다. 꾸미기/인벤토리 화면에서 호출한다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: 파라미터 없음
+  - **응답 data**: 배열 (처음 얻은 순)
+    - itemId: 아이템 ID
+    - name: 아이템 이름 (아이템이 삭제되었으면 null)
+    - imageUrl: 관리자가 등록한 이미지 URL. 등록하지 않았으면 null
+    - quantity: 보유 수량 (같은 아이템이 또 나오면 늘어남)
+  - **규칙**: 아이템은 펫이 아니라 사용자가 가진다
+  - **오류**: 401 토큰 없음/만료
+  - **프론트 참고**: imageUrl 이 null 이면 기본 이미지를 보여준다.
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Gacha Items (내 아이템).resources/examples
 order: 5130

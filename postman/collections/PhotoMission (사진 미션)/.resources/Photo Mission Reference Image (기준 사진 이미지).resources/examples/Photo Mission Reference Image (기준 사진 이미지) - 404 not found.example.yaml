@@ -1,0 +1,15 @@
+$kind: http-example
+name: "Photo Mission Reference Image - 404 없는 사진"
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/photo-missions/reference-photos/:id/image"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "999"
+      description: "없는 기준 사진 ID"
+response:
+  statusCode: 404
+  statusText: Not Found
+order: 2000

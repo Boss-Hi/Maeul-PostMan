@@ -1,0 +1,30 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{store-token}}"
+request:
+  url: "{{server-url}}/api/store/gacha/tickets/scan"
+  method: POST
+  body:
+    type: json
+    content: |-
+      {
+        "code": "GT-Hk4nW2sQ9xLc7VbM1pZr6tYe"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T14:06:30",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "이미 사용된 가챠권입니다."
+      }
+order: 51701

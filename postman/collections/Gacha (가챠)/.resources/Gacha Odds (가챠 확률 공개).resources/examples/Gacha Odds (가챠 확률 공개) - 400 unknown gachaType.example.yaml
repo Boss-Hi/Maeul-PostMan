@@ -1,0 +1,26 @@
+$kind: http-example
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/gacha/:gachaType/odds"
+  method: GET
+  pathVariables:
+    - key: gachaType
+      value: "LOTTERY"
+      description: "없는 가챠 종류"
+response:
+  statusCode: 400
+  statusText: "Bad Request"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-28T10:00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Method parameter 'gachaType': Failed to convert value of type 'java.lang.String' to required type 'com.bosshi.maeul.gacha.GachaType'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.PathVariable com.bosshi.maeul.gacha.GachaType] for value [LOTTERY]"
+      }
+order: 51202

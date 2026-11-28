@@ -2,10 +2,30 @@ $kind: http-request
 url: "{{server-url}}/app?src=shop_1"
 method: GET
 description: |-
-  QR 이 가리키는 고정 주소. User-Agent 로 스토어를 정해 안내 HTML 을 준다. 시험은 User-Agent 헤더를 바꿔서.
+  QR 이 가리키는 앱 설치 안내 페이지. User-Agent 로 기기를 판단해 HTML 한 장을 돌려준다(`text/html;charset=UTF-8`, `Cache-Control: no-store`, 항상 200). 서버가 HTTP 리다이렉트를 하지 않고, 페이지 안의 `<meta http-equiv="refresh" content="2;url=...">` 로 2초 뒤 스토어로 이동한다.
+
+  - **인증**: 없음 (공개)
+  - **요청**
+    - `src` (선택): 유입 출처(예: 매장 이름). 서버 로그로만 남긴다(줄바꿈만 `_` 로 바꿈). 형식·길이 검사 없음
+    - 헤더 `User-Agent`: 화면 분기 기준 (대소문자 무시)
+  - **화면 분기 (위에서부터 먼저 맞는 것)**
+    1. 인앱 브라우저(`kakaotalk`, `naver(inapp`, `line/`, `instagram`, `fban`, `fbav` 포함): "기본 브라우저(Chrome, Safari)로 열어 주세요." + 두 스토어 버튼. Android 카카오톡이면 `kakaotalk://web/openExternal?url=<이 페이지 URL>` "기본 브라우저로 열기" 버튼 추가
+    2. `android`: Google Play 로 2초 뒤 자동 이동 + 버튼
+    3. `iphone`/`ipad`/`ipod`: App Store 로 2초 뒤 자동 이동 + 버튼
+    4. 그 밖(PC 등): "휴대폰으로 QR을 다시 스캔하거나 아래 스토어로 이동하세요." + 두 스토어 버튼
+  - 스토어 URL 은 서버 설정 `app-install.android-url`(env `APP_STORE_ANDROID_URL`), `app-install.ios-url`(env `APP_STORE_IOS_URL`). http(s) 가 아니거나 비어 있으면 그 플랫폼은 "준비 중" (자동 이동 없이 "앱 준비 중입니다. 조금만 기다려 주세요.", 버튼은 회색 "... 준비 중")
+  - 이미 설치한 사용자에게 앱을 열어 주는 딥링크는 없다
+  - 예시의 Google Play URL 은 설명용이며, 실제 값은 서버 env 에 달려 있다 (예시는 iOS URL 이 비어 있는 상태)
 queryParams:
-  - key: src
+  - key: "src"
     value: "shop_1"
     disabled: false
-    description: "유입 출처(영문, 숫자, -, _ 최대 32자). 로그로만 남김"
+    description: "유입 출처(예: 매장 이름). 로그로만 남김, 형식 검사 없음"
+headers:
+  - key: "User-Agent"
+    value: "Mozilla/5.0 (Linux; Android 14; SM-S921N) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+    description: "기기 판단 기준. 바꿔 가며 분기를 확인"
+auth:
+  type: noauth
+examples: .resources/App Install Page (앱 설치 페이지).resources/examples
 order: 5360

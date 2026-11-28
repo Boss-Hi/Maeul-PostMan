@@ -2,9 +2,22 @@ $kind: http-request
 url: "{{server-url}}/api/gacha/results/unseen"
 method: GET
 description: |-
-  앱은 이 결과로 뽑기 연출을 보여 준다.
+  아직 확인하지 않은(seenAt=null) 가챠 결과를 뽑은 순(오래된 것부터)으로 조회한다. 앱은 이 결과로 뽑기 연출을 보여 준다.
+  - **인증**: 필요 (일반 사용자)
+  - **요청**: 파라미터 없음
+  - **응답 data**: 배열 (페이지 아님). 항목은 GET /api/gacha/results 의 content[] 와 같다
+    - resultId: 가챠 결과 ID (확인 표시 요청의 path 값)
+    - gachaType: GRADUATION(펫 졸업) | ITINERARY_COMPLETION(일정 완료) | MISSION(미션 완료)
+    - rewardType: PRIZE(상품, 교환권 발급) | ITEM(아이템) | POINT(포인트) | FAT_EXP(펫 경험치) | NONE(꽝)
+    - label: 결과 이름 (관리자가 정한 문구)
+    - amount: POINT 면 포인트, FAT_EXP 면 펫 경험치, 그 밖에는 null
+    - prizeId: PRIZE 일 때 상품 ID / itemId: ITEM 일 때 아이템 ID / voucherId: PRIZE 일 때 발급된 교환권 ID (그 밖에는 null)
+    - drawnAt: 뽑은 시각 / seenAt: 사용자가 확인한 시각 (null 이면 미확인). LocalDateTime
+  - **오류**: 401 토큰 없음/만료
+  - **프론트 참고**: 앱 진입이나 일정 완료/졸업 직후 호출해 결과가 있으면 하나씩 연출을 보여주고, 보여준 뒤 POST /api/gacha/results/{resultId}/seen 을 호출한다. 빈 배열이면 보여줄 것이 없다.
 auth:
   type: bearer
   credentials:
     token: "{{bearer-token}}"
+examples: .resources/Gacha Results Unseen (아직 안 본 가챠 결과).resources/examples
 order: 5100

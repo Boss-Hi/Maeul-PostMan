@@ -1,0 +1,53 @@
+$kind: http-request
+name: "Itinerary Schedule Reorder (상세 일정 순서 변경)"
+url: "{{server-url}}/api/itinerary/:itinerary/days/:itineraryDay/schedules/reorder"
+method: PUT
+description: |-
+  일차 안 상세 일정들의 순서를 한 번에 바꾼다 (드래그 정렬 후 저장).
+
+  - **인증**: 필수 (Bearer), 본인 일정만
+  - **요청 본문** (ItineraryScheduleReorderRequest)
+    - `schedules[]`: { `id`: 상세 일정 ID, `sequence`: 새 순서 }
+    - 그 일차의 **모든** 상세 일정 id 를 빠짐없이 넣어야 하고, sequence 는 서로 달라야 한다 (1부터 연속일 필요는 없음)
+    - 시간(startTime/endTime)은 바뀌지 않는다
+  - **응답 data**: 바뀐 상세 일정 전체 배열, sequence 오름차순 (각 원소는 ItineraryScheduleResponse, location 은 null)
+  - **오류**
+    - 400 `해당 일정에 대한 수정 권한이 없습니다.` (다른 사용자의 일정)
+    - 400 `일정을 찾을 수 없습니다: ` (없는 일정)
+    - 400 `일차 정보를 찾을 수 없습니다: {itineraryDay}` (그 일정에 없는 일차)
+    - 400 `schedules는 비어 있을 수 없습니다.`
+    - 400 `중복된 sequence가 존재합니다.`
+    - 400 `day의 모든 schedule id를 빠짐없이 포함해야 합니다.`
+    - 401 토큰 없음/만료
+pathVariables:
+  - key: itinerary
+    value: "12"
+    description: "일정 ID (생성 응답 data 또는 소켓 itineraryId)"
+  - key: itineraryDay
+    value: "31"
+    description: "일차 ID (일정 응답 days[].id. dayNumber 가 아님)"
+body:
+  type: json
+  content: |-
+    {
+      "schedules": [
+        {
+          "id": 101,
+          "sequence": 1
+        },
+        {
+          "id": 103,
+          "sequence": 2
+        },
+        {
+          "id": 102,
+          "sequence": 3
+        }
+      ]
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+examples: .resources/Itinerary Schedule Reorder (상세 일정 순서 변경).resources/examples
+order: 4446479270545943

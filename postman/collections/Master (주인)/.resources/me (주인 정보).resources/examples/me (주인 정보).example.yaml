@@ -1,0 +1,31 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/master"
+  method: GET
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "level": 24,
+          "stageName": null,
+          "exp": 23350,
+          "fatExpSum": 23350,
+          "levelExp": 166,
+          "nextLevelExp": 1008,
+          "maxLevel": false
+        }
+      }
+order: 10000
