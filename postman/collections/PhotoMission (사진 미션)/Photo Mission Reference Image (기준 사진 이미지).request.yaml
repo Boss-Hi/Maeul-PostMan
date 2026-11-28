@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{server-url}}/api/photo-missions/reference-photos/:id/image"
+method: GET
+description: |-
+  인증 없이 열린 이미지. Photo Mission Current 의 referencePhotos[].id.
+pathVariables:
+  - key: id
+    value: "1"
+    description: "기준 사진 ID"
+order: 5350

@@ -1,6 +1,11 @@
 $kind: http-request
 url: "{{server-url}}/api/territory/me"
 method: GET
+queryParams:
+  - key: month
+    value: "2026-11"
+    disabled: true
+    description: yyyy-MM. 생략하면 이번 달
 auth:
   type: bearer
   credentials:

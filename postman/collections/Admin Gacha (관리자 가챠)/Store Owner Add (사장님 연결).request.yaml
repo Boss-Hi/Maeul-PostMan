@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/stores/:storeId/owners"
+method: POST
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  매장과 사용자를 잇기만 한다. 그 사용자의 역할(STORE_OWNER)은 따로 지정해야 스캔할 수 있다.
+pathVariables:
+  - key: storeId
+    value: "1"
+    description: ""
+body:
+  type: json
+  content: |-
+    {
+      "userId": 0
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5220

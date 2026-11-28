@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{server-url}}/api/store/gacha/tickets/scan"
+method: POST
+description: |-
+  STORE_OWNER 역할 사용자의 토큰({{store-token}}). 가챠권을 사용됨으로 바꾸고 ticketId 를 돌려준다.
+body:
+  type: json
+  content: |-
+    {
+      "code": "GT-..."
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{store-token}}"
+order: 5170

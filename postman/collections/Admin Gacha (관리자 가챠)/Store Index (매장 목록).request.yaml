@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/stores"
+method: GET
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5210

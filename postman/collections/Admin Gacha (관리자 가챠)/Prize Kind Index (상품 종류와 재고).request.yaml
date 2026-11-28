@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/prize-kinds"
+method: GET
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  issued 가 재고(발급한 상품 QR 개수), delivered 가 지급 완료 개수.
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5250

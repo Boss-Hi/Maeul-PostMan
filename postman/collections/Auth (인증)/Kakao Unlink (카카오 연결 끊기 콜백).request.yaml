@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{server-url}}/api/auth/kakao/unlink?user_id="
+method: POST
+description: |-
+  카카오가 호출하는 콜백. 헤더 Authorization: KakaoAK {어드민 키} 가 필요하다(직접 시험할 때 헤더를 추가).
+queryParams:
+  - key: user_id
+    value: ""
+    disabled: false
+    description: "카카오 사용자 ID"
+order: 5060

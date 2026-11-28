@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{server-url}}/api/posts/:postId"
+method: PUT
+pathVariables:
+  - key: postId
+    value: "1"
+    description: ""
+body:
+  type: json
+  content: |-
+    {
+      "title": "",
+      "content": ""
+    }
+order: 5400

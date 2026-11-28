@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{server-url}}/oauth2/authorization/kakao"
+method: GET
+description: |-
+  브라우저에서 열어 카카오 로그인.
+  성공하면 redirect-url 로 돌아오며, 네이티브 앱이 아니면 ?token=<액세스 토큰>(10시간, 리프레시 없음),
+  User-Agent 에 MaeulApp 표식이 있는 네이티브 앱은 ?code=<1회용 코드> 를 받아 POST /api/auth/code/exchange 로 교환한다.
+order: 5010

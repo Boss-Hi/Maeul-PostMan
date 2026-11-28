@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/prize-kinds/:kindId/qrs?page=0&size=50"
+method: GET
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+pathVariables:
+  - key: kindId
+    value: "1"
+    description: ""
+queryParams:
+  - key: page
+    value: "0"
+    disabled: false
+    description: ""
+  - key: size
+    value: "50"
+    disabled: false
+    description: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5270

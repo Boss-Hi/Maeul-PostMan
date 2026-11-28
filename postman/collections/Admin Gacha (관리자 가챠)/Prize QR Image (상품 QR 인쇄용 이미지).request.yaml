@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/prize-qrs/:prizeQrId/qr.png"
+method: GET
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  PNG.
+pathVariables:
+  - key: prizeQrId
+    value: "1"
+    description: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5280

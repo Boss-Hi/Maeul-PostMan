@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/prize-kinds"
+method: POST
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+body:
+  type: json
+  content: |-
+    {
+      "name": ""
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5240

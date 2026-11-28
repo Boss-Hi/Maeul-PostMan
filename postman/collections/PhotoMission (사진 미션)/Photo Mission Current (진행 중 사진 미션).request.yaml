@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{server-url}}/api/photo-missions/current"
+method: GET
+description: |-
+  진행 중 일정의 사진 미션. referencePhotos 의 imageUrl 이 / 로 시작하면 서버 주소를 앞에 붙인다. 없으면 빈 목록.
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+order: 5330

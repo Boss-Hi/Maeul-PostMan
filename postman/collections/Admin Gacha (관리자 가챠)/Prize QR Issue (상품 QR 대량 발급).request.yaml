@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{server-url}}/api/admin/gacha/prize-kinds/:kindId/qrs"
+method: POST
+description: |-
+  ADMIN 역할 사용자의 토큰({{admin-token}}).
+  한 번에 최대 1000개.
+pathVariables:
+  - key: kindId
+    value: "1"
+    description: ""
+body:
+  type: json
+  content: |-
+    {
+      "count": 10
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin-token}}"
+order: 5260

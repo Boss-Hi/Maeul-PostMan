@@ -1,0 +1,8 @@
+$kind: http-request
+url: "{{server-url}}/api/posts/:postId"
+method: DELETE
+pathVariables:
+  - key: postId
+    value: "1"
+    description: ""
+order: 5410

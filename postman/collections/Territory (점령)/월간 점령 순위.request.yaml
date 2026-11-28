@@ -1,10 +1,19 @@
 $kind: http-request
-url: "{{server-url}}/api/territory/regions/:regions/ranking"
+url: "{{server-url}}/api/territory/regions/:regions/ranking?size=50"
 method: GET
 pathVariables:
   - key: regions
     value: "26720"
     description: ""
+queryParams:
+  - key: month
+    value: "2026-11"
+    disabled: true
+    description: yyyy-MM. 생략하면 이번 달
+  - key: size
+    value: "50"
+    disabled: false
+    description: 기본 50
 auth:
   type: bearer
   credentials:

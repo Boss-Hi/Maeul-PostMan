@@ -1,0 +1,10 @@
+$kind: http-request
+url: "{{server-url}}/api/gacha/results/unseen"
+method: GET
+description: |-
+  앱은 이 결과로 뽑기 연출을 보여 준다.
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+order: 5100
