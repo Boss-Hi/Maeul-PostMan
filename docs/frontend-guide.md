@@ -93,6 +93,7 @@ client.activate();
 | 지역·카테고리 선택지 | `Region (주소)`, `Tour (관광)`, `Location (위치)` | 앱 시작 때 받아 캐시. 시도 코드와 시군구 코드는 이어 붙이지 않고 따로 쓴다 |
 | 축제 둘러보기 | `Festival (축제)` | 로그인 없이 호출 가능 |
 | 일정 만들기·보기·편집 | `Itinerary (일정)` | 비동기 생성은 `kafka/generate` + 소켓 |
+| 내 일정 목록 | `Itinerary (일정)` | `GET /api/itinerary` 에 `state`(READY, IN_PROGRESS, ENDED)로 탭을 나눈다. `status` 는 조회한 날 기준이고, ENDED 는 일정 완료(가챠 보상)와 다르다 |
 | 출발 미션 (일정 시작) | `Itinerary (일정)` | `POST /api/itinerary/{id}/start` 에 현재 위치를 보낸다. 성공하면 위치 트래킹 시작. 출발 여부는 `current` 응답의 `startedAt` |
 | 미션, 사진 미션 | `Mission (미션)`, `PhotoMission (사진 미션)` | 사진은 form-data, 반경 150m, 하루 5회 |
 | 위치 기록, 점령, 포인트 | `Timeline (타임라인)`, `Territory (점령)`, `Point (포인트)` | 위치 기록 업로드가 점령과 펫 경험치의 원천 |
@@ -108,7 +109,6 @@ client.activate();
 아래는 백엔드 코드를 읽고 정리한 것이며, 실제 서버에 호출해 확인한 것은 아닙니다. 서버에서 고쳐지면 이 목록도 고쳐야 합니다.
 
 - `GET /api/fats/ranking`, `GET /api/missions/current`는 인증 검사가 없어서 토큰 없이 부르면 401이 아니라 500이 날 수 있습니다. 로그인 후에만 호출하세요.
-- `GET /api/itinerary/{id}`는 인증과 소유자 확인이 없습니다.
 - 현재 일정(`GET /api/itinerary/current`)은 "시작일이 가장 늦은, 끝나지 않은 일정"이라 예정된 일정이 진행 중인 일정보다 먼저 올 수 있습니다.
 - `GET /api/missions/current`의 `neighborhoodCount`는 임시 값(0~2 무작위)이고, `id`는 미션이 아니라 일정 ID입니다.
 - 축제 목록은 `tourCategoryCode=EV`를 보내지 않으면 축제가 아닌 장소도 섞여 옵니다. `tourCategoryCode`는 EV, EX, HS, VE만 받습니다. 인기 축제는 인기순이 아니라 무작위 10개입니다.

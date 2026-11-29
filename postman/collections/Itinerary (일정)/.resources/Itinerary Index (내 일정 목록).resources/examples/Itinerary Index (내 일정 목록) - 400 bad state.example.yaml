@@ -1,0 +1,38 @@
+$kind: http-example
+name: "Itinerary Index - 400 잘못된 state"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary?state=DONE&page=0&size=20"
+  method: GET
+  queryParams:
+    - key: state
+      value: "DONE"
+      disabled: false
+      description: "일정 상태 필터 (READY | IN_PROGRESS | ENDED). 선택, 없으면 전부"
+    - key: page
+      value: "0"
+      disabled: false
+      description: "페이지 번호 (0부터). 선택, 기본 0"
+    - key: size
+      value: "20"
+      disabled: false
+      description: "페이지 크기. 선택, 기본 20"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-29T15:02:01.358969",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "Method parameter 'state': Failed to convert value of type 'java.lang.String' to required type 'com.bosshi.maeul.itineraries.itinerary.type.ItineraryStatus'; Failed to convert from type [java.lang.String] to type [@org.springframework.web.bind.annotation.RequestParam com.bosshi.maeul.itineraries.itinerary.type.ItineraryStatus] for value [DONE]"
+      }
+order: 2000
