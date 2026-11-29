@@ -22,6 +22,14 @@ response:
           "id": 12,
           "startDate": "2026-10-17",
           "endDate": "2026-10-18",
+          "status": "READY",
+          "startedAt": null,
+          "departure": {
+            "name": "동탄 호수공원·동탄역",
+            "latitude": 37.170202124,
+            "longitude": 127.1077069973,
+            "radiusM": 300
+          },
           "tour": {
             "contentId": "2756476",
             "title": "세계유산 조선왕릉축전",

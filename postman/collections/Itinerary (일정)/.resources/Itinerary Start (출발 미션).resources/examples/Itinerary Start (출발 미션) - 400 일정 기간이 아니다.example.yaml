@@ -1,0 +1,34 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:id/start"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "12"
+  body:
+    type: json
+    content: |-
+      {
+        "lat": 37.1705,
+        "lng": 127.1080
+      }
+response:
+  statusCode: 400
+  statusText: "Bad Request"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-29T09:35:25.440",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "일정 기간에만 출발할 수 있습니다."
+      }
+order: 3

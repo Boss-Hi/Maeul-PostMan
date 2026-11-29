@@ -93,6 +93,7 @@ client.activate();
 | 지역·카테고리 선택지 | `Region (주소)`, `Tour (관광)`, `Location (위치)` | 앱 시작 때 받아 캐시. 시도 코드와 시군구 코드는 이어 붙이지 않고 따로 쓴다 |
 | 축제 둘러보기 | `Festival (축제)` | 로그인 없이 호출 가능 |
 | 일정 만들기·보기·편집 | `Itinerary (일정)` | 비동기 생성은 `kafka/generate` + 소켓 |
+| 출발 미션 (일정 시작) | `Itinerary (일정)` | `POST /api/itinerary/{id}/start` 에 현재 위치를 보낸다. 성공하면 위치 트래킹 시작. 출발 여부는 `current` 응답의 `startedAt` |
 | 미션, 사진 미션 | `Mission (미션)`, `PhotoMission (사진 미션)` | 사진은 form-data, 반경 150m, 하루 5회 |
 | 위치 기록, 점령, 포인트 | `Timeline (타임라인)`, `Territory (점령)`, `Point (포인트)` | 위치 기록 업로드가 점령과 펫 경험치의 원천 |
 | 펫, 주인 | `Fats (펫)`, `Master (주인)` | 분양 → 성장 → 졸업 |

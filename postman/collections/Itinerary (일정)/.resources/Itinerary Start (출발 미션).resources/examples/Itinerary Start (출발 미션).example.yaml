@@ -1,0 +1,37 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:id/start"
+  method: POST
+  pathVariables:
+    - key: id
+      value: "12"
+  body:
+    type: json
+    content: |-
+      {
+        "lat": 37.1705,
+        "lng": 127.1080
+      }
+response:
+  statusCode: 200
+  statusText: "OK"
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "itineraryId": 12,
+          "status": "IN_PROGRESS",
+          "startedAt": "2026-11-29T09:35:25.440245"
+        }
+      }
+order: 1
