@@ -61,7 +61,7 @@ Postman 컬렉션(`postman/collections/`)의 요청별 설명과 예시를 읽�
 | 구독 경로 | 언제 오나 | 페이로드 | 놓쳤을 때 |
 |---|---|---|---|
 | `/private/queue/itinerary-generate` | `POST /api/itinerary/kafka/generate`로 요청한 일정 생성이 끝났을 때 | `{ "status": "SUCCESS", "itineraryId": 12 }` 또는 `{ "status": "FAILED", "message": "..." }` | `GET /api/itinerary/current`로 확인 (이전 일정이 올 수 있으니 요청 전 ID와 비교) |
-| `/private/queue/gacha-ticket-issued` | 가챠권이 새로 발급됐을 때 (일정 완료, 사진 미션 성공) | `{ "ticketId": 57, "eventType": "PHOTO_MISSION", "expiresAt": "2026-12-28T12:00:00" }` (QR `code`는 없음) | `GET /api/gacha/tickets` |
+| `/private/queue/gacha-ticket-issued` | 가챠권이 새로 발급됐을 때 (일정 완료, 사진 미션 성공) | `{ "ticketId": 57, "eventType": "PHOTO_MISSION", "sourceLabel": "정조효공원·융건릉", "expiresAt": "2026-12-28T12:00:00" }` (QR `code`는 없음) | `GET /api/gacha/tickets` |
 
 - 일정 생성은 **구독을 먼저 하고** POST를 보냅니다. 결과에 요청 식별자가 없으므로 대기 중에는 생성 버튼을 막으세요.
 
@@ -93,6 +93,7 @@ client.activate();
 | 지역·카테고리 선택지 | `Region (주소)`, `Tour (관광)`, `Location (위치)` | 앱 시작 때 받아 캐시. 시도 코드와 시군구 코드는 이어 붙이지 않고 따로 쓴다 |
 | 축제 둘러보기 | `Festival (축제)` | 로그인 없이 호출 가능 |
 | 일정 만들기·보기·편집 | `Itinerary (일정)` | 비동기 생성은 `kafka/generate` + 소켓 |
+| 출발 미션 (일정 시작) | `Itinerary (일정)` | `POST /api/itinerary/{id}/start` 에 현재 위치를 보낸다. 성공하면 위치 트래킹 시작. 출발 여부는 `current` 응답의 `startedAt` |
 | 미션, 사진 미션 | `Mission (미션)`, `PhotoMission (사진 미션)` | 사진은 form-data, 반경 150m, 하루 5회 |
 | 위치 기록, 점령, 포인트 | `Timeline (타임라인)`, `Territory (점령)`, `Point (포인트)` | 위치 기록 업로드가 점령과 펫 경험치의 원천 |
 | 펫, 주인 | `Fats (펫)`, `Master (주인)` | 분양 → 성장 → 졸업 |

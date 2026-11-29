@@ -19,6 +19,7 @@ description: |-
         - location: 목록 응답에서는 항상 null (상세 일정 조회에서만 채워질 수 있음)
   - **앵커 일정(화성시)**: 주축제의 시도 코드 41, 시군구 코드 590·591·593·595·597 이면 앵커 장소(동탄 호수공원·동탄역, 정조효공원·융건릉, 전곡항·서해랑 케이블카 등)가 `NORMAL` 항목(title/description)으로 들어가고, 주축제·주변 장소는 `TOUR` 항목이다. 응답에 앵커 여부 플래그는 없다
   - **미션·사진 미션은 이 응답에 없다**: 일정 미션은 `GET /api/missions/current`, 사진 미션(정조효공원·융건릉 등)은 `GET /api/photo-missions/current` 로 따로 조회한다
+  - **출발 정보**: `status` (READY | IN_PROGRESS | ENDED, 현재는 출발하면 IN_PROGRESS 로만 바뀜), `startedAt` (출발 시각, 출발 전이면 null), `departure` (출발 지점 name, latitude, longitude, radiusM, 좌표를 정할 수 없으면 null). `POST /api/itinerary/{id}/start` 로 출발한다
   - **오류**: 400 `일정을 찾을 수 없습니다: ` (없는 id), 400 숫자가 아닌 id
   - **프론트 참고**: days 는 서버에서 정렬을 보장하지 않으므로(@OrderBy 없음) `dayNumber` 로 정렬해 그린다. schedules 는 sequence 순으로 온다
 pathVariables:

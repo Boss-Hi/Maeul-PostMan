@@ -7,5 +7,6 @@ description: |-
   2. STOMP /ws-stomp 연결 후 /private/queue/itinerary-generate 구독
   3. POST /api/itinerary/kafka/generate (비동기, 권장) 또는 POST /api/itinerary/generate (동기)
   4. 소켓 SUCCESS 의 itineraryId 로 GET /api/itinerary/{id}
+  4-1. 일정의 최초 지점에서 POST /api/itinerary/{id}/start (출발 미션). 성공하면 앱이 위치 트래킹을 시작한다 (응답의 startedAt, departure 로 상태를 안다)
   5. 편집: 상세 일정 추가(POST) / 수정(PUT) / 순서 변경(PUT reorder), 일차·상세 일정 단건 조회
   6. 홈: GET /api/itinerary/current
