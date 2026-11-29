@@ -8,7 +8,7 @@ Maeul API와 한국관광공사 **국문 관광정보 서비스_GW**를 Postman�
 
 ```
 postman/
-  collections/        폴더별 요청 컬렉션 (요청 93개)
+  collections/        폴더별 요청 컬렉션 (요청 96개)
   environments/       allen, Live 환경 변수
   globals/            워크스페이스 전역 변수
 docs/
@@ -29,7 +29,7 @@ docs/
 | `Location (위치)` | 1 | 좌표를 지역 이름으로 |
 | `Tour (관광)` | 2 | 관광 카테고리와 타입 |
 | `Festival (축제)` | 4 | 축제 조회 |
-| `Itinerary (일정)` | 10 | 일정 생성·조회·편집 |
+| `Itinerary (일정)` | 13 | 일정 생성·조회·편집 |
 | `Mission (미션)` | 1 | 일정 미션 |
 | `PhotoMission (사진 미션)` | 3 | 사진 미션 |
 | `Timeline (타임라인)` | 2 | 위치 기록 |

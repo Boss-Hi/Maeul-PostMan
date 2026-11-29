@@ -1,0 +1,29 @@
+$kind: http-example
+name: "Itinerary Missions - 400 없는 일정"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:id/missions"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "99999"
+      description: "없는 일정 ID (남의 일정, 지운 일정도 같은 응답)"
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-29T10:00:00.123456",
+        "status": 400,
+        "error": "Bad Request",
+        "message": "일정을 찾을 수 없습니다: 99999"
+      }
+order: 2000

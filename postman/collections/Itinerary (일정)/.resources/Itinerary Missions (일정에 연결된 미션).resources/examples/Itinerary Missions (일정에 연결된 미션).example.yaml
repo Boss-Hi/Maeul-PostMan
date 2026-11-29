@@ -1,0 +1,79 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary/:id/missions"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "12"
+      description: "일정 ID"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "itineraryId": 12,
+          "missions": [
+            {
+              "type": "DEPARTURE",
+              "id": 12,
+              "name": "출발 미션",
+              "status": "READY",
+              "scheduleId": 101,
+              "departure": {
+                "name": "동탄 호수공원·동탄역",
+                "latitude": 37.170202124,
+                "longitude": 127.1077069973,
+                "radiusM": 300,
+                "startedAt": null
+              }
+            },
+            {
+              "type": "PHOTO",
+              "id": 5,
+              "name": "정조효공원·융건릉 사진 미션",
+              "status": "READY",
+              "scheduleId": 103,
+              "photo": {
+                "id": 5,
+                "placeName": "정조효공원·융건릉",
+                "referencePhotos": [
+                  { "id": 1, "imageUrl": "/api/photo-missions/reference-photos/1/image" },
+                  { "id": 2, "imageUrl": "/api/photo-missions/reference-photos/2/image" },
+                  { "id": 3, "imageUrl": "/api/photo-missions/reference-photos/3/image" }
+                ],
+                "status": "READY",
+                "remainingAttempts": 5,
+                "startDate": "2026-10-17",
+                "endDate": "2026-10-18"
+              }
+            },
+            {
+              "type": "TASK",
+              "id": 40,
+              "name": "온보딩 미션",
+              "status": "READY",
+              "task": {
+                "totalCount": 2,
+                "completedCount": 1,
+                "tasks": [
+                  { "id": 81, "name": "출발 인증하기", "description": "일정 시작 지점에서 출발 미션을 누릅니다.", "isComplete": true },
+                  { "id": 82, "name": "장소 방문하기", "description": "일정에 포함된 장소를 방문합니다.", "isComplete": false }
+                ]
+              }
+            }
+          ]
+        }
+      }
+order: 1000
