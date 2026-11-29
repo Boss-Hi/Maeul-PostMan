@@ -1,0 +1,98 @@
+$kind: http-example
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+request:
+  url: "{{server-url}}/api/itinerary?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: state
+      value: "ENDED"
+      disabled: true
+      description: "일정 상태 필터 (READY | IN_PROGRESS | ENDED). 선택, 없으면 전부"
+    - key: page
+      value: "0"
+      disabled: false
+      description: "페이지 번호 (0부터). 선택, 기본 0"
+    - key: size
+      value: "20"
+      disabled: false
+      description: "페이지 크기. 선택, 기본 20"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "success": true,
+        "message": "success",
+        "data": {
+          "content": [
+            {
+              "id": 133,
+              "startDate": "2026-12-13",
+              "endDate": "2026-12-14",
+              "status": "READY",
+              "startedAt": null,
+              "dayCount": 2,
+              "tour": {
+                "contentId": "2829118",
+                "title": "시민창작예술축제 학산마당극놀래",
+                "firstImage": "https://tong.visitkorea.or.kr/cms/resource/07/4090107_image2_1.jpg",
+                "addr1": "인천광역시 미추홀구 경인로 216-1 (도화동)"
+              }
+            },
+            {
+              "id": 58,
+              "startDate": "2026-12-01",
+              "endDate": "2026-12-02",
+              "status": "IN_PROGRESS",
+              "startedAt": "2026-11-29T15:01:11",
+              "dayCount": 2,
+              "tour": {
+                "contentId": "637693",
+                "title": "마산가고파국화축제",
+                "firstImage": "https://tong.visitkorea.or.kr/cms/resource/54/4114954_image2_1.jpg",
+                "addr1": "경상남도 창원시 마산합포구 월남동1가"
+              }
+            },
+            {
+              "id": 132,
+              "startDate": "2026-11-15",
+              "endDate": "2026-11-16",
+              "status": "ENDED",
+              "startedAt": null,
+              "dayCount": 2,
+              "tour": {
+                "contentId": "3493864",
+                "title": "기장군반려동물문화축제",
+                "firstImage": "https://tong.visitkorea.or.kr/cms/resource/44/4093144_image2_1.jpg",
+                "addr1": "부산광역시 기장군 정관읍 구연3로 27"
+              }
+            }
+          ],
+          "empty": false,
+          "first": true,
+          "last": true,
+          "number": 0,
+          "numberOfElements": 3,
+          "pageable": {
+            "offset": 0,
+            "pageNumber": 0,
+            "pageSize": 20,
+            "paged": true,
+            "sort": { "empty": false, "sorted": true, "unsorted": false },
+            "unpaged": false
+          },
+          "size": 20,
+          "sort": { "empty": false, "sorted": true, "unsorted": false },
+          "totalElements": 3,
+          "totalPages": 1
+        }
+      }
+order: 1000

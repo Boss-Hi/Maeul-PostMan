@@ -1,0 +1,27 @@
+$kind: http-example
+name: "Itinerary Show - 401 토큰 없음"
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/itinerary/:id"
+  method: GET
+  pathVariables:
+    - key: id
+      value: "12"
+      description: "일정 ID"
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-29T15:02:01.414328",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 3000

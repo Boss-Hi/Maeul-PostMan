@@ -1,0 +1,36 @@
+$kind: http-example
+name: "Itinerary Index - 401 토큰 없음"
+auth:
+  type: noauth
+request:
+  url: "{{server-url}}/api/itinerary?page=0&size=20"
+  method: GET
+  queryParams:
+    - key: state
+      value: "ENDED"
+      disabled: true
+      description: "일정 상태 필터 (READY | IN_PROGRESS | ENDED). 선택, 없으면 전부"
+    - key: page
+      value: "0"
+      disabled: false
+      description: "페이지 번호 (0부터). 선택, 기본 0"
+    - key: size
+      value: "20"
+      disabled: false
+      description: "페이지 크기. 선택, 기본 20"
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    - key: Content-Type
+      value: "application/json"
+  body:
+    type: json
+    content: |-
+      {
+        "timestamp": "2026-11-29T15:02:01.358969",
+        "status": 401,
+        "error": "Unauthorized",
+        "message": "Access Denied"
+      }
+order: 3000

@@ -1,0 +1,42 @@
+$kind: http-request
+name: "Itinerary Index (내 일정 목록)"
+url: "{{server-url}}/api/itinerary?state=ENDED&page=0&size=20"
+method: GET
+description: |-
+  내가 만든 일정 전부를 시작일 최신순으로 조회한다. 예정, 진행 중, 종료를 가리지 않는다. "내 여행" 목록 화면에서 호출하고, 항목을 누르면 `GET /api/itinerary/{id}` 로 상세를 본다.
+
+  - **인증**: 필수 (Bearer). 본인 일정만 오고, 지운 일정은 빠진다
+  - **요청**: query 만. 본문 없음
+    - state: 일정 상태 필터 (`READY` | `IN_PROGRESS` | `ENDED`). 선택, 없으면 전부. 앱 탭(예정/진행 중/종료)에 쓴다
+    - page(0부터, 기본 0), size(기본 20). sort 는 무시되고 항상 시작일 내림차순, 같은 시작일은 나중에 만든 일정이 위
+  - **응답 data**: Spring Page. content[] 항목 (ItinerarySummaryResponse):
+    - id: 일정 ID (상세 조회의 path id)
+    - startDate, endDate: `yyyy-MM-dd`
+    - status: 일정 상태 (조회한 날 기준). 종료일이 지났으면 `ENDED`, 그 전에 출발했으면 `IN_PROGRESS`, 아니면 `READY`. 종료일 당일은 아직 종료가 아니다
+    - startedAt: 출발 시각 (LocalDateTime), 출발 전이면 null
+    - dayCount: 시작일부터 종료일까지 일수 (1박 2일이면 2)
+    - tour: 주축제 요약 {contentId, title, firstImage, addr1}. 주축제가 없는 일정은 null. firstImage 는 빈 문자열일 수 있다
+    - 일차(days)와 상세 일정(schedules)은 없다. 상세 조회로 본다
+    - 페이지 정보: totalElements, totalPages, number(현재 페이지), size, first, last, empty, numberOfElements
+  - **일정 상태와 일정 완료는 다르다**: `ENDED` 는 종료일이 지났다는 뜻일 뿐이고, 일정 완료(가챠 보상)는 점령 시간이 있어야 한다
+  - **오류**: 400 state 값이 위 셋이 아님, 401 토큰 없음/만료
+  - **프론트 참고**: 일정이 없으면 200 에 content 가 빈 배열이다 (400 이 아님). 상태 탭마다 따로 호출하면 탭별 개수는 totalElements 로 안다
+queryParams:
+  - key: state
+    value: "ENDED"
+    disabled: true
+    description: "일정 상태 필터 (READY | IN_PROGRESS | ENDED). 선택, 없으면 전부"
+  - key: page
+    value: "0"
+    disabled: false
+    description: "페이지 번호 (0부터). 선택, 기본 0"
+  - key: size
+    value: "20"
+    disabled: false
+    description: "페이지 크기. 선택, 기본 20"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+examples: .resources/Itinerary Index (내 일정 목록).resources/examples
+order: 4423886037762000
