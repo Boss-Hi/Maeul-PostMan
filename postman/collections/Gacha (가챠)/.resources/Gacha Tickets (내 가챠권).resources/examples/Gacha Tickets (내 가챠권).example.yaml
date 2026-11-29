@@ -23,8 +23,11 @@ response:
             "id": 15,
             "code": "GT-q3V9xLm2PzT8kR4wYc1NbHs7",
             "status": "USABLE",
+            "eventType": "PHOTO_MISSION",
+            "sourceLabel": "정조효공원·융건릉",
             "expiresAt": "2026-12-28T10:30:00.418",
             "usedAt": null,
+            "usedStoreName": null,
             "prizeName": null,
             "createdAt": "2026-11-28T10:30:00.420"
           },
@@ -32,9 +35,12 @@ response:
             "id": 11,
             "code": "GT-Zk8sW2nQ0vHc5JtR1yLp9MaE",
             "status": "PRIZE_RECEIVED",
+            "eventType": "ITINERARY_COMPLETION",
+            "sourceLabel": "화성시 · 화성 뱃놀이 축제",
             "expiresAt": "2026-12-15T13:05:41.100",
             "usedAt": "2026-11-20T15:22:09.310",
-            "prizeName": "마을 캐릭터 키링",
+            "usedStoreName": "더온전히 정조효공원점",
+            "prizeName": "아메리카노 1잔",
             "createdAt": "2026-11-15T13:05:41.102"
           }
         ]

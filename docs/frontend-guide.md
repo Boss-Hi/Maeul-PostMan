@@ -61,7 +61,7 @@ Postman 컬렉션(`postman/collections/`)의 요청별 설명과 예시를 읽�
 | 구독 경로 | 언제 오나 | 페이로드 | 놓쳤을 때 |
 |---|---|---|---|
 | `/private/queue/itinerary-generate` | `POST /api/itinerary/kafka/generate`로 요청한 일정 생성이 끝났을 때 | `{ "status": "SUCCESS", "itineraryId": 12 }` 또는 `{ "status": "FAILED", "message": "..." }` | `GET /api/itinerary/current`로 확인 (이전 일정이 올 수 있으니 요청 전 ID와 비교) |
-| `/private/queue/gacha-ticket-issued` | 가챠권이 새로 발급됐을 때 (일정 완료, 사진 미션 성공) | `{ "ticketId": 57, "eventType": "PHOTO_MISSION", "expiresAt": "2026-12-28T12:00:00" }` (QR `code`는 없음) | `GET /api/gacha/tickets` |
+| `/private/queue/gacha-ticket-issued` | 가챠권이 새로 발급됐을 때 (일정 완료, 사진 미션 성공) | `{ "ticketId": 57, "eventType": "PHOTO_MISSION", "sourceLabel": "정조효공원·융건릉", "expiresAt": "2026-12-28T12:00:00" }` (QR `code`는 없음) | `GET /api/gacha/tickets` |
 
 - 일정 생성은 **구독을 먼저 하고** POST를 보냅니다. 결과에 요청 식별자가 없으므로 대기 중에는 생성 버튼을 막으세요.
 
