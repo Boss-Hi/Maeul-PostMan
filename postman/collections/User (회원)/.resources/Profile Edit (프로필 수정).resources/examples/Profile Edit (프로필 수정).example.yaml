@@ -39,7 +39,5 @@ response:
           "avatarUrl": "https://cdn.example.com/avatars/42.png",
           "year": 1998,
           "month": 5,
-          "day": 17
-        }
-      }
-order: 9121
+          "day": 17,
+          "role": "USER"

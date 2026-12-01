@@ -11,3 +11,4 @@ description: |-
   5. 편집: 상세 일정 추가(POST) / 수정(PUT) / 순서 변경(PUT reorder), 일차·상세 일정 단건 조회
   6. 홈: GET /api/itinerary/current
   7. 내 일정 목록: GET /api/itinerary (state 로 예정/진행 중/종료 탭, 페이지 나눔). 항목을 누르면 GET /api/itinerary/{id}
+  8. 일정에 연결된 미션: 일정 상세·current 의 schedules[].missions 로 어느 상세 일정에 미션이 있는지(이름만) 보고, 자세한 내용은 GET /api/itinerary/{id}/missions (출발·사진·기타 미션)

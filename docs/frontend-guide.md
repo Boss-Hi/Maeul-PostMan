@@ -95,6 +95,7 @@ client.activate();
 | 일정 만들기·보기·편집 | `Itinerary (일정)` | 비동기 생성은 `kafka/generate` + 소켓 |
 | 내 일정 목록 | `Itinerary (일정)` | `GET /api/itinerary` 에 `state`(READY, IN_PROGRESS, ENDED)로 탭을 나눈다. `status` 는 조회한 날 기준이고, ENDED 는 일정 완료(가챠 보상)와 다르다 |
 | 출발 미션 (일정 시작) | `Itinerary (일정)` | `POST /api/itinerary/{id}/start` 에 현재 위치를 보낸다. 성공하면 위치 트래킹 시작. 출발 여부는 `current` 응답의 `startedAt` |
+| 일정에 연결된 미션 | `Itinerary (일정)` | 일정 상세·`current` 의 `schedules[].missions` 에 이름만 온다(`type`, `id`, `name`). 자세한 내용은 `GET /api/itinerary/{id}/missions` (출발·사진·기타 미션) |
 | 미션, 사진 미션 | `Mission (미션)`, `PhotoMission (사진 미션)` | 사진은 form-data, 반경 150m, 하루 5회 |
 | 위치 기록, 점령, 포인트 | `Timeline (타임라인)`, `Territory (점령)`, `Point (포인트)` | 위치 기록 업로드가 점령과 펫 경험치의 원천 |
 | 펫, 주인 | `Fats (펫)`, `Master (주인)` | 분양 → 성장 → 졸업 |

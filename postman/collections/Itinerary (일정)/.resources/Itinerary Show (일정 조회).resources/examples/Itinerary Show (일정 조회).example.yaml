@@ -60,7 +60,8 @@ response:
                   "tour": null,
                   "title": "동탄 호수공원·동탄역",
                   "description": "출발 거점. 출발 인증 후 융건릉 방면으로 이동합니다.",
-                  "location": null
+                  "location": null,
+                  "missions": [{ "type": "DEPARTURE", "id": 12, "name": "출발 미션" }]
                 },
                 {
                   "id": 102,
@@ -84,7 +85,8 @@ response:
                   },
                   "title": null,
                   "description": null,
-                  "location": null
+                  "location": null,
+                  "missions": []
                 },
                 {
                   "id": 103,
@@ -95,7 +97,8 @@ response:
                   "tour": null,
                   "title": "정조효공원·융건릉",
                   "description": "역사 자원. 30분 역사 미션과 사진 미션을 진행합니다.",
-                  "location": null
+                  "location": null,
+                  "missions": [{ "type": "PHOTO", "id": 5, "name": "정조효공원·융건릉 사진 미션" }]
                 }
               ]
             },
@@ -114,7 +117,8 @@ response:
                   "tour": null,
                   "title": "궁평항 수산시장",
                   "description": "로컬 상점. 아침 식사 쿠폰 사용처입니다.",
-                  "location": null
+                  "location": null,
+                  "missions": []
                 },
                 {
                   "id": 108,
@@ -125,7 +129,8 @@ response:
                   "tour": null,
                   "title": "황금해안길(17km, 3구간)",
                   "description": "앵커 시설. 저녁 낙조 걷기로 체류 시간을 쌓습니다.",
-                  "location": null
+                  "location": null,
+                  "missions": []
                 }
               ]
             }

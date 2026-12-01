@@ -1,0 +1,30 @@
+$kind: http-request
+name: "Itinerary Missions (일정에 연결된 미션)"
+url: "{{server-url}}/api/itinerary/:id/missions"
+method: GET
+description: |-
+  일정에 연결된 미션을 한 번에 조회한다. 일정 상세(`GET /api/itinerary/{id}`)의 `schedules[].missions` 에는 이름만 오므로, 미션 화면이나 상세 일정의 미션을 눌렀을 때 이 API 로 자세한 내용을 본다.
+
+  - **인증**: 필수 (Bearer). 본인 일정만 볼 수 있다. 남의 일정과 지운 일정은 없는 일정과 같은 400 이다
+  - **요청**: path `id` 만. 본문 없음
+  - **응답 data**: `itineraryId`, `missions[]`. 미션이 없으면 빈 배열
+    - 공통: `type` (`DEPARTURE` 출발 미션 | `PHOTO` 사진 미션 | `TASK` 기타 미션), `id`, `name`, `status` (`READY` | `COMPLETE`), `scheduleId` (미션이 딸린 상세 일정 ID. `TASK` 와 딸린 상세 일정을 찾지 못한 미션은 없음)
+    - 종류별 상세는 해당 종류에만 오고 나머지 키는 오지 않는다
+      - `DEPARTURE` → `departure`: name, latitude, longitude, radiusM (출발 허용 반경 미터), startedAt (출발 시각, 출발 전이면 null). `id` 는 일정 ID, `status` 는 출발했으면 COMPLETE. 출발 지점을 정할 수 없는 일정에는 이 항목이 없다. 출발은 `POST /api/itinerary/{id}/start`
+      - `PHOTO` → `photo`: `GET /api/photo-missions/current` 항목과 같다 (id, placeName, referencePhotos[], status, remainingAttempts, startDate, endDate). `id` 가 사진 제출(`POST /api/photo-missions/{id}/submit`)에 쓰는 ID 다
+      - `TASK` → `task`: totalCount, completedCount, tasks[] ({ id, name, description, isComplete }). 일정에 포함된 장소의 카테고리로 정해지는 일정 단위 과제 체크리스트다. 과제를 전부 완료하면 `status` 가 COMPLETE
+  - **스케줄과 이어 붙이기**: `scheduleId` 가 `GET /api/itinerary/{id}` 의 `days[].schedules[].id` 와 같다. 일정 상세의 `schedules[].missions[]` 의 `{ type, id }` 가 이 응답 항목의 `{ type, id }` 와 같다
+  - **오류**: 400 `일정을 찾을 수 없습니다: {id}` (없는 id, 남의 일정, 지운 일정), 400 숫자가 아닌 id, 401 토큰 없음/만료
+  - **프론트 참고**
+    - 사진 미션의 `scheduleId` 는 상세 일정 제목에 장소 키워드가 있는 첫 항목이다. 제목을 고치면 어긋나거나 null 이 될 수 있다
+    - 서버는 출발 전 사진 미션 제출을 막지 않는다. `DEPARTURE` 의 `status` 가 READY 면 사진 미션을 잠그는 것은 프론트가 한다
+pathVariables:
+  - key: id
+    value: "12"
+    description: "일정 ID (생성 응답 data, 내 일정 목록의 id)"
+auth:
+  type: bearer
+  credentials:
+    token: "{{bearer-token}}"
+examples: .resources/Itinerary Missions (일정에 연결된 미션).resources/examples
+order: 4446579204589950

@@ -14,6 +14,7 @@ description: |-
     - `description`: 자기소개. 없으면 `null`
     - `avatarUrl`: 아바타 이미지 URL. 없으면 `null`
     - `year`, `month`, `day`: 생년월일 (숫자). 설정 전이면 `0`
+    - `role`: 계정 역할. `USER`(일반 사용자) | `STORE_OWNER`(오프라인 매장 사장님) | `ADMIN`(운영자)
   - **오류**: 401 토큰이 없거나 만료·위조 (`Access Denied`). 토큰은 맞는데 사용자가 없으면 본문 형식이 다른 401. 프로필 행이 없는 계정이면 500 (코드상 null 처리 없음)
   - **프론트 참고**: 401 이면 토큰 갱신(`POST /api/auth/token/refresh`) 후 한 번 재시도
 auth:

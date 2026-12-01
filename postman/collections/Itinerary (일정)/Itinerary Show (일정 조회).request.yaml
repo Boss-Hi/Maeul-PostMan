@@ -17,8 +17,9 @@ description: |-
         - tour: TOUR 일 때 장소 정보(TourResponse), NORMAL 이면 null
         - title, description: NORMAL 일 때 직접 입력/AI 가 쓴 제목·설명, TOUR 이면 null
         - location: 목록 응답에서는 항상 null (상세 일정 조회에서만 채워질 수 있음)
+        - missions[]: 이 상세 일정에 딸린 미션. 이름만 온다 `{ type, id, name }` (type: `DEPARTURE` 출발 미션 | `PHOTO` 사진 미션). 없으면 빈 배열. 자세한 내용은 `GET /api/itinerary/{id}/missions` 로 따로 조회한다
   - **앵커 일정(화성시)**: 주축제의 시도 코드 41, 시군구 코드 590·591·593·595·597 이면 앵커 장소(동탄 호수공원·동탄역, 정조효공원·융건릉, 전곡항·서해랑 케이블카 등)가 `NORMAL` 항목(title/description)으로 들어가고, 주축제·주변 장소는 `TOUR` 항목이다. 응답에 앵커 여부 플래그는 없다
-  - **미션·사진 미션은 이 응답에 없다**: 일정 미션은 `GET /api/missions/current`, 사진 미션(정조효공원·융건릉 등)은 `GET /api/photo-missions/current` 로 따로 조회한다
+  - **미션**: 상세 일정에 딸린 출발 미션(첫째 날 첫 상세 일정)과 사진 미션(제목에 장소 키워드가 있는 첫 상세 일정)은 `schedules[].missions` 에 이름만 온다. 일정 단위인 기타 미션은 상세 일정에 딸리지 않아 여기 없고, 상세 내용과 함께 `GET /api/itinerary/{id}/missions` 로 조회한다
   - **출발 정보**: `status` (일정 상태, 조회한 날 기준. 종료일이 지났으면 ENDED, 그 전에 출발했으면 IN_PROGRESS, 아니면 READY), `startedAt` (출발 시각, 출발 전이면 null), `departure` (출발 지점 name, latitude, longitude, radiusM, 좌표를 정할 수 없으면 null). `POST /api/itinerary/{id}/start` 로 출발한다
   - **오류**: 400 `일정을 찾을 수 없습니다: {id}` (없는 id, 남의 일정, 지운 일정), 400 숫자가 아닌 id, 401 토큰 없음/만료
   - **프론트 참고**: days 는 서버에서 정렬을 보장하지 않으므로(@OrderBy 없음) `dayNumber` 로 정렬해 그린다. schedules 는 sequence 순으로 온다
